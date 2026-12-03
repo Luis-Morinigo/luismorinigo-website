@@ -2,7 +2,7 @@
 # Provisional text taken from the previous site: review it before publishing.
 draft: true
 title: La Guía Definitiva de SCRUM para Equipos No Técnicos
-description: Aprende a implementar la metodología ágil SCRUM en cualquier departamento para mejorar la productividad y la colaboración.
+description: Aprendé a implementar la metodología ágil SCRUM en cualquier departamento para mejorar la productividad y la colaboración.
 category: procesos
 # download: Guia_SCRUM.pdf  (file in public/descargas/)
 ---
@@ -11,7 +11,7 @@ SCRUM no es solo para desarrolladores de software. Esta metodología ágil puede
 
 ## ¿Qué es SCRUM en términos sencillos?
 
-Imagina que estás construyendo un gran castillo de LEGO. En lugar de seguir un manual de 1.000 páginas de principio a fin, SCRUM te propone construirlo en pequeñas partes funcionales (como una torre o un muro). Después de construir cada parte, te detienes, muestras tu trabajo, recibes feedback y ajustas el plan para la siguiente parte. Esto es SCRUM: ciclos cortos de trabajo llamados "Sprints" que te permiten adaptarte y mejorar constantemente.
+Imaginá que estás construyendo un gran castillo de LEGO. En lugar de seguir un manual de 1.000 páginas de principio a fin, SCRUM te propone construirlo en pequeñas partes funcionales (como una torre o un muro). Después de construir cada parte, te detenés, mostrás tu trabajo, recibís feedback y ajustás el plan para la siguiente parte. Esto es SCRUM: ciclos cortos de trabajo llamados "Sprints" que te permiten adaptarte y mejorar constantemente.
 
 ## Los Roles Clave (Adaptados)
 
