@@ -77,9 +77,9 @@ projects:
   lead: Ejemplos de cómo transformo la gestión empresarial.
 
 contact:
-  title: ¿Listo para
-  highlight: escalar tu negocio?
-  lead: Cuéntame sobre tu proyecto. El primer paso para una gran transformación es una buena conversación.
+  title: Contame qué proceso
+  highlight: te quita el sueño
+  lead: No hace falta que sepas qué tecnología necesitás. Describí el problema y en la primera conversación vemos por dónde conviene empezar.
   services: [SaaS a medida, Automatizaciones, Integraciones, IA sobre mis documentos, Capacitación]
 
 chatbot:
