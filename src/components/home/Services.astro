@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Card from '@/components/Card.astro';
 import Icon from '@/components/Icon.astro';
 import Section from '@/components/Section.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
@@ -20,13 +19,14 @@ const { services } = Astro.props.home;
     lead={services.lead}
   />
 
-  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15.5rem),1fr))] gap-5">
+  {/* One panel: the cells draw the dividing lines with their outline over the 1px gap. */}
+  <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-px overflow-hidden rounded-card border border-border bg-background">
     {services.items.map((item) => (
-      <Card hover class="flex flex-col gap-3.5 p-7">
-        <Icon name={item.icon} class="size-7.5 text-primary" />
-        <h3 class="text-xl font-bold">{item.title}</h3>
+      <li class="flex flex-col gap-2.5 p-6 outline outline-border">
+        <Icon name={item.icon} class="size-6 text-primary" />
+        <h3 class="font-sans text-lg font-bold tracking-normal">{item.title}</h3>
         <p class="text-base text-muted-foreground">{item.text}</p>
-      </Card>
+      </li>
     ))}
-  </div>
+  </ul>
 </Section>

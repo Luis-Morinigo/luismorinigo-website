@@ -15,7 +15,7 @@ const yamlFiles = (base: string) =>
 export const localizedCollections = ['home', 'testimonials', 'projects', 'articles'] as const;
 
 const methodologyIcons = ['recycle', 'zap', 'combine'] as const;
-const serviceIcons = ['briefcase', 'code', 'trending-up', 'users'] as const;
+const serviceIcons = ['monitor', 'zap', 'workflow', 'file-text', 'users'] as const;
 /** Home sections the chatbot can link to. */
 export const homeSections = [
   'sobre-mi',

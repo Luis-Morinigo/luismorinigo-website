@@ -46,22 +46,25 @@ methodology:
       featured: true
 
 services:
-  title: 'Mis Servicios:'
-  highlight: La Fusión Estratégica
-  lead: Estas son las herramientas que uso para generar un impacto real en tu negocio.
+  title: Soluciones que
+  highlight: aplico
+  lead: No vendo una tecnología. Analizo el proceso y aplico la que lo resuelve con menos costo y menos riesgo.
   items:
-    - icon: briefcase
-      title: Finanzas Corporativas
-      text: Análisis de rentabilidad, gestión de tesorería, optimización de créditos y cobranzas para maximizar tu flujo de caja.
-    - icon: code
-      title: Desarrollo de Software
-      text: Creación de aplicaciones a medida, APIs y sistemas internos que se adaptan perfectamente a tus necesidades operativas.
-    - icon: trending-up
-      title: Optimización de Procesos
-      text: Aplicación de RPA, macros y scripts para automatizar tareas repetitivas, liberando tiempo y reduciendo errores humanos.
+    - icon: monitor
+      title: SaaS a medida
+      text: Un sistema propio cuando ninguno del mercado se ajusta a cómo trabajás.
+    - icon: zap
+      title: Automatizaciones
+      text: 'Las tareas repetitivas pasan a ejecutarse solas: RPA, macros y scripts.'
+    - icon: workflow
+      title: Integraciones
+      text: Tus sistemas conversan entre sí por API, sin copiar y pegar datos.
+    - icon: file-text
+      title: IA sobre tus documentos (RAG)
+      text: Un asistente que responde con tus propios manuales, políticas y datos.
     - icon: users
-      title: Capacitación y Desarrollo
-      text: Formación de equipos para que adopten nuevas tecnologías y metodologías, asegurando un crecimiento autónomo y sostenible.
+      title: Capacitación
+      text: Tu equipo adopta la herramienta y sigue mejorando por su cuenta.
 
 testimonials:
   title: Confían en
@@ -77,15 +80,15 @@ contact:
   title: ¿Listo para
   highlight: escalar tu negocio?
   lead: Cuéntame sobre tu proyecto. El primer paso para una gran transformación es una buena conversación.
-  services: [Finanzas, Desarrollo de software, Optimización de procesos, Capacitación y desarrollo]
+  services: [SaaS a medida, Automatizaciones, Integraciones, IA sobre mis documentos, Capacitación]
 
 chatbot:
   greeting: ¡Hola! Soy el asistente virtual de Luis. ¿Cómo puedo ayudarte?
   replies:
     - label: Servicios
-      answer: Luis ofrece consultoría en Finanzas Corporativas, Desarrollo de Software a medida, Optimización de Procesos y Capacitación.
+      answer: 'Luis aplica la solución que tu proceso necesita: SaaS a medida, automatizaciones, integraciones, IA sobre tus documentos (RAG) y capacitación.'
       section: servicios
-      linkLabel: Ver los servicios
+      linkLabel: Ver las soluciones
     - label: Proyectos
       answer: Podés ver algunos de los proyectos y soluciones en la sección Proyectos.
       section: proyectos
