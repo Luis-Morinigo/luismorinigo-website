@@ -23,9 +23,20 @@ about:
   highlight: Mejorar tu Gestión
   lead: Experiencia corporativa aplicada a tu Pyme.
   paragraphs:
-    - 15 años de experiencia en áreas financieras dentro de compañías multinacionales como **Bimbo, Wal-Mart y SC Johnson**, aplicando metodologías de mejora continua y desarrollo tecnológico.
-    - Hoy mi misión es ayudar a pymes y emprendedores a ordenar y profesionalizar su gestión mediante procesos eficientes, desarrollando tecnologías adecuadas y equipos preparados para tomar mejores decisiones.
-  companies: [Bimbo, Wal-Mart, SC Johnson]
+    - 'La mayoría de los sistemas fracasan por lo mismo: se diseñan lejos de las personas que hacen el trabajo.'
+    - 'Durante 15 años trabajé en finanzas de multinacionales, desarrollando herramientas para mejorar procesos. Hoy uso esa experiencia para ordenar y profesionalizar la gestión de pymes y emprendedores: detectar dónde pierden tiempo y dinero, qué información les falta para decidir, y luego desarrollar la herramienta que lo resuelve.'
+    - '**No implemento soluciones desde afuera: me sumo a tu equipo.**'
+  steps:
+    - Escuchamos a quienes llevan adelante el proceso.
+    - Acordamos juntos las reglas y prioridades.
+    - Construimos la herramienta que necesitan.
+    - Acompañamos hasta que el equipo la use con autonomía.
+  # logo: ./<file>.svg on a company replaces its placeholder (path relative to this file).
+  companies:
+    - name: Laboratorio Phoenix
+    - name: Wal-Mart
+    - name: Bimbo
+    - name: SC Johnson
   # photo: ./luis.jpg  (path relative to this file; replaces the placeholder)
   photoAlt: Luis Morinigo
 

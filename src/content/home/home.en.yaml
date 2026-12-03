@@ -23,9 +23,20 @@ about:
   highlight: Improve your Management
   lead: Corporate experience applied to your SME.
   paragraphs:
-    - 15 years of experience in finance departments of multinational companies such as **Bimbo, Wal-Mart and SC Johnson**, applying continuous improvement methodologies and technology development.
-    - Today my mission is to help SMEs and entrepreneurs organize and professionalize their management through efficient processes, the right technology and teams ready to make better decisions.
-  companies: [Bimbo, Wal-Mart, SC Johnson]
+    - 'Most systems fail for the same reason: they are designed far from the people who do the work.'
+    - 'For 15 years I worked in finance at multinational companies, building tools to improve processes. Today I use that experience to organize and professionalize the management of SMEs and entrepreneurs: finding where they lose time and money, what information they are missing to decide, and then building the tool that solves it.'
+    - "**I don't implement solutions from the outside: I join your team.**"
+  steps:
+    - We listen to the people who run the process.
+    - We agree on the rules and priorities together.
+    - We build the tool they need.
+    - We stay until the team uses it on its own.
+  # logo: ./<file>.svg on a company replaces its placeholder (path relative to this file).
+  companies:
+    - name: Laboratorio Phoenix
+    - name: Wal-Mart
+    - name: Bimbo
+    - name: SC Johnson
   # photo: ./luis.jpg  (path relative to this file; replaces the placeholder)
   photoAlt: Luis Morinigo
 

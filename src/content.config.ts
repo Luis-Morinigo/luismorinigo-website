@@ -57,7 +57,10 @@ const home = defineCollection({
         about: heading.extend({
           /** `**text**` marks the emphasised phrase. */
           paragraphs: z.array(z.string().min(1)).min(1),
-          companies: z.array(z.string().min(1)),
+          /** How the work is done, rendered as a numbered list. */
+          steps: z.array(z.string().min(1)).min(1),
+          /** Companies of the career, shown in a small carousel: logo next to the name. */
+          companies: z.array(z.object({ name: z.string().min(1), logo: image().optional() })),
           photo: image().optional(),
           photoAlt: z.string().min(1),
         }),
@@ -108,6 +111,11 @@ const home = defineCollection({
       .refine((data) => data.draft || data.about.photo !== undefined, {
         message: 'about.photo is required once the entry is published (draft: false)',
         path: ['about', 'photo'],
+      })
+      // Same rule for the logo placeholders of the companies.
+      .refine((data) => data.draft || data.about.companies.every((c) => c.logo !== undefined), {
+        message: 'every about.companies entry needs a logo once published (draft: false)',
+        path: ['about', 'companies'],
       }),
 });
 

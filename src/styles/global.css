@@ -204,3 +204,44 @@ html:not(.js) .js-only {
 @utility social-link {
   @apply inline-flex size-11 items-center justify-center rounded-control border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-background;
 }
+
+/* Companies carousel (About). A wrapped static row without JS or with reduced motion. */
+.marquee-track,
+.marquee-group {
+  @apply flex flex-wrap items-center gap-x-10 gap-y-4;
+}
+
+.marquee-copy {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .marquee {
+    overflow: hidden;
+  }
+
+  .js .marquee-track {
+    @apply w-max flex-nowrap gap-0;
+    animation: marquee 28s linear infinite;
+  }
+
+  .js .marquee-group {
+    @apply shrink-0 flex-nowrap pr-10;
+  }
+
+  .js .marquee-copy {
+    display: flex;
+  }
+
+  .js [data-marquee]:hover .marquee-track,
+  .js [data-marquee]:focus-within .marquee-track,
+  .js [data-marquee][data-paused='true'] .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
