@@ -27,14 +27,14 @@ const networkNames: Record<SocialNetwork, string> = {
       </a>
     </div>
 
-    {social.length > 0 && (
-      <div>
-        <h2 class="mb-3.5 font-sans text-body font-semibold tracking-normal text-foreground">
-          {t(locale, 'footer.follow')}
-        </h2>
-        <ul class="flex flex-wrap gap-3">
-          {social.map((link) => (
-            <li>
+    <div>
+      <h2 class="mb-3.5 font-sans text-body font-semibold tracking-normal text-foreground">
+        {t(locale, 'footer.follow')}
+      </h2>
+      <ul class="flex flex-wrap gap-3">
+        {social.map((link) => (
+          <li>
+            {link.href ? (
               <a
                 href={link.href}
                 target="_blank"
@@ -44,11 +44,20 @@ const networkNames: Record<SocialNetwork, string> = {
               >
                 <SocialIcon network={link.network} />
               </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )}
+            ) : (
+              // No URL yet: icon without a link. Never published, the production build requires the URL.
+              <span
+                class="inline-flex size-11 items-center justify-center rounded-control border border-border text-muted-foreground"
+                role="img"
+                aria-label={networkNames[link.network]}
+              >
+                <SocialIcon network={link.network} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
 
     <div>
       <h2 class="mb-3.5 font-sans text-body font-semibold tracking-normal text-foreground">
