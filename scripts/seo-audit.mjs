@@ -12,9 +12,10 @@ function htmlFiles(dir) {
   });
 }
 
-const first = (html, regex) => regex.exec(html)?.[1]?.trim() ?? '';
+const first = (html, regex) => regex.exec(html)?.[1].trim() ?? '';
+// Attributes must follow whitespace, so `data-name="x"` never reads as `name="x"`.
 const attr = (html, tag, key, value, wanted) =>
-  first(html, new RegExp(`<${tag}\\b[^>]*\\b${key}="${value}"[^>]*\\b${wanted}="([^"]*)"`));
+  first(html, new RegExp(`<${tag}\\b[^>]*?\\s${key}="${value}"[^>]*?\\s${wanted}="([^"]*)"`));
 
 /** "en/recursos/index.html" → "/en/recursos/"; "index.html" → "/". */
 export function pagePath(file) {
@@ -33,12 +34,12 @@ export function pairPath(path) {
 /** Reads what the audit needs from one page. */
 export function readPage(html) {
   return {
-    lang: first(html, /<html\b[^>]*\blang="([^"]*)"/),
-    noindex: /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html),
+    lang: first(html, /<html\b[^>]*?\slang="([^"]*)"/),
+    noindex: /<meta\b[^>]*?\sname="robots"[^>]*?\scontent="[^"]*noindex/.test(html),
     title: first(html, /<title>([^<]*)<\/title>/),
     description: attr(html, 'meta', 'name', 'description', 'content'),
     canonical: attr(html, 'link', 'rel', 'canonical', 'href'),
-    hreflang: [...html.matchAll(/<link\b[^>]*rel="alternate"[^>]*hreflang="([^"]+)"/g)].map(
+    hreflang: [...html.matchAll(/<link\b[^>]*?\srel="alternate"[^>]*?\shreflang="([^"]+)"/g)].map(
       (m) => m[1],
     ),
     ogImage: attr(html, 'meta', 'property', 'og:image', 'content'),
@@ -103,18 +104,26 @@ export function auditSeo(dir, site) {
   return findings;
 }
 
-function main() {
-  const dir = 'dist/client';
-  if (!existsSync(dir)) {
-    console.error('seo-audit: dist/client/ not found, run `npm run build` first');
-    process.exit(1);
+/**
+ * CLI body, testable: audits `dir` and reports through `out`/`err`.
+ * Returns the exit code (0 clean, 1 missing build or findings).
+ */
+export function runSeoAudit({
+  dir,
+  site,
+  exists = existsSync,
+  out = console.log,
+  err = console.error,
+}) {
+  if (!exists(dir)) {
+    err(`seo-audit: ${dir}/ not found, run \`npm run build\` first`);
+    return 1;
   }
-  const findings = auditSeo(dir, 'https://luismorinigo.com');
+  const findings = auditSeo(dir, site);
   if (findings.length > 0) {
-    console.error(`seo-audit: ${findings.length} problem(s):\n  - ${findings.join('\n  - ')}`);
-    process.exit(1);
+    err(`seo-audit: ${findings.length} problem(s):\n  - ${findings.join('\n  - ')}`);
+    return 1;
   }
-  console.log('seo-audit: ok, every indexable page has its tags, pair and sitemap entry');
+  out('seo-audit: ok, every indexable page has its tags, pair and sitemap entry');
+  return 0;
 }
-
-if (import.meta.url === `file://${process.argv[1]}`) main();

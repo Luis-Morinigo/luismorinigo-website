@@ -5,8 +5,8 @@
 export default {
   testRunner: 'vitest',
   vitest: { configFile: 'vitest.config.ts' },
-  // Spec 87: contact consent and the platform login URL.
-  mutate: ['src/lib/contact-form.ts', 'src/lib/app-login.ts'],
+  // Spec 105: robots.txt, home JSON-LD and the SEO audit.
+  mutate: ['src/lib/robots.ts', 'src/lib/structured-data.ts', 'scripts/seo-audit.mjs'],
   coverageAnalysis: 'perTest',
   reporters: ['clear-text', 'progress', 'html'],
   htmlReporter: { fileName: 'reports/mutation/index.html' },

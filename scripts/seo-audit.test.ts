@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { auditSeo, pagePath, pairPath, readPage, sitemapUrls } from './seo-audit.mjs';
+import { auditSeo, pagePath, pairPath, readPage, runSeoAudit, sitemapUrls } from './seo-audit.mjs';
 
 const site = 'https://luismorinigo.com';
 
@@ -65,6 +65,7 @@ describe('pagePath and pairPath', () => {
     expect(pagePath('index.html')).toBe('/');
     expect(pagePath('en/recursos/index.html')).toBe('/en/recursos/');
     expect(pagePath('404.html')).toBe('/404.html');
+    expect(pagePath('index.html-old/index.html')).toBe('/index.html-old/');
     expect(pairPath('/recursos/')).toBe('/en/recursos/');
     expect(pairPath('/en/recursos/')).toBe('/recursos/');
     expect(pairPath('/')).toBe('/en/');
@@ -85,6 +86,34 @@ describe('readPage', () => {
     });
   });
 
+  it('trims values and finds attributes in any position', () => {
+    const html = [
+      '<html class="js" lang="en"><head><title>  Spaced  </title>',
+      // Decoys: same attributes on another tag, or under another attribute name.
+      '<div name="description" content="wrong-tag"></div>',
+      '<meta data-name="description" content="wrong-key">',
+      '<meta name="description" content=" Real " data-v="after">',
+      '<a rel="canonical" href="wrong-tag"></a>',
+      '<link data-rel="canonical" href="wrong-key">',
+      '<link rel="canonical" href="https://x/" data-v="after">',
+      '<div property="og:image" content="wrong-tag"></div>',
+      '<meta data-property="og:image" content="wrong-key">',
+      '<meta property="og:image" content="https://x/og.png" data-v="after">',
+      '<meta data-x="1" name="robots" data-y="2" content="index, noindex">',
+      '<link data-a="1" rel="alternate" data-b="2" hreflang="en" href="https://x/en/">',
+      '</head></html>',
+    ].join('');
+    expect(readPage(html)).toEqual({
+      lang: 'en',
+      noindex: true,
+      title: 'Spaced',
+      description: 'Real',
+      canonical: 'https://x/',
+      hreflang: ['en'],
+      ogImage: 'https://x/og.png',
+    });
+  });
+
   it('reads missing tags as empty', () => {
     expect(readPage('<html><head></head></html>')).toEqual({
       lang: '',
@@ -99,8 +128,12 @@ describe('readPage', () => {
 });
 
 describe('sitemapUrls', () => {
-  it('reads the numbered sitemaps, not the index', () => {
-    expect(sitemapUrls(build(pair))).toEqual([`${site}/`, `${site}/en/`]);
+  it('reads the numbered sitemaps, not the index or other files', () => {
+    const dir = build(pair);
+    writeFileSync(join(dir, 'sitemap-12.xml'), `<urlset><loc>${site}/doce/</loc></urlset>`);
+    writeFileSync(join(dir, 'sitemap-1.xml.bak'), `<urlset><loc>${site}/bak/</loc></urlset>`);
+    writeFileSync(join(dir, 'old-sitemap-1.xml'), `<urlset><loc>${site}/old/</loc></urlset>`);
+    expect(sitemapUrls(dir).sort()).toEqual([`${site}/`, `${site}/doce/`, `${site}/en/`]);
   });
 });
 
@@ -168,15 +201,64 @@ describe('auditSeo', () => {
     const hidden = page('/oculta/', { noindex: true, title: '', canonical: null });
     expect(
       auditSeo(
-        build({ ...pair, '/oculta/': hidden, '404.html': page('/404.html', { title: '' }) }, [
-          '/',
-          '/en/',
-        ]),
+        build(
+          {
+            ...pair,
+            '/oculta/': hidden,
+            '404.html': page('/404.html', { title: '' }),
+            'en/404.html': page('/en/404.html', { title: '' }),
+          },
+          ['/', '/en/'],
+        ),
         site,
       ),
     ).toEqual([]);
     expect(auditSeo(build({ ...pair, '/oculta/': hidden }), site)).toEqual([
       '/oculta/: noindex page in the sitemap',
     ]);
+  });
+});
+
+describe('runSeoAudit', () => {
+  const capture = () => {
+    const lines: { out: string[]; err: string[] } = { out: [], err: [] };
+    return {
+      lines,
+      out: (text: string) => lines.out.push(text),
+      err: (text: string) => lines.err.push(text),
+    };
+  };
+
+  it('fails when the build is missing', () => {
+    const io = capture();
+    expect(runSeoAudit({ dir: 'dist/nope', site, exists: () => false, ...io })).toBe(1);
+    expect(io.lines).toEqual({
+      out: [],
+      err: ['seo-audit: dist/nope/ not found, run `npm run build` first'],
+    });
+  });
+
+  it('fails listing every problem', () => {
+    const io = capture();
+    const dir = build({ ...pair, '/a/': page('/a/'), '/b/': page('/b/') });
+    expect(runSeoAudit({ dir, site, ...io })).toBe(1);
+    expect(io.lines).toEqual({
+      out: [],
+      err: ['seo-audit: 2 problem(s):\n  - /a/: no /en/a/ pair\n  - /b/: no /en/b/ pair'],
+    });
+  });
+
+  it('passes a clean build', () => {
+    const io = capture();
+    expect(runSeoAudit({ dir: build(pair), site, ...io })).toBe(0);
+    expect(io.lines).toEqual({
+      out: ['seo-audit: ok, every indexable page has its tags, pair and sitemap entry'],
+      err: [],
+    });
+  });
+
+  it('checks the real file system by default', () => {
+    const io = capture();
+    expect(runSeoAudit({ dir: join(tmpdir(), 'seo-audit-missing-dir'), site, ...io })).toBe(1);
   });
 });
