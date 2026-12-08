@@ -1,4 +1,5 @@
 import {
+  PUBLIC_APP_LOGIN_URL,
   PUBLIC_ENV,
   PUBLIC_GITHUB_URL,
   PUBLIC_INSTAGRAM_URL,
@@ -8,6 +9,7 @@ import {
   PUBLIC_X_URL,
 } from 'astro:env/client';
 import { t, type Locale } from '@/i18n';
+import { appLoginUrl } from '@/lib/app-login';
 import { assertProductionEnv } from '@/lib/env-guard';
 import { socialLinks } from '@/lib/social';
 import { turnstileKey } from '@/lib/turnstile';
@@ -43,3 +45,11 @@ export const turnstileSiteKey = turnstileKey(
   PUBLIC_TURNSTILE_SITE_KEY,
   PUBLIC_ENV === 'production',
 );
+
+/** "Ingresar" destination in the page language; the build fails on a bad URL. */
+export function loginLink(locale: Locale): string {
+  return appLoginUrl(PUBLIC_APP_LOGIN_URL, locale, PUBLIC_ENV === 'production');
+}
+
+// Checked once on load so a bad value fails every build, not only pages with the button.
+loginLink('es');

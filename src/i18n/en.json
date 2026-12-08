@@ -92,5 +92,7 @@
   "footer.terms": "Terms of use",
   "contact.consent": "I have read and accept the",
   "contact.consentLink": "privacy policy",
-  "contact.errorConsent": "To send, please accept the privacy policy."
+  "contact.errorConsent": "To send, please accept the privacy policy.",
+  "header.login": "Log in",
+  "footer.clients": "Already a client?"
 }

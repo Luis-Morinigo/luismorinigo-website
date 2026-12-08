@@ -92,5 +92,7 @@
   "footer.terms": "Términos de uso",
   "contact.consent": "Leí y acepto la",
   "contact.consentLink": "política de privacidad",
-  "contact.errorConsent": "Para enviar, aceptá la política de privacidad."
+  "contact.errorConsent": "Para enviar, aceptá la política de privacidad.",
+  "header.login": "Ingresar",
+  "footer.clients": "¿Ya sos cliente?"
 }

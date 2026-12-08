@@ -1,4 +1,5 @@
 ---
+import LoginLink from '@/components/LoginLink.astro';
 import Logo from '@/components/Logo.astro';
 import SocialIcon from '@/components/SocialIcon.astro';
 import { contactEmail, siteName, social } from '@/config/site';
@@ -67,6 +68,8 @@ const networkNames: Record<SocialNetwork, string> = {
       <a href={`mailto:${contactEmail}`} class="text-primary underline-offset-4 hover:underline">
         {contactEmail}
       </a>
+      <p class="mt-5 mb-2">{t(locale, 'footer.clients')}</p>
+      <LoginLink class="min-h-11" />
     </div>
   </div>
 

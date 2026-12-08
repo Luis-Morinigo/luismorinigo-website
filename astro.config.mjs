@@ -28,6 +28,13 @@ export default defineConfig({
         access: 'public',
         optional: true,
       }),
+      // Platform login for the "Ingresar" button; ?lang= is added per page.
+      // Must be https with PUBLIC_ENV=production.
+      PUBLIC_APP_LOGIN_URL: envField.string({
+        context: 'client',
+        access: 'public',
+        default: 'https://app.luismorinigo.com/login',
+      }),
       // Cloudflare Turnstile site key (public). Empty in development uses
       // Cloudflare's always-pass test key; required with PUBLIC_ENV=production.
       PUBLIC_TURNSTILE_SITE_KEY: envField.string({

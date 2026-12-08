@@ -1,6 +1,7 @@
 ---
 import CtaLink from '@/components/CtaLink.astro';
 import LangSwitch from '@/components/LangSwitch.astro';
+import LoginLink from '@/components/LoginLink.astro';
 import Logo from '@/components/Logo.astro';
 import { navItems } from '@/config/navigation';
 import { basePath, localizedPath, t, toLocale } from '@/i18n';
@@ -44,6 +45,7 @@ const nav = navItems.map((item) => ({
 
     <div class="hidden items-center gap-4.5 md:flex">
       <LangSwitch />
+      <LoginLink class="min-h-11" />
       <CtaLink />
     </div>
 
@@ -113,6 +115,7 @@ const nav = navItems.map((item) => ({
         </nav>
       )}
       <LangSwitch class="self-start py-3 text-base" />
+      <LoginLink class="min-h-12 w-full text-base" />
       <CtaLink class="w-full py-3" />
     </div>
   </div>
