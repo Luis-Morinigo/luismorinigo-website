@@ -5,10 +5,14 @@
  * thank-you page.
  */
 import { requiredFields, toPayload, validateContact, type RequiredField } from '@/lib/contact-form';
+import { lazyTurnstile } from '@/scripts/turnstile';
 
 const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 const submit = form?.querySelector<HTMLButtonElement>('[data-submit]');
 const status = form?.querySelector<HTMLElement>('[data-status]');
+
+const captcha = form?.querySelector<HTMLElement>('[data-turnstile]');
+if (form && captcha) lazyTurnstile(form, captcha);
 
 if (form && submit && status) {
   form.noValidate = true;

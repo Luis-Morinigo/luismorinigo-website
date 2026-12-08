@@ -11,6 +11,7 @@ import {
 import { t, type Locale } from '@/i18n';
 import { assertProductionEnv, web3formsKey } from '@/lib/env-guard';
 import { socialLinks } from '@/lib/social';
+import { turnstileKey } from '@/lib/turnstile';
 import { whatsappUrl } from '@/lib/whatsapp';
 
 export const siteName = 'Luis Morinigo';
@@ -40,3 +41,10 @@ assertProductionEnv(PUBLIC_ENV, {
 
 /** Access key of the contact form, or null to hide the form. */
 export const contactFormKey = web3formsKey(PUBLIC_WEB3FORMS_KEY);
+
+/** Turnstile site key: Cloudflare's always-pass test key outside production when unset. */
+export const turnstileSiteKey = turnstileKey(
+  'site',
+  PUBLIC_TURNSTILE_SITE_KEY,
+  PUBLIC_ENV === 'production',
+);

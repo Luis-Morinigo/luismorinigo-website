@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Card from '@/components/Card.astro';
 import Icon from '@/components/Icon.astro';
-import { contactEmail, contactFormKey, whatsappLink } from '@/config/site';
+import { contactEmail, contactFormKey, turnstileSiteKey, whatsappLink } from '@/config/site';
 import { localizedPath, t, toLocale } from '@/i18n';
 
 interface Props {
@@ -157,6 +157,9 @@ const fields = {
             />
             <span id="contact-message-error" class={fields.error} data-error-for="mensaje" />
           </label>
+
+          {/* Turnstile renders here on demand (src/scripts/turnstile.ts); invisible unless it asks for a click. */}
+          <div data-turnstile data-sitekey={turnstileSiteKey} data-lang={locale} />
 
           <button type="submit" class="btn-primary min-h-13.5 w-full text-base" data-submit>
             {t(locale, 'contact.submit')}

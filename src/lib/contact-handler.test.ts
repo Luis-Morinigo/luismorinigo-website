@@ -9,6 +9,7 @@ const valid: [string, string][] = [
   ['mensaje', 'Hola'],
   ['idioma', 'en'],
   ['servicios', 'Finance'],
+  ['cf-turnstile-response', 'token-ok'],
 ];
 
 function post(entries: [string, string][]) {
@@ -22,14 +23,16 @@ function deps(overrides: Partial<ContactDeps> = {}) {
   const services = vi.fn(async (locale: 'es' | 'en') =>
     locale === 'en' ? ['Finance'] : ['Finanzas'],
   );
+  const verify = vi.fn(async (token: string) => token === 'token-ok');
   const all: ContactDeps = {
     services,
+    verify,
     limiter: createRateLimiter({ limit: 5, windowMs: 1000 }),
     send: async (message) => void sent.push(message),
     log: vi.fn(),
     ...overrides,
   };
-  return { all, sent, services };
+  return { all, sent, services, verify };
 }
 
 const read = async (response: Response) => ({
@@ -57,9 +60,64 @@ describe('handleContact', () => {
     ]);
   });
 
+  it('passes the token and the IP to the Turnstile check', async () => {
+    const { all, verify } = deps();
+    await handleContact(post(valid), '1.1.1.1', all);
+    expect(verify).toHaveBeenCalledWith('token-ok', '1.1.1.1');
+  });
+
+  it('refuses a rejected or missing token without sending', async () => {
+    const { all, sent, verify } = deps();
+    const bad = valid.map(([k, v]): [string, string] =>
+      k === 'cf-turnstile-response' ? [k, 'forged'] : [k, v],
+    );
+    expect(await read(await handleContact(post(bad), '1.1.1.1', all))).toEqual({
+      status: 403,
+      body: { ok: false, error: 'captcha' },
+    });
+    const missing = valid.filter(([k]) => k !== 'cf-turnstile-response');
+    expect((await handleContact(post(missing), '1.1.1.1', all)).status).toBe(403);
+    expect(verify).toHaveBeenLastCalledWith('', '1.1.1.1');
+    expect(sent).toEqual([]);
+  });
+
+  it('reads a file in the token field as an empty token', async () => {
+    const { all, verify } = deps();
+    const body = new FormData();
+    for (const [k, v] of valid.filter(([k]) => k !== 'cf-turnstile-response')) body.append(k, v);
+    body.append('cf-turnstile-response', new Blob(['token-ok']), 't.txt');
+    const request = new Request('http://localhost/api/contacto', { method: 'POST', body });
+    expect((await handleContact(request, '1.1.1.1', all)).status).toBe(403);
+    expect(verify).toHaveBeenCalledWith('', '1.1.1.1');
+  });
+
+  it('answers a send error when Turnstile cannot be reached, and logs it', async () => {
+    const failure = new Error('siteverify down');
+    const { all, sent } = deps({ verify: async () => Promise.reject(failure) });
+    expect(await read(await handleContact(post(valid), '1.1.1.1', all))).toEqual({
+      status: 502,
+      body: { ok: false, error: 'send' },
+    });
+    expect(all.log).toHaveBeenCalledWith('contact: Turnstile could not verify the token', failure);
+    expect(sent).toEqual([]);
+  });
+
+  it('checks the token before validating the fields', async () => {
+    const { all, services } = deps();
+    expect((await handleContact(post([['idioma', 'xx']]), '1.1.1.1', all)).status).toBe(403);
+    expect(services).not.toHaveBeenCalled();
+  });
+
   it('answers the errors by field without sending', async () => {
     const { all, sent, services } = deps();
-    const response = await handleContact(post([['idioma', 'xx']]), '1.1.1.1', all);
+    const response = await handleContact(
+      post([
+        ['idioma', 'xx'],
+        ['cf-turnstile-response', 'token-ok'],
+      ]),
+      '1.1.1.1',
+      all,
+    );
     expect(await read(response)).toEqual({
       status: 422,
       body: {
@@ -85,10 +143,11 @@ describe('handleContact', () => {
   });
 
   it('drops a honeypot submission with a success', async () => {
-    const { all, sent } = deps();
+    const { all, sent, verify } = deps();
     const response = await handleContact(post([...valid, ['botcheck', 'on']]), '1.1.1.1', all);
     expect(await read(response)).toEqual({ status: 200, body: { ok: true } });
     expect(sent).toEqual([]);
+    expect(verify).not.toHaveBeenCalled();
   });
 
   it('does not count honeypot submissions against the limit', async () => {
@@ -107,6 +166,7 @@ describe('handleContact', () => {
       body: { ok: false, error: 'rateLimited' },
     });
     expect(sent).toHaveLength(5);
+    expect(all.verify).toHaveBeenCalledTimes(5);
     expect((await handleContact(post(valid), '2.2.2.2', all)).status).toBe(200);
   });
 

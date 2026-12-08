@@ -1,16 +1,19 @@
 import { contactLocale, parseContact, type ContactMessage } from '@/lib/contact-form';
 import type { RateLimiter } from '@/lib/rate-limit';
+import { turnstileField } from '@/lib/turnstile';
 
 export interface ContactDeps {
   /** Checkbox options of the given language (collection `home`). */
   services: (locale: 'es' | 'en') => Promise<readonly string[]>;
   limiter: RateLimiter;
+  /** Checks the Turnstile token; throws when Cloudflare cannot answer. */
+  verify: (token: string, ip: string) => Promise<boolean>;
   send: (message: ContactMessage) => Promise<void>;
   /** Where failures are reported; defaults to console.error. */
   log?: (message: string, error: unknown) => void;
 }
 
-export type ContactError = 'invalid' | 'rateLimited' | 'send';
+export type ContactError = 'invalid' | 'rateLimited' | 'captcha' | 'send';
 
 const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), {
@@ -26,7 +29,8 @@ export function clientIp(request: Request, connectionAddress: string | undefined
 /**
  * POST /api/contacto. Always answers JSON:
  * 200 `{ ok: true }` · 400/422 `{ ok: false, error: 'invalid', errors? }` ·
- * 429 `{ ok: false, error: 'rateLimited' }` · 502 `{ ok: false, error: 'send' }`.
+ * 403 `{ ok: false, error: 'captcha' }` · 429 `{ ok: false, error: 'rateLimited' }` ·
+ * 502 `{ ok: false, error: 'send' }` (mail or Turnstile unreachable).
  */
 export async function handleContact(
   request: Request,
@@ -46,6 +50,16 @@ export async function handleContact(
   if (form.get('botcheck')) return json(200, { ok: true });
 
   if (!deps.limiter.take(ip)) return json(429, { ok: false, error: 'rateLimited' });
+
+  const token = form.get(turnstileField);
+  let human: boolean;
+  try {
+    human = await deps.verify(typeof token === 'string' ? token : '', ip);
+  } catch (error) {
+    log('contact: Turnstile could not verify the token', error);
+    return json(502, { ok: false, error: 'send' });
+  }
+  if (!human) return json(403, { ok: false, error: 'captcha' });
 
   const services = await deps.services(contactLocale(form.get('idioma')) ?? 'es');
   const parsed = parseContact(form, services);
