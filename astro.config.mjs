@@ -1,10 +1,14 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
+import node from '@astrojs/node';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://luismorinigo.com',
   trailingSlash: 'always',
+  // Static pages plus on-demand routes (only /api/contacto) served by Node on
+  // Railway (ADR-A-008). `npm start` runs the server after checking its secrets.
+  adapter: node({ mode: 'standalone' }),
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],
@@ -24,12 +28,37 @@ export default defineConfig({
         access: 'public',
         optional: true,
       }),
-      // Web3Forms access key: public by design (it only allows sending to the
-      // address registered with it). Empty hides the contact form.
+      // Web3Forms access key: still used by the form until spec 86 T6 replaces it.
       PUBLIC_WEB3FORMS_KEY: envField.string({
         context: 'client',
         access: 'public',
         optional: true,
+      }),
+      // Cloudflare Turnstile site key (public). Empty in development uses
+      // Cloudflare's always-pass test key; required with PUBLIC_ENV=production.
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+      }),
+      // Server only (principle 8): never reach the client bundle.
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      TURNSTILE_SECRET_KEY: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      CONTACT_TO: envField.string({
+        context: 'server',
+        access: 'secret',
+        default: 'consultas@luismorinigo.com',
+      }),
+      CONTACT_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Local Mailpit HTTP API: development mail without a Resend key.
+      MAILPIT_URL: envField.string({
+        context: 'server',
+        access: 'secret',
+        default: 'http://127.0.0.1:8045',
       }),
       PUBLIC_LINKEDIN_URL: envField.string({ context: 'client', access: 'public', optional: true }),
       PUBLIC_GITHUB_URL: envField.string({ context: 'client', access: 'public', optional: true }),

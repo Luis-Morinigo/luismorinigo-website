@@ -1,5 +1,5 @@
 // Per-page weight budget (harness: docs/conventions/frontend.md §6, principle 7).
-// For every HTML page in dist/, sums the gzip size of the JS and CSS it loads
+// For every HTML page in dist/client/, sums the gzip size of the JS and CSS it loads
 // (external and inline) and the size of the fonts its CSS references, and
 // fails when a page goes over budget.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -54,14 +54,15 @@ export function measurePage(dist, htmlPath) {
 }
 
 function main() {
-  const dist = 'dist';
+  // The Node adapter splits the build: static pages and assets live in dist/client.
+  const dist = 'dist/client';
   if (!existsSync(dist)) {
-    console.error('size: dist/ not found, run `npm run build` first');
+    console.error('size: dist/client/ not found, run `npm run build` first');
     process.exit(1);
   }
   const pages = htmlFiles(dist);
   if (pages.length === 0) {
-    console.error('size: no HTML pages in dist/');
+    console.error('size: no HTML pages in dist/client/');
     process.exit(1);
   }
 
