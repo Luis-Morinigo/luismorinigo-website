@@ -71,9 +71,23 @@ const networkNames: Record<SocialNetwork, string> = {
   </div>
 
   <div class="mx-auto flex max-w-310 flex-wrap justify-between gap-2 border-t border-secondary px-4 pt-5 pb-24 text-sm sm:pb-8 sm:px-6 lg:px-10">
-    <p>
+    <p class="self-center">
       &copy; {year} {siteName}. {t(locale, 'footer.rights')}
     </p>
-    <p>{t(locale, 'footer.mission')}</p>
+    <nav aria-label={t(locale, 'footer.legal')}>
+      <ul class="flex flex-wrap gap-x-5">
+        {(['privacidad', 'terminos'] as const).map((page) => (
+          <li>
+            <a
+              href={localizedPath(locale, `/${page}/`)}
+              class="inline-flex min-h-11 items-center underline-offset-4 hover:text-primary hover:underline"
+            >
+              {t(locale, page === 'privacidad' ? 'footer.privacy' : 'footer.terms')}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p class="self-center">{t(locale, 'footer.mission')}</p>
   </div>
 </footer>

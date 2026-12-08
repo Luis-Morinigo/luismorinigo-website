@@ -86,5 +86,8 @@
   "resources.others": "Otros artículos",
   "nav.resources": "Recursos",
   "legal.updated": "Última actualización: ",
-  "legal.index": "Contenido"
+  "legal.index": "Contenido",
+  "footer.legal": "Legales",
+  "footer.privacy": "Privacidad",
+  "footer.terms": "Términos de uso"
 }
