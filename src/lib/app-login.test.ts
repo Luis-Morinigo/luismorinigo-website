@@ -20,6 +20,10 @@ describe('appLoginUrl', () => {
     );
   });
 
+  it('allows https in every environment', () => {
+    expect(appLoginUrl('https://x.test/login', 'es', false)).toBe('https://x.test/login?lang=es');
+  });
+
   it('allows http only outside production', () => {
     expect(appLoginUrl('http://localhost:5180/login', 'es', false)).toBe(
       'http://localhost:5180/login?lang=es',

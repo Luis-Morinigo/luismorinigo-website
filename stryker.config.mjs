@@ -5,15 +5,8 @@
 export default {
   testRunner: 'vitest',
   vitest: { configFile: 'vitest.config.ts' },
-  // Spec 86: contact endpoint modules.
-  mutate: [
-    'src/lib/contact-form.ts',
-    'src/lib/contact-handler.ts',
-    'src/lib/contact-mail.ts',
-    'src/lib/rate-limit.ts',
-    'src/lib/turnstile.ts',
-    'src/lib/server-env.ts',
-  ],
+  // Spec 87: contact consent and the platform login URL.
+  mutate: ['src/lib/contact-form.ts', 'src/lib/app-login.ts'],
   coverageAnalysis: 'perTest',
   reporters: ['clear-text', 'progress', 'html'],
   htmlReporter: { fileName: 'reports/mutation/index.html' },
