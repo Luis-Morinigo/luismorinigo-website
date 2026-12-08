@@ -94,5 +94,6 @@
   "contact.consentLink": "privacy policy",
   "contact.errorConsent": "To send, please accept the privacy policy.",
   "header.login": "Log in",
-  "footer.clients": "Already a client?"
+  "footer.clients": "Already a client?",
+  "schema.jobTitle": "Finance consultant and custom software developer"
 }

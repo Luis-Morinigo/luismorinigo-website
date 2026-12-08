@@ -94,5 +94,6 @@
   "contact.consentLink": "política de privacidad",
   "contact.errorConsent": "Para enviar, aceptá la política de privacidad.",
   "header.login": "Ingresar",
-  "footer.clients": "¿Ya sos cliente?"
+  "footer.clients": "¿Ya sos cliente?",
+  "schema.jobTitle": "Consultor en finanzas y desarrollador de sistemas a medida"
 }

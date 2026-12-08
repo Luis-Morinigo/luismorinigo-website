@@ -1,0 +1,28 @@
+---
+import { getImage } from 'astro:assets';
+import { contactEmail, siteName, social } from '@/config/site';
+import { localizedPath, t, toLocale } from '@/i18n';
+import { getHome } from '@/lib/content';
+import { homeGraph, jsonLd } from '@/lib/structured-data';
+
+// JSON-LD of the home (spec 105, RF-3): Person + ProfessionalService.
+const locale = toLocale(Astro.currentLocale);
+const home = (await getHome(locale)).data;
+const site = Astro.site ?? new URL('https://luismorinigo.com');
+const photo = home.about.photo ? await getImage({ src: home.about.photo, width: 800 }) : null;
+
+const graph = homeGraph({
+  locale,
+  url: new URL(localizedPath(locale, '/'), site).href,
+  site: new URL('/', site).href,
+  name: siteName,
+  jobTitle: t(locale, 'schema.jobTitle'),
+  description: t(locale, 'meta.description'),
+  email: contactEmail,
+  sameAs: social.map((link) => link.href),
+  image: photo ? new URL(photo.src, site).href : undefined,
+  services: home.services.items,
+});
+---
+
+<script is:inline type="application/ld+json" set:html={jsonLd(graph)} />
