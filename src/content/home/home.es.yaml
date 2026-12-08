@@ -5,7 +5,7 @@ title: Luis Morinigo — Finanzas y sistemas a medida para pymes
 hero:
   slides:
     - eyebrow: Finanzas + Desarrollo de Software
-      title: Optimiza tu Rentabilidad
+      title: Optimizá tu Rentabilidad
       highlight: con Tecnología a Medida
       description: Con 15 años de experiencia, transformo tus procesos financieros en ventajas competitivas.
     - eyebrow: Metodologías LEAN & SCRUM
@@ -15,17 +15,28 @@ hero:
     - eyebrow: Partner Estratégico para Pymes
       title: Convierto tus Desafíos en
       highlight: Oportunidades de Escala
-      description: Mi misión es ser el socio que necesitas para crecer de forma ordenada y sostenible.
-  secondaryCta: Descubre más
+      description: Mi misión es ser el socio que necesitás para crecer de forma ordenada y sostenible.
+  secondaryCta: Descubrí más
 
 about:
   title: Finanzas, Procesos y Tecnología para
   highlight: Mejorar tu Gestión
   lead: Experiencia corporativa aplicada a tu Pyme.
   paragraphs:
-    - 15 años de experiencia en áreas financieras dentro de compañías multinacionales como **Bimbo, Wal-Mart y SC Johnson**, aplicando metodologías de mejora continua y desarrollo tecnológico.
-    - Hoy mi misión es ayudar a pymes y emprendedores a ordenar y profesionalizar su gestión mediante procesos eficientes, desarrollando tecnologías adecuadas y equipos preparados para tomar mejores decisiones.
-  companies: [Bimbo, Wal-Mart, SC Johnson]
+    - 'La mayoría de los sistemas fracasan por lo mismo: se diseñan lejos de las personas que hacen el trabajo.'
+    - 'Durante 15 años trabajé en finanzas de multinacionales, desarrollando herramientas para mejorar procesos. Hoy uso esa experiencia para ordenar y profesionalizar la gestión de pymes y emprendedores: detectar dónde pierden tiempo y dinero, qué información les falta para decidir, y luego desarrollar la herramienta que lo resuelve.'
+    - '**No implemento soluciones desde afuera: me sumo a tu equipo.**'
+  steps:
+    - Escuchamos a quienes llevan adelante el proceso.
+    - Acordamos juntos las reglas y prioridades.
+    - Construimos la herramienta que necesitan.
+    - Acompañamos hasta que el equipo la use con autonomía.
+  # logo: ./<file>.svg on a company replaces its placeholder (path relative to this file).
+  companies:
+    - name: Laboratorio Phoenix
+    - name: Wal-Mart
+    - name: Bimbo
+    - name: SC Johnson
   # photo: ./luis.jpg  (path relative to this file; replaces the placeholder)
   photoAlt: Luis Morinigo
 
@@ -46,22 +57,25 @@ methodology:
       featured: true
 
 services:
-  title: 'Mis Servicios:'
-  highlight: La Fusión Estratégica
-  lead: Estas son las herramientas que uso para generar un impacto real en tu negocio.
+  title: Soluciones que
+  highlight: aplico
+  lead: No vendo una tecnología. Analizo el proceso y aplico la que lo resuelve con menos costo y menos riesgo.
   items:
-    - icon: briefcase
-      title: Finanzas Corporativas
-      text: Análisis de rentabilidad, gestión de tesorería, optimización de créditos y cobranzas para maximizar tu flujo de caja.
-    - icon: code
-      title: Desarrollo de Software
-      text: Creación de aplicaciones a medida, APIs y sistemas internos que se adaptan perfectamente a tus necesidades operativas.
-    - icon: trending-up
-      title: Optimización de Procesos
-      text: Aplicación de RPA, macros y scripts para automatizar tareas repetitivas, liberando tiempo y reduciendo errores humanos.
+    - icon: monitor
+      title: SaaS a medida
+      text: Un sistema propio cuando ninguno del mercado se ajusta a cómo trabajás.
+    - icon: zap
+      title: Automatizaciones
+      text: 'Las tareas repetitivas pasan a ejecutarse solas: RPA, macros y scripts.'
+    - icon: workflow
+      title: Integraciones
+      text: Tus sistemas conversan entre sí por API, sin copiar y pegar datos.
+    - icon: file-text
+      title: IA sobre tus documentos (RAG)
+      text: Un asistente que responde con tus propios manuales, políticas y datos.
     - icon: users
-      title: Capacitación y Desarrollo
-      text: Formación de equipos para que adopten nuevas tecnologías y metodologías, asegurando un crecimiento autónomo y sostenible.
+      title: Capacitación
+      text: Tu equipo adopta la herramienta y sigue mejorando por su cuenta.
 
 testimonials:
   title: Confían en
@@ -74,23 +88,23 @@ projects:
   lead: Ejemplos de cómo transformo la gestión empresarial.
 
 contact:
-  title: ¿Listo para
-  highlight: escalar tu negocio?
-  lead: Cuéntame sobre tu proyecto. El primer paso para una gran transformación es una buena conversación.
-  services: [Finanzas, Desarrollo de software, Optimización de procesos, Capacitación y desarrollo]
+  title: Contame qué proceso
+  highlight: te quita el sueño
+  lead: No hace falta que sepas qué tecnología necesitás. Describí el problema y en la primera conversación vemos por dónde conviene empezar.
+  services: [SaaS a medida, Automatizaciones, Integraciones, IA sobre mis documentos, Capacitación]
 
 chatbot:
   greeting: ¡Hola! Soy el asistente virtual de Luis. ¿Cómo puedo ayudarte?
   replies:
     - label: Servicios
-      answer: Luis ofrece consultoría en Finanzas Corporativas, Desarrollo de Software a medida, Optimización de Procesos y Capacitación.
+      answer: 'Luis aplica la solución que tu proceso necesita: SaaS a medida, automatizaciones, integraciones, IA sobre tus documentos (RAG) y capacitación.'
       section: servicios
-      linkLabel: Ver los servicios
+      linkLabel: Ver las soluciones
     - label: Proyectos
-      answer: Puedes ver algunos de los proyectos y soluciones en la sección Proyectos.
+      answer: Podés ver algunos de los proyectos y soluciones en la sección Proyectos.
       section: proyectos
       linkLabel: Ver los proyectos
     - label: Contacto
-      answer: Puedes escribirle a Luis desde el formulario de contacto o seguir la conversación por WhatsApp.
+      answer: Podés escribirle a Luis desde el formulario de contacto o seguir la conversación por WhatsApp.
       section: contacto
       linkLabel: Ir al formulario

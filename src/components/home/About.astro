@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Card from '@/components/Card.astro';
+import PauseButton from '@/components/PauseButton.astro';
 import Section from '@/components/Section.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { t, toLocale } from '@/i18n';
@@ -62,15 +63,63 @@ const locale = toLocale(Astro.currentLocale);
           )}
         </p>
       ))}
+      <ol class="mb-1 list-decimal space-y-2 pl-6 text-lg leading-relaxed text-foreground/85 marker:font-bold marker:text-primary">
+        {about.steps.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
       {about.companies.length > 0 && (
-        <ul class="mt-7 flex flex-wrap gap-x-7 gap-y-2.5 border-t border-border pt-5.5">
-          {about.companies.map((company) => (
-            <li class="font-display text-xl font-extrabold tracking-display text-muted-foreground">
-              {company}
-            </li>
-          ))}
-        </ul>
+        // Moves on its own only with JS and motion allowed; pauses on hover, focus or the button.
+        <div class="mt-7 flex items-center gap-4 border-t border-border pt-5.5" data-marquee>
+          <div
+            class="marquee min-w-0 flex-1"
+            role="group"
+            aria-label={t(locale, 'about.companiesLabel')}
+          >
+            <div class="marquee-track">
+              {[false, true].map((copy) => (
+                <ul
+                  class:list={['marquee-group', copy && 'marquee-copy']}
+                  aria-hidden={copy ? 'true' : undefined}
+                >
+                  {about.companies.map((company) => (
+                    <li class="flex shrink-0 items-center gap-3">
+                      {company.logo ? (
+                        <Image
+                          src={company.logo}
+                          alt=""
+                          height={40}
+                          class="h-10 w-auto max-w-24 object-contain"
+                        />
+                      ) : (
+                        // Placeholder only while the entry is a draft: the schema requires the logo to publish.
+                        <span
+                          class="flex h-10 w-16 items-center justify-center rounded-control border border-dashed border-border text-xs text-muted-foreground"
+                          aria-hidden="true"
+                        >
+                          [{t(locale, 'placeholder.companyLogo')}]
+                        </span>
+                      )}
+                      <span class="font-display text-xl font-extrabold tracking-display whitespace-nowrap text-muted-foreground">
+                        {company.name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+          <PauseButton
+            class="js-only"
+            pauseLabel={t(locale, 'about.companiesPause')}
+            playLabel={t(locale, 'about.companiesPlay')}
+          />
+        </div>
       )}
     </Card>
   </div>
 </Section>
+
+<script>
+  import '@/scripts/marquee';
+</script>

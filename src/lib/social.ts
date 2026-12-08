@@ -3,23 +3,25 @@ export type SocialNetwork = (typeof socialNetworks)[number];
 
 export interface SocialLink {
   network: SocialNetwork;
-  href: string;
+  /** Profile URL, or null while it is not configured: the icon then renders without a link. */
+  href: string | null;
 }
 
 /**
- * Keeps only the networks with a configured URL, in a fixed order, so an
- * empty variable hides its icon instead of rendering a dead link.
- * A value that is not an https URL throws to fail the build.
+ * Every network in a fixed order, each with its profile URL or null. The footer
+ * always shows the four icons; the production build requires every URL
+ * (`assertProductionEnv` in `src/config/site.ts`), so an icon without a link
+ * never gets published. A value that is not an https URL throws to fail the build.
  */
 export function socialLinks(
   urls: Partial<Record<SocialNetwork, string | undefined>>,
 ): SocialLink[] {
-  return socialNetworks.flatMap((network) => {
+  return socialNetworks.map((network) => {
     const href = urls[network]?.trim() ?? '';
-    if (href === '') return [];
+    if (href === '') return { network, href: null };
     if (!URL.canParse(href) || new URL(href).protocol !== 'https:') {
       throw new Error(`Social URL for "${network}" must be an https URL, got "${href}"`);
     }
-    return [{ network, href }];
+    return { network, href };
   });
 }

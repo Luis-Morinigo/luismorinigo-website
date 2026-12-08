@@ -23,9 +23,20 @@ about:
   highlight: Improve your Management
   lead: Corporate experience applied to your SME.
   paragraphs:
-    - 15 years of experience in finance departments of multinational companies such as **Bimbo, Wal-Mart and SC Johnson**, applying continuous improvement methodologies and technology development.
-    - Today my mission is to help SMEs and entrepreneurs organize and professionalize their management through efficient processes, the right technology and teams ready to make better decisions.
-  companies: [Bimbo, Wal-Mart, SC Johnson]
+    - 'Most systems fail for the same reason: they are designed far from the people who do the work.'
+    - 'For 15 years I worked in finance at multinational companies, building tools to improve processes. Today I use that experience to organize and professionalize the management of SMEs and entrepreneurs: finding where they lose time and money, what information they are missing to decide, and then building the tool that solves it.'
+    - "**I don't implement solutions from the outside: I join your team.**"
+  steps:
+    - We listen to the people who run the process.
+    - We agree on the rules and priorities together.
+    - We build the tool they need.
+    - We stay until the team uses it on its own.
+  # logo: ./<file>.svg on a company replaces its placeholder (path relative to this file).
+  companies:
+    - name: Laboratorio Phoenix
+    - name: Wal-Mart
+    - name: Bimbo
+    - name: SC Johnson
   # photo: ./luis.jpg  (path relative to this file; replaces the placeholder)
   photoAlt: Luis Morinigo
 
@@ -46,22 +57,25 @@ methodology:
       featured: true
 
 services:
-  title: 'My Services:'
-  highlight: The Strategic Fusion
-  lead: These are the tools I use to make a real impact on your business.
+  title: Solutions I
+  highlight: apply
+  lead: I don't sell a technology. I analyze the process and apply the one that solves it with the least cost and risk.
   items:
-    - icon: briefcase
-      title: Corporate Finance
-      text: Profitability analysis, treasury management, and credit and collections optimization to maximize your cash flow.
-    - icon: code
-      title: Software Development
-      text: Custom applications, APIs and internal systems that fit your operational needs perfectly.
-    - icon: trending-up
-      title: Process Optimization
-      text: RPA, macros and scripts to automate repetitive tasks, freeing up time and reducing human error.
+    - icon: monitor
+      title: Custom SaaS
+      text: A system of your own when nothing on the market fits the way you work.
+    - icon: zap
+      title: Automations
+      text: 'Repetitive tasks start running on their own: RPA, macros and scripts.'
+    - icon: workflow
+      title: Integrations
+      text: Your systems talk to each other through APIs, with no copying and pasting of data.
+    - icon: file-text
+      title: AI on your documents (RAG)
+      text: An assistant that answers from your own manuals, policies and data.
     - icon: users
-      title: Training and Development
-      text: Training teams to adopt new technologies and methodologies, ensuring autonomous and sustainable growth.
+      title: Training
+      text: Your team adopts the tool and keeps improving on its own.
 
 testimonials:
   title: They Trust
@@ -74,18 +88,18 @@ projects:
   lead: Examples of how I transform business management.
 
 contact:
-  title: Ready to
-  highlight: scale your business?
-  lead: Tell me about your project. The first step to a great transformation is a good conversation.
-  services: [Finance, Software development, Process optimization, Training and development]
+  title: Tell me which process
+  highlight: keeps you up at night
+  lead: You don't need to know which technology you need. Describe the problem and in our first conversation we'll see where it makes sense to start.
+  services: [Custom SaaS, Automations, Integrations, AI on my documents, Training]
 
 chatbot:
   greeting: Hi! I'm Luis's virtual assistant. How can I help you?
   replies:
     - label: Services
-      answer: Luis offers consulting in Corporate Finance, Custom Software Development, Process Optimization and Training.
+      answer: 'Luis applies the solution your process needs: custom SaaS, automations, integrations, AI on your documents (RAG) and training.'
       section: servicios
-      linkLabel: See the services
+      linkLabel: See the solutions
     - label: Projects
       answer: You can see some of the projects and solutions in the Projects section.
       section: proyectos

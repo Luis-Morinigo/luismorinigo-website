@@ -28,7 +28,13 @@ export const social = socialLinks({
 });
 
 /** Variables the published site cannot do without: the build of main fails if one is empty. */
-assertProductionEnv(PUBLIC_ENV, { PUBLIC_WEB3FORMS_KEY });
+assertProductionEnv(PUBLIC_ENV, {
+  PUBLIC_WEB3FORMS_KEY,
+  PUBLIC_LINKEDIN_URL,
+  PUBLIC_GITHUB_URL,
+  PUBLIC_X_URL,
+  PUBLIC_INSTAGRAM_URL,
+});
 
 /** Access key of the contact form, or null to hide the form. */
 export const contactFormKey = web3formsKey(PUBLIC_WEB3FORMS_KEY);
