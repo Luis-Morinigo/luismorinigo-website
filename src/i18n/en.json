@@ -95,5 +95,8 @@
   "contact.errorConsent": "To send, please accept the privacy policy.",
   "header.login": "Log in",
   "footer.clients": "Already a client?",
-  "schema.jobTitle": "Finance consultant and custom software developer"
+  "schema.jobTitle": "Finance consultant and custom software developer",
+  "notFound.title": "This page does not exist",
+  "notFound.text": "The link may be mistyped or the page may have moved.",
+  "notFound.home": "Back to home"
 }

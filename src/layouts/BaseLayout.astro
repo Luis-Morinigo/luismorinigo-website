@@ -18,7 +18,7 @@ interface Props {
   /** "article" for Recursos articles, with their publication date. */
   ogType?: 'website' | 'article';
   publishedTime?: Date;
-  /** Keeps the page out of search results (e.g. the thank-you page). */
+  /** Keeps the page out of search results, without canonical or hreflang (e.g. the 404). */
   noindex?: boolean;
 }
 
@@ -58,12 +58,17 @@ const ogLocales: Record<string, string> = { es: 'es_AR', en: 'en_US' };
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
-    {alternates.map((a) => (
-      <link rel="alternate" hreflang={a.hreflang} href={a.href} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {alternates.map((a) => (
+          <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={xDefault} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content={ogType} />
