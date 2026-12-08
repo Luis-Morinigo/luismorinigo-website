@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Card from '@/components/Card.astro';
 import Icon from '@/components/Icon.astro';
@@ -18,12 +18,24 @@ const { data } = article;
 const locale = toLocale(Astro.currentLocale);
 const { Content } = await render(article);
 const others = (await getArticles(locale)).filter((a) => a.id !== article.id).slice(0, 3);
+// Social preview: the cover cropped to 1200 × 630 when there is one.
+const ogImage = data.cover
+  ? (await getImage({ src: data.cover, width: 1200, height: 630, fit: 'cover', format: 'jpeg' }))
+      .src
+  : undefined;
 const date = data.date
   ? new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(data.date)
   : null;
 ---
 
-<BaseLayout title={`${data.title} — Luis Morinigo`} description={data.description}>
+<BaseLayout
+  title={`${data.title} — Luis Morinigo`}
+  description={data.description}
+  ogImage={ogImage}
+  ogImageAlt={data.cover ? data.coverAlt : undefined}
+  ogType="article"
+  publishedTime={data.date}
+>
   <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
     <a
       href={localizedPath(locale, '/recursos/')}

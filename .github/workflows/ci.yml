@@ -18,7 +18,8 @@ jobs:
       # Builds for main (pushes and PRs into it) fail on draft content (principle 2).
       PUBLIC_ENV: ${{ (github.ref == 'refs/heads/main' || github.base_ref == 'main') && 'production' || 'development' }}
       PUBLIC_WHATSAPP_NUMBER: ${{ vars.PUBLIC_WHATSAPP_NUMBER }}
-      PUBLIC_WEB3FORMS_KEY: ${{ vars.PUBLIC_WEB3FORMS_KEY }}
+      PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+      PUBLIC_APP_LOGIN_URL: ${{ vars.PUBLIC_APP_LOGIN_URL }}
       PUBLIC_LINKEDIN_URL: ${{ vars.PUBLIC_LINKEDIN_URL }}
       PUBLIC_GITHUB_URL: ${{ vars.PUBLIC_GITHUB_URL }}
       PUBLIC_X_URL: ${{ vars.PUBLIC_X_URL }}
@@ -51,3 +52,9 @@ jobs:
 
       - name: Weight budget
         run: npm run size
+
+      - name: No secrets in the client
+        run: npm run audit:client
+
+      - name: SEO tags, language pairs and sitemap
+        run: npm run audit:seo

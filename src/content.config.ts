@@ -12,7 +12,16 @@ const yamlFiles = (base: string) =>
   });
 
 /** Collections with one file per language (`<slug>.es.yaml`, `<slug>.en.yaml`). */
-export const localizedCollections = ['home', 'testimonials', 'projects', 'articles'] as const;
+export const localizedCollections = [
+  'home',
+  'testimonials',
+  'projects',
+  'articles',
+  'legal',
+] as const;
+
+/** Legal pages: one Markdown file per page and language (`privacidad.es.md`). */
+export const legalPages = ['privacidad', 'terminos'] as const;
 
 const methodologyIcons = ['recycle', 'zap', 'combine'] as const;
 const serviceIcons = ['monitor', 'zap', 'workflow', 'file-text', 'users'] as const;
@@ -195,4 +204,23 @@ const articles = defineCollection({
       }),
 });
 
-export const collections = { home, testimonials, projects, clients, articles };
+/**
+ * Privacy policy and terms of use. Sections are `##` headings without numbers
+ * (the page numbers them), so each anchor is the plain slug: `#cookies`.
+ * `draft: true` while data is missing (tax id, address, lawyer review).
+ */
+const legal = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/legal',
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: z.object({
+    draft: z.boolean(),
+    title: z.string().min(1),
+    description: z.string().min(1),
+    updated: z.coerce.date(),
+  }),
+});
+
+export const collections = { home, testimonials, projects, clients, articles, legal };

@@ -2,7 +2,9 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { PUBLIC_ENV } from 'astro:env/client';
-import { localizedCollections } from '@/content.config';
+import { localizedCollections, type legalPages } from '@/content.config';
+
+export type LegalPage = (typeof legalPages)[number];
 import { locales, type Locale } from '@/i18n';
 import { findMissingDownloads, sortArticles } from '@/lib/articles';
 import { assertContent } from '@/lib/content-guard';
@@ -21,6 +23,7 @@ export function checkContent(): Promise<void> {
       getCollection('projects'),
       getCollection('clients'),
       getCollection('articles'),
+      getCollection('legal'),
     ]);
     assertContent(all.flat(), { env: PUBLIC_ENV, localizedCollections, locales });
 
@@ -66,3 +69,10 @@ export async function getArticles(locale: Locale) {
 /** "5-estrategias.es" → "5-estrategias": the slug shared by both languages. */
 export const articleSlug = (entry: CollectionEntry<'articles'>) =>
   entry.id.replace(/\.[a-z]{2}$/, '');
+
+/** A legal page in the given language; every page exists in both (checked on build). */
+export async function getLegal(page: LegalPage, locale: Locale): Promise<CollectionEntry<'legal'>> {
+  const entry = await getEntry('legal', `${page}.${locale}`);
+  if (!entry) throw new Error(`Missing content entry legal/${page}.${locale}`);
+  return entry;
+}

@@ -11,9 +11,14 @@ interface Props {
   /** Page title; defaults to the site title. */
   title?: string;
   description?: string;
-  /** Path under public/ or absolute URL. */
+  /** Path under public/ or absolute URL; 1200 × 630. */
   ogImage?: string;
-  /** Keeps the page out of search results (e.g. the thank-you page). */
+  /** Alt text of ogImage; defaults to the logo's. */
+  ogImageAlt?: string;
+  /** "article" for Recursos articles, with their publication date. */
+  ogType?: 'website' | 'article';
+  publishedTime?: Date;
+  /** Keeps the page out of search results, without canonical or hreflang (e.g. the 404). */
   noindex?: boolean;
 }
 
@@ -25,6 +30,9 @@ const {
   title = t(locale, 'meta.title'),
   description = t(locale, 'meta.description'),
   ogImage = '/og-default.png',
+  ogImageAlt = t(locale, 'meta.ogAlt'),
+  ogType = 'website',
+  publishedTime,
   noindex = false,
 } = Astro.props;
 
@@ -36,6 +44,8 @@ const alternates = locales.map((l) => ({
 }));
 const xDefault = new URL(localizedPath(defaultLocale, Astro.url.pathname), site).href;
 const ogImageUrl = new URL(ogImage, site).href;
+// Open Graph locales (language_TERRITORY): the page's and the other one.
+const ogLocales: Record<string, string> = { es: 'es_AR', en: 'en_US' };
 ---
 
 <!doctype html>
@@ -48,15 +58,29 @@ const ogImageUrl = new URL(ogImage, site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
-    {alternates.map((a) => (
-      <link rel="alternate" hreflang={a.hreflang} href={a.href} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {alternates.map((a) => (
+          <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={xDefault} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={ogLocales[locale]} />
+    {locales
+      .filter((l) => l !== locale)
+      .map((l) => (
+        <meta property="og:locale:alternate" content={ogLocales[l]} />
+      ))}
+    {publishedTime && (
+      <meta property="article:published_time" content={publishedTime.toISOString()} />
+    )}
     <meta property="og:site_name" content="Luis Morinigo" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -64,8 +88,9 @@ const ogImageUrl = new URL(ogImage, site).href;
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t(locale, 'meta.ogAlt')} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col">
     <Header />

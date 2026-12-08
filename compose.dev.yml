@@ -1,0 +1,17 @@
+# Local services for development only (never deployed).
+#   docker compose -f compose.dev.yml up -d
+# Mailpit catches the contact form mail when RESEND_API_KEY is empty: open
+# http://localhost:8045. Ports 1045/8045 avoid other local projects' Mailpit
+# instances (1025/8025 and 1035/8035); see the harness docs/development.md.
+name: luismorinigo-website
+
+services:
+  mailpit:
+    image: axllent/mailpit:v1.34
+    container_name: luismorinigo_mailpit
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:1045:1025' # SMTP
+      - '127.0.0.1:8045:8025' # web UI and HTTP API
+    environment:
+      MP_MAX_MESSAGES: 500

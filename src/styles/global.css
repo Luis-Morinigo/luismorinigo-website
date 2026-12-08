@@ -149,6 +149,11 @@
 
 /* Entrance animation (src/scripts/reveal.ts). Hidden only with JS and motion allowed. */
 @media (prefers-reduced-motion: no-preference) {
+  /* The contact form needs JavaScript (Turnstile); <noscript> shows a notice instead. */
+  html:not(.js) .contact-form-card {
+    display: none;
+  }
+
   .js [data-reveal] {
     opacity: 0;
     translate: 0 1rem;
@@ -198,6 +203,31 @@ html:not(.js) .js-only {
   }
   & a {
     @apply text-primary underline underline-offset-4;
+  }
+}
+
+/* Legal pages: sections numbered by the page, so the anchors stay plain (#cookies). */
+@utility legal-body {
+  counter-reset: legal;
+
+  & h2 {
+    counter-increment: legal;
+    scroll-margin-top: 6rem;
+  }
+  & h2::before {
+    content: counter(legal) '. ';
+    @apply text-primary;
+  }
+}
+
+@utility legal-index {
+  @apply list-decimal space-y-1.5 pl-6 text-base;
+
+  & li::marker {
+    @apply text-primary;
+  }
+  & a {
+    @apply text-foreground/85 underline-offset-4 hover:text-primary hover:underline;
   }
 }
 

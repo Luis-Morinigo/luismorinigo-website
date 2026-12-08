@@ -2,7 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import Card from '@/components/Card.astro';
 import Icon from '@/components/Icon.astro';
-import { contactEmail, contactFormKey, whatsappLink } from '@/config/site';
+import { contactEmail, turnstileSiteKey, whatsappLink } from '@/config/site';
+import { maxLength } from '@/lib/contact-form';
 import { localizedPath, t, toLocale } from '@/i18n';
 
 interface Props {
@@ -12,9 +13,6 @@ interface Props {
 const { contact } = Astro.props.home;
 const locale = toLocale(Astro.currentLocale);
 const whatsapp = whatsappLink(locale);
-// Without JavaScript Web3Forms redirects here after sending. Same origin as the
-// page (localhost in dev, the site in the build): the free plan only allows that.
-const thanksUrl = new URL(localizedPath(locale, '/gracias/'), Astro.url).href;
 
 const fields = {
   label: 'flex flex-col gap-1.5 text-sm font-semibold text-foreground/85',
@@ -62,114 +60,154 @@ const fields = {
       </ul>
     </div>
 
-    {contactFormKey && (
+    {/* The form needs JavaScript (Turnstile): without it, a notice points to the channels. */}
+    <noscript>
       <Card as="div" class="min-w-0 flex-[1.4_1_30rem] p-6 md:p-9">
-        <form
-          action="https://api.web3forms.com/submit"
-          method="POST"
-          aria-label={t(locale, 'contact.formLabel')}
-          class="flex flex-col gap-4.5"
-          data-contact-form
-          data-msg-required={t(locale, 'contact.errorRequired')}
-          data-msg-email={t(locale, 'contact.errorEmail')}
-          data-msg-sending={t(locale, 'contact.sending')}
-          data-msg-success={t(locale, 'contact.success')}
-          data-msg-error={t(locale, 'contact.error')}
-        >
-          <input type="hidden" name="access_key" value={contactFormKey} />
-          <input
-            type="hidden"
-            name="subject"
-            value={`${t(locale, 'contact.subject')} (${locale})`}
-          />
-          <input type="hidden" name="from_name" value="luismorinigo.com" />
-          <input type="hidden" name="idioma" value={locale} />
-          <input type="hidden" name="redirect" value={thanksUrl} data-redirect />
-          {/* Honeypot: hidden from people; a bot that ticks it gets its message dropped. */}
-          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
-
-          <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12.5rem),1fr))] gap-4.5">
-            <label class={fields.label}>
-              {t(locale, 'contact.name')}
-              <input
-                class="field"
-                type="text"
-                name="name"
-                autocomplete="name"
-                required
-                placeholder={t(locale, 'contact.namePlaceholder')}
-                aria-describedby="contact-name-error"
-              />
-              <span id="contact-name-error" class={fields.error} data-error-for="name" />
-            </label>
-            <label class={fields.label}>
-              {t(locale, 'contact.email')}
-              <input
-                class="field"
-                type="email"
-                name="email"
-                autocomplete="email"
-                required
-                placeholder={t(locale, 'contact.emailPlaceholder')}
-                aria-describedby="contact-email-error"
-              />
-              <span id="contact-email-error" class={fields.error} data-error-for="email" />
-            </label>
-          </div>
-
-          <label class={fields.label}>
-            <span>
-              {t(locale, 'contact.phone')}{' '}
-              <span class="font-normal text-muted-foreground">{t(locale, 'contact.optional')}</span>
-            </span>
-            <input class="field" type="tel" name="telefono" autocomplete="tel" />
-          </label>
-
-          <fieldset class="m-0 border-0 p-0">
-            <legend class="mb-2.5 text-sm font-semibold text-foreground/85">
-              {t(locale, 'contact.services')}{' '}
-              <span class="font-normal text-muted-foreground">{t(locale, 'contact.optional')}</span>
-            </legend>
-            <div class="flex flex-wrap gap-2.5">
-              {contact.services.map((service) => (
-                <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border px-3.5 text-base text-foreground/85 transition-colors hover:border-primary has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary">
-                  <input
-                    type="checkbox"
-                    name="servicios"
-                    value={service}
-                    class="size-4 accent-primary focus-visible:outline-none"
-                  />
-                  {service}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <label class={fields.label}>
-            {t(locale, 'contact.message')}
-            <textarea
-              class="field resize-y"
-              name="mensaje"
-              rows="5"
-              required
-              placeholder={t(locale, 'contact.messagePlaceholder')}
-              aria-describedby="contact-message-error"
-            />
-            <span id="contact-message-error" class={fields.error} data-error-for="mensaje" />
-          </label>
-
-          <button type="submit" class="btn-primary min-h-13.5 w-full text-base" data-submit>
-            {t(locale, 'contact.submit')}
-          </button>
-
-          <p
-            class="hidden rounded-card border border-primary bg-card p-4 text-foreground"
-            role="status"
-            data-status
-          />
-        </form>
+        <p class="text-foreground">{t(locale, 'contact.noJs')}</p>
       </Card>
-    )}
+    </noscript>
+    <Card as="div" class="contact-form-card min-w-0 flex-[1.4_1_30rem] p-6 md:p-9">
+      <form
+        action="/api/contacto/"
+        method="POST"
+        aria-label={t(locale, 'contact.formLabel')}
+        class="flex flex-col gap-4.5"
+        data-contact-form
+        data-msg-required={t(locale, 'contact.errorRequired')}
+        data-msg-email={t(locale, 'contact.errorEmail')}
+        data-msg-too-long={t(locale, 'contact.errorTooLong')}
+        data-msg-invalid={t(locale, 'contact.errorInvalid')}
+        data-msg-consent={t(locale, 'contact.errorConsent')}
+        data-msg-captcha={t(locale, 'contact.captcha')}
+        data-msg-rate-limited={t(locale, 'contact.rateLimited')}
+        data-msg-sending={t(locale, 'contact.sending')}
+        data-msg-success={t(locale, 'contact.success')}
+        data-msg-error={t(locale, 'contact.error')}
+      >
+        <input type="hidden" name="idioma" value={locale} />
+        {/* Honeypot: hidden from people; a bot that ticks it gets its message dropped. */}
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12.5rem),1fr))] gap-4.5">
+          <label class={fields.label}>
+            {t(locale, 'contact.name')}
+            <input
+              class="field"
+              type="text"
+              name="name"
+              maxlength={maxLength.name}
+              autocomplete="name"
+              required
+              placeholder={t(locale, 'contact.namePlaceholder')}
+              aria-describedby="contact-name-error"
+            />
+            <span id="contact-name-error" class={fields.error} data-error-for="name" />
+          </label>
+          <label class={fields.label}>
+            {t(locale, 'contact.email')}
+            <input
+              class="field"
+              type="email"
+              name="email"
+              maxlength={maxLength.email}
+              autocomplete="email"
+              required
+              placeholder={t(locale, 'contact.emailPlaceholder')}
+              aria-describedby="contact-email-error"
+            />
+            <span id="contact-email-error" class={fields.error} data-error-for="email" />
+          </label>
+        </div>
+
+        <label class={fields.label}>
+          <span>
+            {t(locale, 'contact.phone')}{' '}
+            <span class="font-normal text-muted-foreground">{t(locale, 'contact.optional')}</span>
+          </span>
+          <input
+            class="field"
+            type="tel"
+            name="telefono"
+            maxlength={maxLength.telefono}
+            autocomplete="tel"
+            aria-describedby="contact-phone-error"
+          />
+          <span id="contact-phone-error" class={fields.error} data-error-for="telefono" />
+        </label>
+
+        <fieldset class="m-0 border-0 p-0">
+          <legend class="mb-2.5 text-sm font-semibold text-foreground/85">
+            {t(locale, 'contact.services')}{' '}
+            <span class="font-normal text-muted-foreground">{t(locale, 'contact.optional')}</span>
+          </legend>
+          <div class="flex flex-wrap gap-2.5">
+            {contact.services.map((service) => (
+              <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border px-3.5 text-base text-foreground/85 transition-colors hover:border-primary has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary">
+                <input
+                  type="checkbox"
+                  name="servicios"
+                  value={service}
+                  class="size-4 accent-primary focus-visible:outline-none"
+                />
+                {service}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <label class={fields.label}>
+          {t(locale, 'contact.message')}
+          <textarea
+            class="field resize-y"
+            name="mensaje"
+            maxlength={maxLength.mensaje}
+            rows="5"
+            required
+            placeholder={t(locale, 'contact.messagePlaceholder')}
+            aria-describedby="contact-message-error"
+          />
+          <span id="contact-message-error" class={fields.error} data-error-for="mensaje" />
+        </label>
+
+        <div>
+          <label class="flex items-start gap-2.5 text-sm text-foreground/85">
+            <input
+              type="checkbox"
+              name="acepta"
+              required
+              class="mt-0.5 size-4 shrink-0 accent-primary"
+              aria-describedby="contact-consent-error"
+            />
+            <span>
+              {t(locale, 'contact.consent')}{' '}
+              <a
+                href={localizedPath(locale, '/privacidad/')}
+                target="_blank"
+                rel="noopener"
+                class="font-semibold text-primary underline underline-offset-4"
+              >
+                {t(locale, 'contact.consentLink')}
+                <span class="sr-only">{` ${t(locale, 'a11y.newTab')}`}</span>
+              </a>
+            </span>
+          </label>
+          <span id="contact-consent-error" class={fields.error} data-error-for="acepta" />
+        </div>
+
+        {/* Turnstile renders here on demand (src/scripts/turnstile.ts); invisible unless it asks for a click. */}
+        <div data-turnstile data-sitekey={turnstileSiteKey} data-lang={locale} />
+
+        <button type="submit" class="btn-primary min-h-13.5 w-full text-base" data-submit>
+          {t(locale, 'contact.submit')}
+        </button>
+
+        <p
+          class="hidden rounded-card border border-primary bg-card p-4 text-foreground"
+          role="status"
+          data-status
+        />
+      </form>
+    </Card>
   </div>
 </section>
 
