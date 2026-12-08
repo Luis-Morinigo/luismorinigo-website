@@ -10,6 +10,7 @@ const valid: [string, string][] = [
   ['idioma', 'en'],
   ['servicios', 'Finance'],
   ['cf-turnstile-response', 'token-ok'],
+  ['acepta', 'on'],
 ];
 
 function post(entries: [string, string][]) {
@@ -123,7 +124,13 @@ describe('handleContact', () => {
       body: {
         ok: false,
         error: 'invalid',
-        errors: { name: 'required', email: 'required', mensaje: 'required', idioma: 'invalid' },
+        errors: {
+          name: 'required',
+          email: 'required',
+          mensaje: 'required',
+          idioma: 'invalid',
+          acepta: 'required',
+        },
       },
     });
     expect(services).toHaveBeenCalledWith('es');

@@ -76,6 +76,7 @@ describe('parseContact', () => {
     ['email', 'ana@empresa.com'],
     ['mensaje', 'Hola'],
     ['idioma', 'es'],
+    ['acepta', 'on'],
   ];
 
   it('returns the trimmed message with its services and language', () => {
@@ -124,12 +125,25 @@ describe('parseContact', () => {
         mensaje: 'required',
         servicios: 'invalid',
         idioma: 'invalid',
+        acepta: 'required',
       },
     });
   });
 
+  it('requires consent to the privacy policy', () => {
+    const without = base.filter(([k]) => k !== 'acepta');
+    expect(parseContact(form(without), services)).toEqual({
+      ok: false,
+      errors: { acepta: 'required' },
+    });
+    expect(parseContact(form([...without, ['acepta', 'yes']]), services)).toEqual({
+      ok: false,
+      errors: { acepta: 'required' },
+    });
+  });
+
   it('rejects a missing language', () => {
-    expect(parseContact(form(base.slice(0, 3)), services)).toEqual({
+    expect(parseContact(form(base.filter(([k]) => k !== 'idioma')), services)).toEqual({
       ok: false,
       errors: { idioma: 'invalid' },
     });

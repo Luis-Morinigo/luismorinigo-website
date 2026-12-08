@@ -89,5 +89,8 @@
   "legal.index": "Contenido",
   "footer.legal": "Legales",
   "footer.privacy": "Privacidad",
-  "footer.terms": "Términos de uso"
+  "footer.terms": "Términos de uso",
+  "contact.consent": "Leí y acepto la",
+  "contact.consentLink": "política de privacidad",
+  "contact.errorConsent": "Para enviar, aceptá la política de privacidad."
 }

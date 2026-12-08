@@ -1,6 +1,6 @@
 export const requiredFields = ['name', 'email', 'mensaje'] as const;
 export type RequiredField = (typeof requiredFields)[number];
-export type ContactField = RequiredField | 'telefono' | 'servicios' | 'idioma';
+export type ContactField = RequiredField | 'telefono' | 'servicios' | 'idioma' | 'acepta';
 export type FieldError = 'required' | 'email' | 'tooLong' | 'invalid';
 export type ContactLocale = 'es' | 'en';
 
@@ -66,6 +66,9 @@ export function parseContact(form: FormData, services: readonly string[]): Parse
   ) {
     errors.servicios = 'invalid';
   }
+
+  // Consent to the privacy policy (spec 87): the checkbox posts "on" when ticked.
+  if (form.get('acepta') !== 'on') errors.acepta = 'required';
 
   const idioma = contactLocale(text('idioma'));
   if (!idioma) errors.idioma = 'invalid';

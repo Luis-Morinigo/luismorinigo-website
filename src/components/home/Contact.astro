@@ -4,7 +4,7 @@ import Card from '@/components/Card.astro';
 import Icon from '@/components/Icon.astro';
 import { contactEmail, turnstileSiteKey, whatsappLink } from '@/config/site';
 import { maxLength } from '@/lib/contact-form';
-import { t, toLocale } from '@/i18n';
+import { localizedPath, t, toLocale } from '@/i18n';
 
 interface Props {
   home: CollectionEntry<'home'>['data'];
@@ -77,6 +77,7 @@ const fields = {
         data-msg-email={t(locale, 'contact.errorEmail')}
         data-msg-too-long={t(locale, 'contact.errorTooLong')}
         data-msg-invalid={t(locale, 'contact.errorInvalid')}
+        data-msg-consent={t(locale, 'contact.errorConsent')}
         data-msg-captcha={t(locale, 'contact.captcha')}
         data-msg-rate-limited={t(locale, 'contact.rateLimited')}
         data-msg-sending={t(locale, 'contact.sending')}
@@ -167,6 +168,31 @@ const fields = {
           />
           <span id="contact-message-error" class={fields.error} data-error-for="mensaje" />
         </label>
+
+        <div>
+          <label class="flex items-start gap-2.5 text-sm text-foreground/85">
+            <input
+              type="checkbox"
+              name="acepta"
+              required
+              class="mt-0.5 size-4 shrink-0 accent-primary"
+              aria-describedby="contact-consent-error"
+            />
+            <span>
+              {t(locale, 'contact.consent')}{' '}
+              <a
+                href={localizedPath(locale, '/privacidad/')}
+                target="_blank"
+                rel="noopener"
+                class="font-semibold text-primary underline underline-offset-4"
+              >
+                {t(locale, 'contact.consentLink')}
+                <span class="sr-only">{` ${t(locale, 'a11y.newTab')}`}</span>
+              </a>
+            </span>
+          </label>
+          <span id="contact-consent-error" class={fields.error} data-error-for="acepta" />
+        </div>
 
         {/* Turnstile renders here on demand (src/scripts/turnstile.ts); invisible unless it asks for a click. */}
         <div data-turnstile data-sitekey={turnstileSiteKey} data-lang={locale} />

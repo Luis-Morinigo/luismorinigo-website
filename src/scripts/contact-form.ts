@@ -7,8 +7,8 @@
 import { requiredFields, validateContact, type FieldError } from '@/lib/contact-form';
 import { lazyTurnstile } from '@/scripts/turnstile';
 
-type ErrorField = 'name' | 'email' | 'mensaje' | 'telefono';
-const errorFields: readonly ErrorField[] = ['name', 'email', 'telefono', 'mensaje'];
+type ErrorField = 'name' | 'email' | 'mensaje' | 'telefono' | 'acepta';
+const errorFields: readonly ErrorField[] = ['name', 'email', 'telefono', 'mensaje', 'acepta'];
 
 const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 const submit = form?.querySelector<HTMLButtonElement>('[data-submit]');
@@ -30,6 +30,9 @@ if (form && submit && status && captcha) {
 
   const control = (field: ErrorField) =>
     form.elements.namedItem(field) as HTMLInputElement | HTMLTextAreaElement;
+  const consent = control('acepta') as HTMLInputElement;
+  const messageFor = (field: ErrorField, error: FieldError) =>
+    field === 'acepta' ? (msg.msgConsent ?? '') : fieldMessage[error];
   const errorFor = (field: ErrorField) =>
     form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
 
@@ -48,7 +51,7 @@ if (form && submit && status && captcha) {
   const showErrors = (errors: Partial<Record<string, FieldError>>) => {
     for (const field of errorFields) {
       const error = errors[field];
-      setError(field, error ? fieldMessage[error] : null);
+      setError(field, error ? messageFor(field, error) : null);
     }
     const first = errorFields.find((f) => errors[f]);
     if (first) control(first).focus();
@@ -61,7 +64,7 @@ if (form && submit && status && captcha) {
   };
 
   for (const field of errorFields) {
-    control(field).addEventListener('input', () => {
+    control(field).addEventListener(field === 'acepta' ? 'change' : 'input', () => {
       if (control(field).hasAttribute('aria-invalid')) setError(field, null);
     });
   }
@@ -71,7 +74,9 @@ if (form && submit && status && captcha) {
     status.classList.add('hidden');
 
     const values = Object.fromEntries(requiredFields.map((f) => [f, control(f).value]));
-    if (showErrors(validateContact(values))) return;
+    const errors: Partial<Record<ErrorField, FieldError>> = validateContact(values);
+    if (!consent.checked) errors.acepta = 'required';
+    if (showErrors(errors)) return;
 
     submit.disabled = true;
     submit.textContent = msg.msgSending ?? submitLabel;
