@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { t, toLocale } from '@/i18n';
+import { getLegal, type LegalPage } from '@/lib/content';
+
+interface Props {
+  page: LegalPage;
+}
+
+const locale = toLocale(Astro.currentLocale);
+const entry = await getLegal(Astro.props.page, locale);
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2);
+const updated = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
+  entry.data.updated,
+);
+---
+
+<BaseLayout title={`${entry.data.title} — Luis Morinigo`} description={entry.data.description}>
+  <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
+    <header class="mb-10">
+      <h1 class="mb-3 text-section leading-tight font-extrabold text-balance">
+        {entry.data.title}
+      </h1>
+      <p class="text-sm text-muted-foreground">
+        {t(locale, 'legal.updated')}
+        <time datetime={entry.data.updated.toISOString().slice(0, 10)}>{updated}</time>
+      </p>
+    </header>
+
+    {sections.length > 1 && (
+      <nav aria-labelledby="legal-index" class="mb-12 rounded-card border border-border p-5">
+        <h2 id="legal-index" class="mb-3 text-sm font-bold tracking-wide uppercase">
+          {t(locale, 'legal.index')}
+        </h2>
+        <ol class="legal-index">
+          {sections.map((section) => (
+            <li>
+              <a href={`#${section.slug}`}>{section.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <div class="article-body legal-body">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

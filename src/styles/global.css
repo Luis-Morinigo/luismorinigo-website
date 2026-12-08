@@ -206,6 +206,31 @@ html:not(.js) .js-only {
   }
 }
 
+/* Legal pages: sections numbered by the page, so the anchors stay plain (#cookies). */
+@utility legal-body {
+  counter-reset: legal;
+
+  & h2 {
+    counter-increment: legal;
+    scroll-margin-top: 6rem;
+  }
+  & h2::before {
+    content: counter(legal) '. ';
+    @apply text-primary;
+  }
+}
+
+@utility legal-index {
+  @apply list-decimal space-y-1.5 pl-6 text-base;
+
+  & li::marker {
+    @apply text-primary;
+  }
+  & a {
+    @apply text-foreground/85 underline-offset-4 hover:text-primary hover:underline;
+  }
+}
+
 @utility social-link {
   @apply inline-flex size-11 items-center justify-center rounded-control border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-background;
 }

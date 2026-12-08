@@ -84,5 +84,7 @@
   "resources.downloadTitle": "Recurso descargable",
   "resources.download": "Descargar",
   "resources.others": "Otros artículos",
-  "nav.resources": "Recursos"
+  "nav.resources": "Recursos",
+  "legal.updated": "Última actualización: ",
+  "legal.index": "Contenido"
 }
