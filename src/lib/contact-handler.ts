@@ -23,7 +23,8 @@ const json = (status: number, body: Record<string, unknown>) =>
 
 /** Visitor IP: Cloudflare's header in front of Railway, else the connection's address. */
 export function clientIp(request: Request, connectionAddress: string | undefined): string {
-  return request.headers.get('CF-Connecting-IP')?.trim() || connectionAddress || 'unknown';
+  // Header values arrive trimmed (Fetch API): a blank header reads as ''.
+  return request.headers.get('CF-Connecting-IP') || connectionAddress || 'unknown';
 }
 
 /**

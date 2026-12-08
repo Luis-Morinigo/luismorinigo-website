@@ -214,6 +214,7 @@ describe('clientIp', () => {
   it('falls back to the connection address, then to a fixed key', () => {
     expect(clientIp(request(), '1.1.1.1')).toBe('1.1.1.1');
     expect(clientIp(request({ 'CF-Connecting-IP': ' ' }), '1.1.1.1')).toBe('1.1.1.1');
+    expect(clientIp(request({ 'CF-Connecting-IP': '' }), '1.1.1.1')).toBe('1.1.1.1');
     expect(clientIp(request(), undefined)).toBe('unknown');
   });
 });

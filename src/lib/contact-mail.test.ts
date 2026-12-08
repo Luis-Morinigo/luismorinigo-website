@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { ContactMessage } from './contact-form';
-import { createMailer, parseAddress, renderContactMail } from './contact-mail';
+import { createMailer, developmentFrom, parseAddress, renderContactMail } from './contact-mail';
 
 const message: ContactMessage = {
   name: 'Ana <b>',
@@ -33,6 +33,11 @@ describe('renderContactMail', () => {
     );
   });
 
+  it('writes one table row per field, back to back', () => {
+    expect(mail.html.match(/<tr>/g)).toHaveLength(5);
+    expect(mail.html).toMatch(/<table[^>]*><tr>.*<\/tr><tr>.*<\/tr><\/table>/);
+  });
+
   it('escapes the visitor input in the HTML', () => {
     expect(mail.html).toContain('Ana &lt;b&gt;');
     expect(mail.html).toContain('&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;más&quot;');
@@ -53,6 +58,27 @@ describe('renderContactMail', () => {
 describe('parseAddress', () => {
   it('splits a display name from the address', () => {
     expect(parseAddress('Luis Morinigo Web <web@localhost>')).toEqual({
+      name: 'Luis Morinigo Web',
+      email: 'web@localhost',
+    });
+  });
+
+  it('trims the address inside the brackets', () => {
+    expect(parseAddress('Web < web@localhost >')).toEqual({ name: 'Web', email: 'web@localhost' });
+    expect(parseAddress('< web@localhost >')).toEqual({ email: 'web@localhost' });
+  });
+
+  it('allows spaces after the brackets but nothing else', () => {
+    expect(parseAddress('Web <web@localhost>  ')).toEqual({ name: 'Web', email: 'web@localhost' });
+    expect(parseAddress('Web <web@localhost> x')).toEqual({ email: 'Web <web@localhost> x' });
+  });
+
+  it('reads a value split across lines as a bare address', () => {
+    expect(parseAddress('Bad\nWeb <web@localhost>')).toEqual({ email: 'Bad\nWeb <web@localhost>' });
+  });
+
+  it('parses the development sender', () => {
+    expect(parseAddress(developmentFrom)).toEqual({
       name: 'Luis Morinigo Web',
       email: 'web@localhost',
     });
@@ -113,6 +139,26 @@ describe('createMailer', () => {
       Text: mail.text,
       HTML: mail.html,
     });
+  });
+
+  it('drops every trailing slash of the Mailpit URL', async () => {
+    const spy = fakeFetch();
+    await createMailer({ ...base, mailpitUrl: 'http://127.0.0.1:8045//', fetch: spy })(message);
+    expect(spy.mock.calls[0][0]).toBe('http://127.0.0.1:8045/api/v1/send');
+  });
+
+  it('fails with the status alone when the error body cannot be read', async () => {
+    const unreadable = vi.fn<typeof fetch>(
+      async () =>
+        ({
+          ok: false,
+          status: 500,
+          text: () => Promise.reject(new Error('x')),
+        }) as unknown as Response,
+    );
+    await expect(createMailer({ ...base, fetch: unreadable })(message)).rejects.toThrow(
+      /^http:\/\/127\.0\.0\.1:8045\/api\/v1\/send answered 500: $/,
+    );
   });
 
   it('sends a bare from address to Mailpit with an empty name', async () => {

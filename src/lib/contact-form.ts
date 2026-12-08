@@ -19,8 +19,8 @@ export function validateContact(
     const value = values[field]?.trim() ?? '';
     if (value === '') errors[field] = 'required';
     else if (value.length > maxLength[field]) errors[field] = 'tooLong';
+    else if (field === 'email' && !emailPattern.test(value)) errors.email = 'email';
   }
-  if (!errors.email && !emailPattern.test(values.email?.trim() ?? '')) errors.email = 'email';
   return errors;
 }
 
@@ -58,7 +58,8 @@ export function parseContact(form: FormData, services: readonly string[]): Parse
   if (telefono.length > maxLength.telefono) errors.telefono = 'tooLong';
   else if (telefono !== '' && !phonePattern.test(telefono)) errors.telefono = 'invalid';
 
-  const servicios = form.getAll('servicios').map((v) => (typeof v === 'string' ? v : ''));
+  // A file never equals one of the options, so checking membership also rejects it.
+  const servicios = form.getAll('servicios') as string[];
   if (
     servicios.some((s) => !services.includes(s)) ||
     new Set(servicios).size !== servicios.length

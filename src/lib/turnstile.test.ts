@@ -28,6 +28,7 @@ describe('verifyTurnstile', () => {
     expect(await verifyTurnstile('tok', '9.9.9.9', { secret: 's3', fetch: spy })).toBe(true);
     const [url, init] = spy.mock.calls[0];
     expect(url).toBe(siteverifyUrl);
+    expect(siteverifyUrl).toBe('https://challenges.cloudflare.com/turnstile/v0/siteverify');
     expect(init?.method).toBe('POST');
     expect(init?.signal).toBeInstanceOf(AbortSignal);
     expect(Object.fromEntries(init?.body as URLSearchParams)).toEqual({

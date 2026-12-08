@@ -32,6 +32,23 @@ describe('validateContact', () => {
     expect(validateContact({ ...valid, name: `  ${'a'.repeat(maxLength.name)}  ` })).toEqual({});
   });
 
+  it('treats missing fields as empty', () => {
+    expect(validateContact({})).toEqual({
+      name: 'required',
+      email: 'required',
+      mensaje: 'required',
+    });
+  });
+
+  it('accepts an email with spaces around it', () => {
+    expect(validateContact({ ...valid, email: ' ana@empresa.com ' })).toEqual({});
+  });
+
+  it('rejects text before or after the email', () => {
+    expect(validateContact({ ...valid, email: 'ana empresa@x.com' })).toEqual({ email: 'email' });
+    expect(validateContact({ ...valid, email: 'ana@empresa.com x' })).toEqual({ email: 'email' });
+  });
+
   it('rejects a malformed email', () => {
     expect(validateContact({ ...valid, email: 'ana@empresa' })).toEqual({ email: 'email' });
     expect(validateContact({ ...valid, email: 'ana empresa.com' })).toEqual({ email: 'email' });
@@ -139,6 +156,24 @@ describe('parseContact', () => {
     expect(
       parseContact(form([...base, ['telefono', '1'.repeat(maxLength.telefono)]]), services),
     ).toMatchObject({ ok: true });
+  });
+
+  it('rejects text around a phone number', () => {
+    for (const telefono of ['abc 1234567', '1234567 abc']) {
+      expect(parseContact(form([...base, ['telefono', telefono]]), services)).toEqual({
+        ok: false,
+        errors: { telefono: 'invalid' },
+      });
+    }
+  });
+
+  it('rejects a file sent as a service', () => {
+    const data = form(base);
+    data.append('servicios', new Blob(['Finanzas']), 'Finanzas');
+    expect(parseContact(data, services)).toEqual({
+      ok: false,
+      errors: { servicios: 'invalid' },
+    });
   });
 
   it('treats a file in a text field as empty', () => {

@@ -1,6 +1,8 @@
 export interface RateLimiter {
   /** Records an attempt for `key`; false when the key already used its quota. */
   take(key: string): boolean;
+  /** Keys currently tracked (memory use). */
+  size(): number;
 }
 
 /**
@@ -25,14 +27,11 @@ export function createRateLimiter(options: {
     take(key) {
       const at = now();
       if (hits.size > 10_000) prune(at);
-      const recent = (hits.get(key) ?? []).filter((t) => t > at - windowMs);
-      if (recent.length >= limit) {
-        hits.set(key, recent);
-        return false;
-      }
-      recent.push(at);
-      hits.set(key, recent);
+      const recent = hits.get(key)?.filter((t) => t > at - windowMs) ?? [];
+      if (recent.length >= limit) return false;
+      hits.set(key, [...recent, at]);
       return true;
     },
+    size: () => hits.size,
   };
 }
