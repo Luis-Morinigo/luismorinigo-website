@@ -55,3 +55,6 @@ jobs:
 
       - name: No secrets in the client
         run: npm run audit:client
+
+      - name: SEO tags, language pairs and sitemap
+        run: npm run audit:seo
