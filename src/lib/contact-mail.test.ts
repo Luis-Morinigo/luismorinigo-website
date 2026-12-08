@@ -65,9 +65,7 @@ describe('parseAddress', () => {
 });
 
 function fakeFetch(status = 200, body = '{}') {
-  return vi.fn(
-    async (_url: string | URL | Request, _init?: RequestInit) => new Response(body, { status }),
-  );
+  return vi.fn<typeof fetch>(async () => new Response(body, { status }));
 }
 const sentBody = (spy: ReturnType<typeof fakeFetch>) =>
   JSON.parse(String(spy.mock.calls[0][1]?.body));
