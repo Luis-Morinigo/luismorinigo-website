@@ -16,7 +16,8 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "size": "node scripts/size.mjs"
+    "size": "node scripts/size.mjs",
+    "audit:client": "node scripts/client-audit.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",

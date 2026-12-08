@@ -40,6 +40,8 @@ export interface TurnstileWidget {
   ready(): Promise<void>;
   /** Current token, or '' while the check is pending or failed. */
   token(): string;
+  /** Resolves with the token once the check passes, or '' after `timeoutMs`. */
+  waitForToken(timeoutMs?: number): Promise<string>;
   /** A token is single use: get a fresh one after each submission. */
   reset(): void;
 }
@@ -84,9 +86,21 @@ export function lazyTurnstile(form: HTMLFormElement, container: HTMLElement): Tu
     observer.observe(form);
   }
 
+  const token = () => (api && widgetId !== undefined ? (api.getResponse(widgetId) ?? '') : '');
+
   return {
     ready,
-    token: () => (api && widgetId !== undefined ? (api.getResponse(widgetId) ?? '') : ''),
+    token,
+    waitForToken: (timeoutMs = 10_000) =>
+      new Promise((resolve) => {
+        const started = Date.now();
+        const poll = () => {
+          const value = token();
+          if (value !== '' || Date.now() - started >= timeoutMs) resolve(value);
+          else setTimeout(poll, 150);
+        };
+        poll();
+      }),
     reset: () => {
       if (api && widgetId !== undefined) api.reset(widgetId);
     },

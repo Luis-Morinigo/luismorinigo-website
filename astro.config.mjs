@@ -28,12 +28,6 @@ export default defineConfig({
         access: 'public',
         optional: true,
       }),
-      // Web3Forms access key: still used by the form until spec 86 T6 replaces it.
-      PUBLIC_WEB3FORMS_KEY: envField.string({
-        context: 'client',
-        access: 'public',
-        optional: true,
-      }),
       // Cloudflare Turnstile site key (public). Empty in development uses
       // Cloudflare's always-pass test key; required with PUBLIC_ENV=production.
       PUBLIC_TURNSTILE_SITE_KEY: envField.string({

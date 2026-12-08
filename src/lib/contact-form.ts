@@ -72,17 +72,3 @@ export function parseContact(form: FormData, services: readonly string[]): Parse
   if (Object.keys(errors).length > 0 || !idioma) return { ok: false, errors };
   return { ok: true, message: { ...values, telefono, servicios, idioma } };
 }
-
-/**
- * JSON body for Web3Forms from the form entries: repeated names (the services
- * checkboxes) are joined, and the no-JavaScript redirect is left out.
- * Removed with Web3Forms in spec 86 T6.
- */
-export function toPayload(entries: Iterable<[string, string]>): Record<string, string> {
-  const payload: Record<string, string> = {};
-  for (const [key, value] of entries) {
-    if (key === 'redirect') continue;
-    payload[key] = key in payload ? `${payload[key]}, ${value}` : value;
-  }
-  return payload;
-}
