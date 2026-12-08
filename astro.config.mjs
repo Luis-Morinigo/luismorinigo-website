@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
 import node from '@astrojs/node';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -9,6 +10,14 @@ export default defineConfig({
   // Static pages plus on-demand routes (only /api/contacto) served by Node on
   // Railway (ADR-A-008). `npm start` runs the server after checking its secrets.
   adapter: node({ mode: 'standalone' }),
+  integrations: [
+    // sitemap-index.xml with the es/en pair of every page (spec 105). The 404
+    // and on-demand routes (/api/) are not listed.
+    sitemap({
+      i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } },
+      filter: (page) => !/\/404\/?$/.test(new URL(page).pathname),
+    }),
+  ],
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],
