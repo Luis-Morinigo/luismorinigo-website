@@ -3,23 +3,19 @@ import { loginLink } from '@/config/site';
 import { t, toLocale } from '@/i18n';
 
 interface Props {
+  /** Text link instead of a bordered button. */
+  plain?: boolean;
   class?: string;
 }
 
+const { plain = false, class: className } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 // The platform login, in the language of the page (RFL5). Same tab: it is the entry point.
 ---
 
-<a href={loginLink(locale)} class:list={['btn-ghost px-4 text-sm', Astro.props.class]}>
-  <svg viewBox="0 0 24 24" class="size-4.5" aria-hidden="true">
-    <path
-      d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    ></path>
-  </svg>
+<a
+  href={loginLink(locale)}
+  class:list={[plain ? 'nav-link inline-flex items-center' : 'btn-ghost px-5 text-nav', className]}
+>
   {t(locale, 'header.login')}
 </a>

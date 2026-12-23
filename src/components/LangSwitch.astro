@@ -1,5 +1,5 @@
 ---
-import { localizedPath, t, toLocale, type Locale } from '@/i18n';
+import { locales, localizedPath, t, toLocale, type Locale } from '@/i18n';
 
 interface Props {
   class?: string;
@@ -7,17 +7,28 @@ interface Props {
 
 const { class: className } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
-const otherLocale: Locale = locale === 'es' ? 'en' : 'es';
+// Each language is named in itself, so it is recognised from any page.
+const names: Record<Locale, string> = { es: 'Español', en: 'English' };
 ---
 
-<a
-  href={localizedPath(otherLocale, Astro.url.pathname)}
-  hreflang={otherLocale}
-  lang={otherLocale}
-  aria-label={t(locale, 'lang.switchLabel')}
-  class:list={['nav-link inline-flex gap-1.5 tracking-wide', className]}
+<div
+  role="group"
+  aria-label={t(locale, 'lang.label')}
+  class:list={[
+    'flex overflow-hidden rounded-control border border-control text-sm font-semibold',
+    className,
+  ]}
 >
-  <span class:list={[locale === 'es' && 'text-foreground']}>ES</span>
-  <span aria-hidden="true">·</span>
-  <span class:list={[locale === 'en' && 'text-foreground']}>EN</span>
-</a>
+  {locales.map((l) => (
+    <a
+      href={localizedPath(l, Astro.url.pathname)}
+      hreflang={l}
+      lang={l}
+      aria-label={names[l]}
+      aria-current={l === locale ? 'true' : undefined}
+      class="grid h-10.5 w-11 place-items-center text-muted-foreground uppercase transition-colors -outline-offset-2! hover:text-primary aria-[current=true]:bg-foreground aria-[current=true]:text-background"
+    >
+      {l}
+    </a>
+  ))}
+</div>

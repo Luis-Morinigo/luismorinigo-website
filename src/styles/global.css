@@ -37,6 +37,7 @@
   --color-secondary: #27272a;
   --color-section-alt: #18181a;
   --color-footer: #0d0d0e;
+  --color-watermark: #1a1a1c;
   --color-border: #313136;
   --color-muted-foreground: #b4b4bc;
   --color-soft: #c8c8ce;
@@ -58,7 +59,7 @@
   --text-section: clamp(1.875rem, 3.4vw, 2.75rem);
   --text-section--line-height: 1.1;
   --text-eyebrow: 0.9375rem;
-  --text-nav: 0.8125rem;
+  --text-nav: 0.9375rem;
 
   --tracking-nav: 0.08em;
 
@@ -129,7 +130,7 @@
 }
 
 @utility nav-link {
-  @apply border-b-2 border-transparent py-1.5 text-nav font-semibold tracking-nav text-muted-foreground uppercase transition-colors hover:border-primary hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground;
+  @apply py-1.5 text-nav text-foreground underline-offset-8 transition-colors hover:text-primary aria-[current=page]:underline aria-[current=page]:decoration-primary aria-[current=page]:decoration-2;
 }
 
 @utility icon-btn {
@@ -231,7 +232,7 @@ html:not(.js) .js-only {
 }
 
 @utility social-link {
-  @apply inline-flex size-11 items-center justify-center rounded-control border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-background;
+  @apply icon-btn;
 }
 
 /* Companies carousel (About). A wrapped static row without JS or with reduced motion. */

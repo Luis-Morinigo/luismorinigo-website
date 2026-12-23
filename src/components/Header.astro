@@ -24,17 +24,14 @@ const nav = navItems.map((item) => ({
   {t(locale, 'a11y.skipToContent')}
 </a>
 
-<header class="sticky top-0 z-30 border-b border-secondary bg-background/80 backdrop-blur-md">
-  <div class="mx-auto flex max-w-310 items-center justify-between gap-x-8 gap-y-3 px-4 py-3 sm:px-6 lg:px-10">
+<header class="sticky top-0 z-30 border-b border-secondary bg-background">
+  <div class="mx-auto flex max-w-310 items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:px-10">
     <a href={homeHref} aria-label={t(locale, 'header.homeLabel')} class="flex items-center">
-      <Logo class="size-10 text-primary md:size-11" />
+      <Logo class="size-10.5 text-primary" />
     </a>
 
     {nav.length > 0 && (
-      <nav
-        aria-label={t(locale, 'header.navLabel')}
-        class="hidden flex-wrap gap-x-7.5 gap-y-1.5 md:flex"
-      >
+      <nav aria-label={t(locale, 'header.navLabel')} class="hidden gap-6 wide:flex lg:gap-8">
         {nav.map((item) => (
           <a href={item.href} aria-current={item.current ? 'page' : undefined} class="nav-link">
             {item.label}
@@ -43,38 +40,37 @@ const nav = navItems.map((item) => ({
       </nav>
     )}
 
-    <div class="hidden items-center gap-4.5 md:flex">
+    <div class="flex items-center gap-3 wide:gap-5">
+      <LoginLink plain class="hidden! wide:inline-flex!" />
+      <CtaLink class="hidden! wide:inline-flex!" />
       <LangSwitch />
-      <LoginLink class="min-h-11" />
-      <CtaLink />
+      <button
+        type="button"
+        class="icon-btn wide:hidden"
+        aria-label={t(locale, 'header.menuOpen')}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        commandfor="mobile-menu"
+        command="show-modal"
+        data-menu-open
+      >
+        <svg viewBox="0 0 24 24" class="size-5.5" aria-hidden="true">
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+      </button>
     </div>
-
-    <button
-      type="button"
-      class="icon-btn md:hidden"
-      aria-label={t(locale, 'header.menuOpen')}
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      commandfor="mobile-menu"
-      command="show-modal"
-      data-menu-open
-    >
-      <svg viewBox="0 0 24 24" class="size-5.5" aria-hidden="true">
-        <path
-          d="M4 7h16M4 12h16M4 17h16"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        ></path>
-      </svg>
-    </button>
   </div>
 </header>
 
 <dialog
   id="mobile-menu"
   aria-label={t(locale, 'header.menuTitle')}
-  class="m-0 h-dvh max-h-none w-full max-w-none bg-background p-0 text-foreground backdrop:bg-transparent md:hidden"
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-background p-0 text-foreground backdrop:bg-transparent wide:hidden"
 >
   <div class="flex h-full flex-col">
     <div class="flex items-center justify-between border-b border-secondary px-4 py-3 sm:px-6">
@@ -107,14 +103,13 @@ const nav = navItems.map((item) => ({
             <a
               href={item.href}
               aria-current={item.current ? 'page' : undefined}
-              class="nav-link py-3 text-base"
+              class="nav-link flex min-h-12 items-center text-lg"
             >
               {item.label}
             </a>
           ))}
         </nav>
       )}
-      <LangSwitch class="self-start py-3 text-base" />
       <LoginLink class="min-h-12 w-full text-base" />
       <CtaLink class="w-full py-3" />
     </div>
@@ -139,7 +134,7 @@ const nav = navItems.map((item) => ({
     dialog.addEventListener('click', (event) => {
       if (event.target instanceof Element && event.target.closest('a')) dialog.close();
     });
-    window.matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 56.25rem)').addEventListener('change', (event) => {
       if (event.matches) dialog.close();
     });
   }
