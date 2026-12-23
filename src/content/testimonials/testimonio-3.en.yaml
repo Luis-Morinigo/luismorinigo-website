@@ -1,0 +1,7 @@
+# Reserved space: replace with a real testimonial before publishing.
+# photo: ./<file>.jpg is optional; without it the initials are shown.
+draft: true
+order: 3
+quote: '[Real testimonial 3: what problem they had and what changed]'
+name: '[Full name]'
+role: '[Role, company]'

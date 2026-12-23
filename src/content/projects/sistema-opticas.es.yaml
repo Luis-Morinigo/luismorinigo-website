@@ -3,4 +3,3 @@ draft: true
 order: 1
 title: Sistema de Gestión para Ópticas
 description: Solución integral en desarrollo para administrar pacientes, inventario, ventas y reportes en la industria óptica.
-tags: [React, Supabase, Finanzas]

@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Icon from '@/components/Icon.astro';
-import PauseButton from '@/components/PauseButton.astro';
 import Section from '@/components/Section.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { t, toLocale } from '@/i18n';
@@ -36,9 +35,9 @@ const placeholders = clients.length === 0 ? 6 : 0;
     class="mb-10"
   />
 
-  <ul class="mb-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-3">
+  <ul class="mb-12 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-3">
     {clients.map(({ data: client }) => (
-      <li class="flex h-18 items-center justify-center rounded-card border border-border px-4">
+      <li class="flex h-18 items-center justify-center rounded-panel bg-card px-4">
         <Image
           src={client.logo}
           alt={client.name}
@@ -49,7 +48,7 @@ const placeholders = clients.length === 0 ? 6 : 0;
     ))}
     {Array.from({ length: placeholders }, () => (
       <li
-        class="flex h-18 items-center justify-center rounded-card border border-dashed border-border text-xs text-muted-foreground"
+        class="flex h-18 items-center justify-center rounded-panel bg-card text-nav text-muted-foreground"
         aria-hidden="true"
       >
         [{t(locale, 'placeholder.clientLogo')}]
@@ -58,21 +57,21 @@ const placeholders = clients.length === 0 ? 6 : 0;
   </ul>
 
   <div
-    class="mx-auto max-w-230"
+    class="mx-auto max-w-235"
     role="region"
     aria-roledescription={t(locale, 'testimonials.carousel')}
     aria-label={t(locale, 'testimonials.label')}
     data-carousel
   >
-    <div class="grid grid-cols-2 items-center gap-4 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+    <div class="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-x-4 gap-y-3">
       <div
-        class="testimonial-slides col-span-2 flex flex-col gap-6 sm:col-span-1 sm:col-start-2 sm:row-start-1"
+        class="testimonial-slides col-span-3 flex flex-col gap-6 wide:col-span-1 wide:col-start-2 wide:row-start-1"
         data-carousel-slides
       >
         {testimonials.map(({ data: item }, i) => (
           <figure
             id={`testimonio-${i + 1}`}
-            class="testimonial-slide glass-card m-0 p-6 text-center md:p-11"
+            class="testimonial-slide glass-card m-0 p-6 text-center wide:p-11"
             role="group"
             aria-roledescription={t(locale, 'testimonials.slide')}
             aria-label={`${i + 1} ${t(locale, 'testimonials.of')} ${testimonials.length}`}
@@ -80,19 +79,29 @@ const placeholders = clients.length === 0 ? 6 : 0;
             data-active={i === 0 ? '' : undefined}
           >
             <Icon name="quote" class="mx-auto mb-3 size-9 text-primary" />
-            <blockquote class="mb-6 text-lead leading-normal text-foreground/90">
+            <blockquote class="mb-6 text-lead leading-normal">
               <p>{item.quote}</p>
             </blockquote>
             <figcaption class="flex items-center justify-center gap-3.5">
-              <span
-                class="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-secondary font-display font-bold"
-                aria-hidden="true"
-              >
-                {initials(item.name)}
-              </span>
+              {item.photo ? (
+                <Image
+                  src={item.photo}
+                  alt=""
+                  width={96}
+                  height={96}
+                  class="size-12 shrink-0 rounded-full object-cover"
+                />
+              ) : (
+                <span
+                  class="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary text-sm text-muted-foreground"
+                  aria-hidden="true"
+                >
+                  {item.draft ? t(locale, 'placeholder.personPhoto') : initials(item.name)}
+                </span>
+              )}
               <span class="text-left">
-                <strong class="block">{item.name}</strong>
-                <span class="text-sm text-primary">{item.role}</span>
+                <strong class="block font-semibold">{item.name}</strong>
+                <span class="text-nav text-muted-foreground">{item.role}</span>
               </span>
             </figcaption>
           </figure>
@@ -102,41 +111,34 @@ const placeholders = clients.length === 0 ? 6 : 0;
       <!-- Controls only work with JavaScript; without it they are not rendered. -->
       <button
         type="button"
-        class="js-only icon-btn justify-self-start rounded-full bg-secondary sm:col-start-1 sm:row-start-1"
+        class="js-only icon-btn col-start-1 row-start-2 wide:row-start-1"
         aria-label={t(locale, 'testimonials.prev')}
         data-carousel-prev
       >
-        <Icon name="chevron-left" class="size-5" />
+        <Icon name="chevron-left" class="size-5.5" />
       </button>
-      <button
-        type="button"
-        class="js-only icon-btn justify-self-end rounded-full bg-secondary sm:col-start-3 sm:row-start-1"
-        aria-label={t(locale, 'testimonials.next')}
-        data-carousel-next
-      >
-        <Icon name="chevron-right" class="size-5" />
-      </button>
-    </div>
-
-    <div class="js-only mt-5 flex items-center justify-center gap-3">
-      <div class="flex">
+      <div class="js-only col-start-2 row-start-2 flex justify-center">
         {testimonials.map((_, i) => (
           <button
             type="button"
-            class="group flex h-6 cursor-pointer items-center px-1"
+            class="group grid size-9 cursor-pointer place-items-center"
             aria-label={`${t(locale, 'testimonials.goTo')} ${i + 1}`}
             aria-controls={`testimonio-${i + 1}`}
             aria-current={i === 0 ? 'true' : undefined}
             data-carousel-dot
           >
-            <span class="block h-2 w-2 rounded-full bg-muted-foreground/60 transition-[width,background-color] duration-300 group-hover:bg-muted-foreground group-aria-[current=true]:w-7 group-aria-[current=true]:bg-primary" />
+            <span class="block h-1 w-6 rounded-full bg-control transition-colors group-hover:bg-muted-foreground group-aria-[current=true]:bg-primary" />
           </button>
         ))}
       </div>
-      <PauseButton
-        pauseLabel={t(locale, 'testimonials.pause')}
-        playLabel={t(locale, 'testimonials.play')}
-      />
+      <button
+        type="button"
+        class="js-only icon-btn col-start-3 row-start-2 wide:row-start-1"
+        aria-label={t(locale, 'testimonials.next')}
+        data-carousel-next
+      >
+        <Icon name="chevron-right" class="size-5.5" />
+      </button>
     </div>
   </div>
 </Section>

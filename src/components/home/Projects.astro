@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Card from '@/components/Card.astro';
+import Icon from '@/components/Icon.astro';
 import Section from '@/components/Section.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { t, toLocale } from '@/i18n';
@@ -17,40 +18,75 @@ const projects = await getProjects(locale);
 ---
 
 <Section id="proyectos" labelledby="proyectos-title" alt>
-  <SectionHeading id="proyectos-title" title={heading.title} lead={heading.lead} class="mb-12" />
+  <div data-projects>
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading id="proyectos-title" title={heading.title} lead={heading.lead} />
+      <div class="js-only flex gap-3">
+        <button
+          type="button"
+          class="icon-btn"
+          aria-label={t(locale, 'projects.prev')}
+          aria-controls="proyectos-lista"
+          data-projects-prev
+        >
+          <Icon name="chevron-left" class="size-5.5" />
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          aria-label={t(locale, 'projects.next')}
+          aria-controls="proyectos-lista"
+          data-projects-next
+        >
+          <Icon name="chevron-right" class="size-5.5" />
+        </button>
+      </div>
+    </div>
 
-  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-6">
-    {projects.map(({ data: project }) => (
-      <Card hover class="flex flex-col overflow-hidden">
-        {project.image ? (
-          <Image
-            src={project.image}
-            alt={project.imageAlt ?? ''}
-            widths={[400, 800]}
-            sizes="(min-width: 64rem) 25rem, (min-width: 40rem) 50vw, 100vw"
-            class="aspect-16/10 w-full border-b border-border object-cover"
-          />
-        ) : (
-          // Placeholder only while the entry is a draft: the schema requires the image to publish.
-          <div
-            class="flex aspect-16/10 items-center justify-center border-b border-border bg-secondary p-4 text-center text-sm text-muted-foreground"
-            aria-hidden="true"
-          >
-            [{t(locale, 'placeholder.projectImage')}]
-          </div>
-        )}
-        <div class="flex flex-1 flex-col gap-3 p-6">
-          <h3 class="text-xl font-bold">{project.title}</h3>
-          <p class="flex-1 text-base text-muted-foreground">{project.description}</p>
-          <ul class="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <li class="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
-                {tag}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Card>
-    ))}
+    {/* A plain scrolling row: it works with the finger and without JavaScript. */}
+    <ul
+      id="proyectos-lista"
+      class="projects flex snap-x snap-mandatory gap-6 overflow-x-auto"
+      data-projects-list
+    >
+      {projects.map(({ data: project }) => (
+        <li class="flex w-92.5 max-w-full shrink-0 snap-start">
+          <Card class="w-full overflow-hidden">
+            {project.image ? (
+              <Image
+                src={project.image}
+                alt={project.imageAlt ?? ''}
+                widths={[370, 740]}
+                sizes="(min-width: 25rem) 23.125rem, 100vw"
+                class="aspect-16/10 w-full bg-secondary object-contain"
+              />
+            ) : (
+              // Placeholder only while the entry is a draft: the schema requires the image to publish.
+              <div
+                class="flex aspect-16/10 items-center justify-center bg-secondary p-4 text-center text-nav text-muted-foreground"
+                aria-hidden="true"
+              >
+                [{t(locale, 'placeholder.projectImage')}]
+              </div>
+            )}
+            <div class="p-6">
+              <h3 class="text-xl font-bold">{project.title}</h3>
+              <p class="mt-2 text-base text-muted-foreground">{project.description}</p>
+            </div>
+          </Card>
+        </li>
+      ))}
+    </ul>
   </div>
 </Section>
+
+<script>
+  import '@/scripts/projects';
+</script>
+
+<style>
+  /* With JavaScript the arrows replace the scroll bar. */
+  :global(.js) .projects {
+    scrollbar-width: none;
+  }
+</style>

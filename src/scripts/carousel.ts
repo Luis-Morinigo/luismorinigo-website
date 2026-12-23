@@ -1,12 +1,12 @@
 /**
- * Testimonial carousel: arrows, dots, auto-advance every 7 s, pause on hover,
- * focus or the pause button, no auto-advance with prefers-reduced-motion.
+ * Testimonial carousel: arrows, dots, auto-advance every 8 s, pause on hover,
+ * keyboard focus or off screen, no auto-advance with prefers-reduced-motion.
  * The slides are a live region only while nothing rotates on its own, so a
  * screen reader announces the change the user asked for and nothing else.
  * Without this script every testimonial stays visible.
  */
 import { Rotator } from '@/lib/rotator';
-import { bindPauseButton, pauseOnHoverAndFocus, reducedMotion } from '@/scripts/pause-button';
+import { pauseOffscreen, pauseOnFocus, pauseOnHover, reducedMotion } from '@/scripts/auto-pause';
 
 for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   const container = root.querySelector<HTMLElement>('[data-carousel-slides]');
@@ -18,7 +18,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
 
   const rotator: Rotator = new Rotator({
     count: slides.length,
-    interval: 7000,
+    interval: 8000,
     autoplay: !motion.matches,
     onChange: (index) => {
       slides.forEach((slide, i) => slide.toggleAttribute('data-active', i === index));
@@ -38,8 +38,9 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   root.querySelector('[data-carousel-next]')?.addEventListener('click', () => rotator.next());
   dots.forEach((dot, i) => dot.addEventListener('click', () => rotator.go(i)));
 
-  pauseOnHoverAndFocus(root, rotator);
-  bindPauseButton(root.querySelector('[data-pause-button]'), rotator);
+  pauseOnHover(root, rotator);
+  pauseOnFocus(root, rotator);
+  pauseOffscreen(root, rotator);
   motion.addEventListener('change', () => {
     rotator.setAutoplay(!motion.matches);
     updateLive();

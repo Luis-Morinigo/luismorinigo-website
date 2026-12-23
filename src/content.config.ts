@@ -171,13 +171,16 @@ const home = defineCollection({
 
 const testimonials = defineCollection({
   loader: yamlFiles('./src/content/testimonials'),
-  schema: z.object({
-    draft: z.boolean(),
-    order: z.number().int(),
-    quote: z.string().min(1),
-    name: z.string().min(1),
-    role: z.string().min(1),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      draft: z.boolean(),
+      order: z.number().int(),
+      quote: z.string().min(1),
+      name: z.string().min(1),
+      role: z.string().min(1),
+      /** Optional: without it the initials are shown. */
+      photo: image().optional(),
+    }),
 });
 
 const projects = defineCollection({
@@ -189,7 +192,6 @@ const projects = defineCollection({
         order: z.number().int(),
         title: z.string().min(1),
         description: z.string().min(1),
-        tags: z.array(z.string().min(1)).min(1),
         image: image().optional(),
         imageAlt: z.string().min(1).optional(),
       })

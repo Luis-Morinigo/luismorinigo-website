@@ -28,14 +28,6 @@ export const icons = {
   },
   'chevron-left': { kind: 'stroke', body: '<path d="m15 18-6-6 6-6"/>' },
   'chevron-right': { kind: 'stroke', body: '<path d="m9 18 6-6-6-6"/>' },
-  pause: {
-    kind: 'fill',
-    body: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
-  },
-  play: {
-    kind: 'fill',
-    body: '<path d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/>',
-  },
   quote: {
     kind: 'fill',
     body: '<path d="M9.5 6C6 7 4 9.8 4 13.5V18h6v-6H7c0-2.2 1.2-3.7 3-4.3zM19.5 6C16 7 14 9.8 14 13.5V18h6v-6h-3c0-2.2 1.2-3.7 3-4.3z"/>',
