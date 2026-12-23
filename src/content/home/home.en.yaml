@@ -38,23 +38,98 @@ methodology:
 
 services:
   title: Solutions I apply
-  lead: I don't sell a technology. I analyze the process and apply the one that solves it with the least cost and risk.
+  lead: First I analyze the process. Then I apply what solves it with the least cost and risk.
+  # The data of the examples is made up: every caption has to say it is an example.
   items:
-    - icon: monitor
-      title: Custom SaaS
+    - title: Custom SaaS
       text: A system of your own when nothing on the market fits the way you work.
-    - icon: zap
-      title: Automations
+      caption: 'Example: a workshop that used to track orders on paper and in chats.'
+      example:
+        kind: orders
+        menu: [Orders, Customers, Stock, Payments]
+        heading: Today's orders
+        action: New order
+        rows:
+          - { name: Marta Ríos, detail: 'Oak table, 1.60 m' }
+          - { name: Julián Sosa, detail: '6 chairs, grey upholstery' }
+          - { name: Sol Benítez, detail: Custom bookcase }
+        working: In the workshop
+        ready: Ready
+        waiting: Waiting for wood
+        notice: Marta has already been told it's ready for pickup
+    - title: Automations
       text: 'Repetitive tasks start running on their own: RPA, macros and scripts.'
-    - icon: workflow
-      title: Integrations
-      text: Your systems talk to each other through APIs, with no copying and pasting of data.
-    - icon: file-text
-      title: AI on your documents (RAG)
+      caption: 'Example: an office that used to check the bank by hand.'
+      example:
+        kind: reconciliation
+        heading: Bank reconciliation
+        schedule: Every day, 7:00
+        rows:
+          - { name: Transfer, detail: Invoice 1041, amount: '$184,500' }
+          - { name: Supplier, detail: Invoice 7730, amount: '$96,200' }
+          - { name: Deposit, detail: No invoice, amount: '$42,000' }
+        searching: Searching
+        match: Match
+        review: Review
+        notice: '**Done.** Only 1 transaction left for you to check.'
+    - title: Integrations
+      text: Your systems pass data to each other, with no copying and pasting.
+      caption: 'Example: a sale that used to be entered three times.'
+      example:
+        kind: integration
+        store:
+          {
+            heading: Online store,
+            code: Sale 1048,
+            name: 'Sneakers, size 40',
+            amount: '$89,900',
+            status: Paid,
+          }
+        stock:
+          {
+            heading: Stock,
+            name: 'Sneakers, size 40',
+            before: '12',
+            after: '11',
+            unit: pairs available,
+          }
+        invoicing:
+          {
+            heading: Invoicing,
+            code: Invoice 1048,
+            name: End consumer,
+            amount: '$89,900',
+            status: Issued,
+          }
+    - title: AI on your documents
       text: An assistant that answers from your own manuals, policies and data.
-    - icon: users
-      title: Training
+      caption: 'Example: a team that used to ask the same person everything.'
+      example:
+        kind: assistant
+        heading: Internal assistant
+        question: Can I exchange a product without the box?
+        searching: Searching your documents…
+        answer: Yes, up to 15 days after purchase and with the invoice.
+        source: Exchange policy, p. 2
+        document: Exchange policy
+        # The second clause is the one the answer comes from.
+        clauses:
+          - 2.1 Exchanges are made at the store where the product was bought.
+          - 2.2 Without the original box, the limit is 15 days and the invoice is required.
+          - 2.3 Sale items are exchanged for another of the same value.
+    - title: Training
       text: Your team adopts the tool and keeps improving on its own.
+      caption: 'Example: a team starting to use its new system.'
+      example:
+        kind: training
+        heading: Team training
+        week: Week 3
+        practicing: Practicing
+        people:
+          - { name: Carla, area: Sales, result: Uses it on their own }
+          - { name: Diego, area: Warehouse, result: Uses it on their own }
+          - { name: Sofía, area: Administration }
+        notice: Carla is now teaching Sofía.
 
 testimonials:
   title: They Trust My Work

@@ -23,7 +23,6 @@ export const localizedCollections = [
 /** Legal pages: one Markdown file per page and language (`privacidad.es.md`). */
 export const legalPages = ['privacidad', 'terminos'] as const;
 
-const serviceIcons = ['monitor', 'zap', 'workflow', 'file-text', 'users'] as const;
 /** Home sections the chatbot can link to. */
 export const homeSections = [
   'sobre-mi',
@@ -33,6 +32,59 @@ export const homeSections = [
   'proyectos',
   'contacto',
 ] as const;
+
+const text = z.string().min(1);
+
+/** Animated example of a solution: one shape per kind, drawn by SolutionExample.astro. */
+const solutionExample = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('orders'),
+    menu: z.array(text).length(4),
+    heading: text,
+    action: text,
+    rows: z.array(z.object({ name: text, detail: text })).length(3),
+    working: text,
+    ready: text,
+    waiting: text,
+    notice: text,
+  }),
+  z.object({
+    kind: z.literal('reconciliation'),
+    heading: text,
+    schedule: text,
+    rows: z.array(z.object({ name: text, detail: text, amount: text })).length(3),
+    searching: text,
+    match: text,
+    review: text,
+    /** `**text**` marks the emphasised phrase. */
+    notice: text,
+  }),
+  z.object({
+    kind: z.literal('integration'),
+    store: z.object({ heading: text, code: text, name: text, amount: text, status: text }),
+    stock: z.object({ heading: text, name: text, before: text, after: text, unit: text }),
+    invoicing: z.object({ heading: text, code: text, name: text, amount: text, status: text }),
+  }),
+  z.object({
+    kind: z.literal('assistant'),
+    heading: text,
+    question: text,
+    searching: text,
+    answer: text,
+    source: text,
+    document: text,
+    clauses: z.array(text).length(3),
+  }),
+  z.object({
+    kind: z.literal('training'),
+    heading: text,
+    week: text,
+    practicing: text,
+    people: z.array(z.object({ name: text, area: text, result: text.optional() })).length(3),
+    notice: text,
+  }),
+]);
+export type SolutionExample = z.infer<typeof solutionExample>;
 
 /** Section heading. */
 const heading = z.object({
@@ -76,9 +128,11 @@ const home = defineCollection({
           items: z
             .array(
               z.object({
-                icon: z.enum(serviceIcons),
-                title: z.string().min(1),
-                text: z.string().min(1),
+                title: text,
+                text,
+                /** The data is made up, so the caption says it is an example (principle 2). */
+                caption: text.regex(/^(Ejemplo|Example): /, 'caption must start with "Ejemplo: "'),
+                example: solutionExample,
               }),
             )
             .min(1),

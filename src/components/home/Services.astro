@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Icon from '@/components/Icon.astro';
 import Section from '@/components/Section.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 
@@ -14,14 +13,98 @@ const { services } = Astro.props.home;
 <Section id="servicios" labelledby="servicios-title" alt>
   <SectionHeading id="servicios-title" title={services.title} lead={services.lead} class="mb-12" />
 
-  {/* One panel: the cells draw the dividing lines with their outline over the 1px gap. */}
-  <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-px overflow-hidden rounded-card border border-border bg-background">
-    {services.items.map((item) => (
-      <li class="flex flex-col gap-2.5 p-6 outline outline-border">
-        <Icon name={item.icon} class="size-6 text-primary" />
-        <h3 class="font-sans text-lg font-bold tracking-normal">{item.title}</h3>
-        <p class="text-base text-muted-foreground">{item.text}</p>
+  <ul class="solutions" data-solutions>
+    {services.items.map((item, i) => (
+      <li class="solution" data-solution data-active={i === 0 ? '' : undefined}>
+        <div class="solution-head rounded-panel transition-colors duration-400">
+          <h3 class="text-xl font-bold">
+            {/* Enabled by the script when the solutions work as a list (desktop). */}
+            <button type="button" class="text-left" disabled data-solution-pick>
+              {item.title}
+            </button>
+          </h3>
+          <p class="mt-1 text-base text-soft">{item.text}</p>
+        </div>
+        <div class="solution-scene rounded-card bg-scene" data-solution-scene>
+          <p class="mt-5 text-nav text-soft">{item.caption}</p>
+        </div>
       </li>
     ))}
   </ul>
 </Section>
+
+<script>
+  import '@/scripts/solutions';
+</script>
+
+<style>
+  /* One below the other, each with its example: phone, reduced motion and no JavaScript. */
+  .solutions {
+    display: grid;
+    gap: 3rem;
+  }
+  .solution-head {
+    padding-bottom: 1rem;
+  }
+  .solution-scene {
+    padding: 1rem;
+  }
+
+  @media (width >= 56.25rem) {
+    .solution {
+      display: grid;
+      grid-template-columns: 38fr 62fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .solution-scene {
+      padding: 2rem;
+    }
+  }
+
+  /* Desktop: the list on the left and the active example on the right. */
+  @media (width >= 56.25rem) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .solutions {
+      position: relative;
+      align-content: start;
+      gap: 0.375rem;
+      min-height: 33.75rem;
+    }
+    :global(.js) .solution {
+      display: block;
+    }
+    :global(.js) .solution-head {
+      position: relative;
+      width: calc(38% - 1rem);
+      padding: 1.125rem 1.25rem;
+    }
+    :global(.js) .solution[data-active] .solution-head {
+      background: var(--color-secondary);
+    }
+    /* The whole block picks the solution, not only its title. */
+    :global(.js) .solution-head button::after {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-panel);
+      cursor: pointer;
+      content: '';
+    }
+    :global(.js) .solution-scene {
+      position: absolute;
+      inset: 0 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: calc(62% - 1rem);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.5s ease,
+        visibility 0.5s;
+    }
+    :global(.js) .solution[data-active] .solution-scene {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+</style>

@@ -38,23 +38,98 @@ methodology:
 
 services:
   title: Soluciones que aplico
-  lead: No vendo una tecnología. Analizo el proceso y aplico la que lo resuelve con menos costo y menos riesgo.
+  lead: Primero analizo el proceso. Después aplico lo que lo resuelve con menos costo y menos riesgo.
+  # The data of the examples is made up: every caption has to say it is an example.
   items:
-    - icon: monitor
-      title: SaaS a medida
+    - title: SaaS a medida
       text: Un sistema propio cuando ninguno del mercado se ajusta a cómo trabajás.
-    - icon: zap
-      title: Automatizaciones
+      caption: 'Ejemplo: un taller que anotaba los pedidos en papel y en chats.'
+      example:
+        kind: orders
+        menu: [Pedidos, Clientes, Stock, Cobros]
+        heading: Pedidos de hoy
+        action: Nuevo pedido
+        rows:
+          - { name: Marta Ríos, detail: 'Mesa de roble, 1,60 m' }
+          - { name: Julián Sosa, detail: '6 sillas, tapizado gris' }
+          - { name: Sol Benítez, detail: Biblioteca a medida }
+        working: En taller
+        ready: Listo
+        waiting: Falta madera
+        notice: Marta ya recibió el aviso de retiro
+    - title: Automatizaciones
       text: 'Las tareas repetitivas pasan a ejecutarse solas: RPA, macros y scripts.'
-    - icon: workflow
-      title: Integraciones
-      text: Tus sistemas conversan entre sí por API, sin copiar y pegar datos.
-    - icon: file-text
-      title: IA sobre tus documentos (RAG)
+      caption: 'Ejemplo: una administración que cruzaba el banco a mano.'
+      example:
+        kind: reconciliation
+        heading: Conciliación bancaria
+        schedule: Cada día, 7:00
+        rows:
+          - { name: Transferencia, detail: Factura 1041, amount: $ 184.500 }
+          - { name: Proveedor, detail: Factura 7730, amount: $ 96.200 }
+          - { name: Depósito, detail: Sin factura, amount: $ 42.000 }
+        searching: Buscando
+        match: Coincide
+        review: Revisar
+        notice: '**Listo.** Solo queda 1 movimiento para que lo mires vos.'
+    - title: Integraciones
+      text: Tus sistemas se pasan los datos entre sí, sin copiar y pegar.
+      caption: 'Ejemplo: una venta que antes se cargaba tres veces.'
+      example:
+        kind: integration
+        store:
+          {
+            heading: Tienda online,
+            code: Venta 1048,
+            name: 'Zapatillas, talle 40',
+            amount: $ 89.900,
+            status: Pagada,
+          }
+        stock:
+          {
+            heading: Stock,
+            name: 'Zapatillas, talle 40',
+            before: '12',
+            after: '11',
+            unit: pares disponibles,
+          }
+        invoicing:
+          {
+            heading: Facturación,
+            code: Factura 1048,
+            name: Consumidor final,
+            amount: $ 89.900,
+            status: Emitida,
+          }
+    - title: IA sobre tus documentos
       text: Un asistente que responde con tus propios manuales, políticas y datos.
-    - icon: users
-      title: Capacitación
+      caption: 'Ejemplo: un equipo que consultaba todo a la misma persona.'
+      example:
+        kind: assistant
+        heading: Asistente interno
+        question: ¿Puedo cambiar un producto sin la caja?
+        searching: Buscando en tus documentos…
+        answer: Sí, hasta 15 días después de la compra y con la factura.
+        source: Política de cambios, pág. 2
+        document: Política de cambios
+        # The second clause is the one the answer comes from.
+        clauses:
+          - 2.1 Los cambios se hacen en el local donde se compró.
+          - 2.2 Sin la caja original, el plazo es de 15 días y se pide la factura.
+          - 2.3 Los productos en oferta se cambian por otro del mismo valor.
+    - title: Capacitación
       text: Tu equipo adopta la herramienta y sigue mejorando por su cuenta.
+      caption: 'Ejemplo: un equipo que empieza a usar su sistema nuevo.'
+      example:
+        kind: training
+        heading: Capacitación del equipo
+        week: Semana 3
+        practicing: Practica
+        people:
+          - { name: Carla, area: Ventas, result: Lo usa sola }
+          - { name: Diego, area: Depósito, result: Lo usa solo }
+          - { name: Sofía, area: Administración }
+        notice: Carla ahora le enseña a Sofía.
 
 testimonials:
   title: Confían en Mi Trabajo

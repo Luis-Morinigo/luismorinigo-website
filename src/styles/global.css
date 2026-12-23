@@ -71,6 +71,25 @@
 /* Always emitted: read from scripts or from component styles. */
 @theme static {
   --color-dot: #2a2a2e;
+  --color-scene: #242427;
+
+  /* Light screens of the solution examples. */
+  --color-screen: #fafafb;
+  --color-screen-foreground: #1f1f23;
+  --color-screen-muted: #5c5c64;
+  --color-screen-line: #e2e2e6;
+  --color-screen-soft: #ececef;
+  --color-screen-dark: #26262a;
+  --color-chip-neutral: #e9e9ed;
+  --color-chip-neutral-foreground: #4a4a52;
+  --color-chip-ok: #dcf2e3;
+  --color-chip-ok-foreground: #14613a;
+  --color-chip-wait: #fce8c5;
+  --color-chip-wait-foreground: #744600;
+  --color-highlighter: #fbe97a;
+  --color-progress: #d9b800;
+  --text-screen: 0.9375rem;
+  --text-screen-small: 0.8125rem;
 }
 
 @layer base {
