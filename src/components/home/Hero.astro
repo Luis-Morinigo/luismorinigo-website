@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import CtaLink from '@/components/CtaLink.astro';
+import { logoPieces } from '@/lib/logo';
 
 interface Props {
   home: CollectionEntry<'home'>['data'];
@@ -12,6 +13,12 @@ const { slides, secondaryCta } = home.hero;
 
 <section id="hero" class="relative overflow-hidden" data-hero>
   <h1 class="sr-only">{home.title}</h1>
+  <canvas
+    class="js-only absolute inset-0 size-full"
+    aria-hidden="true"
+    data-hero-cells
+    data-pieces={JSON.stringify(logoPieces)}
+  ></canvas>
 
   <div class="hero-frame relative mx-auto flex max-w-310 items-center px-4 py-14 sm:px-6 lg:px-10">
     <div class="hero-panels flex w-full flex-col gap-16">

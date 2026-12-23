@@ -67,6 +67,11 @@
   --tracking-display: -0.02em;
 }
 
+/* Always emitted: read from scripts or from component styles. */
+@theme static {
+  --color-dot: #2a2a2e;
+}
+
 @layer base {
   html {
     color-scheme: dark;
