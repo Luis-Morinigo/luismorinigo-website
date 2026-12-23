@@ -16,13 +16,8 @@ const { about } = Astro.props.home;
 const locale = toLocale(Astro.currentLocale);
 ---
 
-<Section id="sobre-mi" labelledby="sobre-mi-title">
-  <SectionHeading
-    id="sobre-mi-title"
-    title={about.title}
-    highlight={about.highlight}
-    lead={about.lead}
-  />
+<Section id="sobre-mi" labelledby="sobre-mi-title" alt>
+  <SectionHeading id="sobre-mi-title" title={about.title} lead={about.lead} class="mb-12" />
 
   <div class="flex flex-wrap items-center gap-12">
     <div class="flex min-w-0 flex-[1_1_18rem] justify-center">
@@ -100,7 +95,7 @@ const locale = toLocale(Astro.currentLocale);
                           [{t(locale, 'placeholder.companyLogo')}]
                         </span>
                       )}
-                      <span class="font-display text-xl font-extrabold tracking-display whitespace-nowrap text-muted-foreground">
+                      <span class="font-display text-xl font-bold tracking-display whitespace-nowrap text-muted-foreground">
                         {company.name}
                       </span>
                     </li>

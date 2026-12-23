@@ -11,13 +11,8 @@ interface Props {
 const { services } = Astro.props.home;
 ---
 
-<Section id="servicios" labelledby="servicios-title">
-  <SectionHeading
-    id="servicios-title"
-    title={services.title}
-    highlight={services.highlight}
-    lead={services.lead}
-  />
+<Section id="servicios" labelledby="servicios-title" alt>
+  <SectionHeading id="servicios-title" title={services.title} lead={services.lead} class="mb-12" />
 
   {/* One panel: the cells draw the dividing lines with their outline over the 1px gap. */}
   <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-px overflow-hidden rounded-card border border-border bg-background">

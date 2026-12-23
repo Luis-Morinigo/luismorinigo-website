@@ -35,10 +35,9 @@ export const homeSections = [
   'contacto',
 ] as const;
 
-/** Section heading: the highlight is the key phrase rendered with the gradient, after the title. */
+/** Section heading. */
 const heading = z.object({
   title: z.string().min(1),
-  highlight: z.string().min(1),
   lead: z.string().min(1),
 });
 

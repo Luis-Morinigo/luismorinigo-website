@@ -20,10 +20,13 @@
 }
 
 /*
- * Visual identity v2 tokens (harness: docs/conventions/identidad-visual.md).
+ * Visual identity v3 tokens (harness: docs/conventions/identidad-visual.md).
  * This is the only place where raw colour, font and radius values may live.
  */
 @theme {
+  /* Two layouts: phone and tablet below 900 px, desktop from there. */
+  --breakpoint-wide: 56.25rem;
+
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
@@ -35,33 +38,35 @@
   --color-section-alt: #18181a;
   --color-footer: #0d0d0e;
   --color-border: #313136;
-  --color-muted-foreground: #a1a1aa;
+  --color-muted-foreground: #b4b4bc;
+  --color-soft: #c8c8ce;
+  --color-control: #6b6b72;
   --color-primary: #f5d216;
+  --color-primary-hover: #ffe04a;
   --color-primary-foreground: #1a1a1a;
   --color-whatsapp: #25d366;
   --color-white: #ffffff;
-
-  --color-gradient-from: #facc15;
-  --color-gradient-via: #eab308;
-  --color-gradient-to: #f97316;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Inter Tight Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
   --text-body: 1.0625rem;
-  --text-hero: clamp(2.5rem, 5.6vw, 4.5rem);
-  --text-hero--line-height: 1.04;
+  --text-hero: clamp(2.375rem, 4.6vw, 4rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.03em;
   --text-lead: clamp(1.125rem, 1.6vw, 1.3125rem);
   --text-section: clamp(1.875rem, 3.4vw, 2.75rem);
+  --text-section--line-height: 1.1;
   --text-eyebrow: 0.9375rem;
   --text-nav: 0.8125rem;
 
   --tracking-nav: 0.08em;
 
   --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
   --radius-card: 1rem;
 
-  --tracking-display: -0.03em;
+  --tracking-display: -0.02em;
   --tracking-eyebrow: 0.12em;
 }
 
@@ -86,6 +91,11 @@
     @apply font-display tracking-display;
   }
 
+  h3,
+  h4 {
+    @apply tracking-normal;
+  }
+
   :focus-visible {
     @apply rounded-control outline-2 outline-offset-3 outline-primary;
   }
@@ -102,31 +112,20 @@
   }
 }
 
-@utility gradient-text {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-gradient-from),
-    var(--color-gradient-via) 45%,
-    var(--color-gradient-to)
-  );
-  background-clip: text;
-  color: transparent;
-}
-
 @utility glass-card {
-  @apply rounded-card border border-border bg-card;
+  @apply rounded-card border border-transparent bg-card;
 }
 
 @utility btn-primary {
-  @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-control bg-primary px-5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90;
+  @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-control bg-primary px-5 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover;
 }
 
 @utility btn-ghost {
-  @apply inline-flex items-center justify-center gap-2.5 rounded-control border border-border bg-transparent font-semibold text-foreground transition-colors hover:border-primary;
+  @apply inline-flex items-center justify-center gap-2.5 rounded-control border border-control bg-transparent font-medium text-foreground transition-colors hover:border-primary;
 }
 
 @utility field {
-  @apply w-full rounded-control border border-border bg-secondary px-3.5 py-3 text-base text-foreground placeholder:text-muted-foreground aria-invalid:border-primary;
+  @apply w-full rounded-control border border-control bg-background px-3.5 py-3 text-base text-foreground placeholder:text-muted-foreground aria-invalid:border-primary;
 }
 
 @utility nav-link {
@@ -134,7 +133,7 @@
 }
 
 @utility icon-btn {
-  @apply inline-flex size-11 items-center justify-center rounded-control border border-border bg-transparent text-foreground transition-colors hover:border-primary hover:text-primary;
+  @apply inline-flex size-11 items-center justify-center rounded-control border border-control bg-background text-foreground transition-colors hover:border-primary hover:text-primary;
 }
 
 @layer base {
@@ -147,13 +146,13 @@
   @apply transition-[border-color,translate] duration-300 hover:border-primary motion-safe:hover:-translate-y-1;
 }
 
+/* The contact form needs JavaScript (Turnstile); <noscript> shows a notice instead. */
+html:not(.js) .contact-form-card {
+  display: none;
+}
+
 /* Entrance animation (src/scripts/reveal.ts). Hidden only with JS and motion allowed. */
 @media (prefers-reduced-motion: no-preference) {
-  /* The contact form needs JavaScript (Turnstile); <noscript> shows a notice instead. */
-  html:not(.js) .contact-form-card {
-    display: none;
-  }
-
   .js [data-reveal] {
     opacity: 0;
     translate: 0 1rem;
@@ -181,7 +180,7 @@ html:not(.js) .js-only {
     @apply mt-5;
   }
   & h2 {
-    @apply mt-11 text-2xl leading-snug font-extrabold text-foreground;
+    @apply mt-11 text-2xl leading-snug font-bold text-foreground;
   }
   & h3 {
     @apply mt-8 text-xl font-bold text-foreground;

@@ -16,13 +16,8 @@ const locale = toLocale(Astro.currentLocale);
 const projects = await getProjects(locale);
 ---
 
-<Section id="proyectos" labelledby="proyectos-title">
-  <SectionHeading
-    id="proyectos-title"
-    title={heading.title}
-    highlight={heading.highlight}
-    lead={heading.lead}
-  />
+<Section id="proyectos" labelledby="proyectos-title" alt>
+  <SectionHeading id="proyectos-title" title={heading.title} lead={heading.lead} class="mb-12" />
 
   <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-6">
     {projects.map(({ data: project }) => (

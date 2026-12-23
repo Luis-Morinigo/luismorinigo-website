@@ -47,7 +47,7 @@ const date = data.date
 
     <header class="mb-10">
       <CategoryTag category={data.category} />
-      <h1 class="mt-4 mb-4 text-section leading-tight font-extrabold text-balance">{data.title}</h1>
+      <h1 class="mt-4 mb-4 text-section font-bold text-balance">{data.title}</h1>
       <p class="text-sm text-muted-foreground">
         {readingMinutes(article.body ?? '')}
         {t(locale, 'resources.minutes')}
@@ -98,7 +98,7 @@ const date = data.date
   {others.length > 0 && (
     <aside aria-labelledby="otros-articulos" class="border-t border-secondary bg-section-alt">
       <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-        <h2 id="otros-articulos" class="mb-6 text-2xl font-extrabold">
+        <h2 id="otros-articulos" class="mb-6 text-2xl font-bold">
           {t(locale, 'resources.others')}
         </h2>
         <ul class="flex flex-col gap-4">

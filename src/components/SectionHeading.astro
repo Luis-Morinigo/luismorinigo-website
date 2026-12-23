@@ -3,19 +3,20 @@ interface Props {
   /** Id of the h2, referenced by the section's aria-labelledby. */
   id: string;
   title: string;
-  /** Key phrase, shown after the title with the brand gradient. */
-  highlight: string;
-  lead: string;
-  /** Less space below, when the section has more content before its cards. */
-  compact?: boolean;
+  lead?: string;
+  /** Centered text, for sections whose content is centered too. */
+  centered?: boolean;
+  class?: string;
 }
 
-const { id, title, highlight, lead, compact = false } = Astro.props;
+const { id, title, lead, centered = false, class: className } = Astro.props;
 ---
 
-<div class:list={['text-center', compact ? 'mb-9' : 'mb-12 md:mb-14']}>
-  <h2 id={id} class="mb-2.5 text-section leading-tight font-extrabold text-balance">
-    {title} <span class="gradient-text">{highlight}</span>
+<div class:list={[centered && 'text-center', className]}>
+  <h2 id={id} class:list={['text-section font-bold text-balance', !centered && 'max-w-205']}>
+    {title}
   </h2>
-  <p class="mx-auto max-w-2xl text-muted-foreground">{lead}</p>
+  {lead && (
+    <p class:list={['mt-4 max-w-2xl text-muted-foreground', centered && 'mx-auto']}>{lead}</p>
+  )}
 </div>

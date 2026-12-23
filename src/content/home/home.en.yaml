@@ -19,8 +19,7 @@ hero:
   secondaryCta: Learn more
 
 about:
-  title: Finance, Processes and Technology to
-  highlight: Improve your Management
+  title: Finance, Processes and Technology to Improve your Management
   lead: Corporate experience applied to your SME.
   paragraphs:
     - 'Most systems fail for the same reason: they are designed far from the people who do the work.'
@@ -41,8 +40,7 @@ about:
   photoAlt: Luis Morinigo
 
 methodology:
-  title: 'My Methodology:'
-  highlight: Results, not just Code
+  title: 'My Methodology: Results, not just Code'
   lead: This is how I turn your challenges into competitive advantages, with a proven approach to success.
   items:
     - icon: recycle
@@ -57,8 +55,7 @@ methodology:
       featured: true
 
 services:
-  title: Solutions I
-  highlight: apply
+  title: Solutions I apply
   lead: I don't sell a technology. I analyze the process and apply the one that solves it with the least cost and risk.
   items:
     - icon: monitor
@@ -78,18 +75,15 @@ services:
       text: Your team adopts the tool and keeps improving on its own.
 
 testimonials:
-  title: They Trust
-  highlight: My Work
+  title: They Trust My Work
   lead: Helping companies optimize, innovate and grow.
 
 projects:
-  title: Projects and
-  highlight: Solutions
+  title: Projects and Solutions
   lead: Examples of how I transform business management.
 
 contact:
-  title: Tell me which process
-  highlight: keeps you up at night
+  title: Tell me which process keeps you up at night
   lead: You don't need to know which technology you need. Describe the problem and in our first conversation we'll see where it makes sense to start.
   services: [Custom SaaS, Automations, Integrations, AI on my documents, Training]
 

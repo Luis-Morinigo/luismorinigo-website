@@ -20,9 +20,7 @@ const updated = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: '
 <BaseLayout title={`${entry.data.title} — Luis Morinigo`} description={entry.data.description}>
   <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
     <header class="mb-10">
-      <h1 class="mb-3 text-section leading-tight font-extrabold text-balance">
-        {entry.data.title}
-      </h1>
+      <h1 class="mb-3 text-section font-bold text-balance">{entry.data.title}</h1>
       <p class="text-sm text-muted-foreground">
         {t(locale, 'legal.updated')}
         <time datetime={entry.data.updated.toISOString().slice(0, 10)}>{updated}</time>

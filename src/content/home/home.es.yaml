@@ -19,8 +19,7 @@ hero:
   secondaryCta: Descubrí más
 
 about:
-  title: Finanzas, Procesos y Tecnología para
-  highlight: Mejorar tu Gestión
+  title: Finanzas, Procesos y Tecnología para Mejorar tu Gestión
   lead: Experiencia corporativa aplicada a tu Pyme.
   paragraphs:
     - 'La mayoría de los sistemas fracasan por lo mismo: se diseñan lejos de las personas que hacen el trabajo.'
@@ -41,8 +40,7 @@ about:
   photoAlt: Luis Morinigo
 
 methodology:
-  title: 'Mi Metodología:'
-  highlight: Resultados, no solo Código
+  title: 'Mi Metodología: Resultados, no solo Código'
   lead: Así es como convierto tus desafíos en ventajas competitivas, aplicando un enfoque probado para el éxito.
   items:
     - icon: recycle
@@ -57,8 +55,7 @@ methodology:
       featured: true
 
 services:
-  title: Soluciones que
-  highlight: aplico
+  title: Soluciones que aplico
   lead: No vendo una tecnología. Analizo el proceso y aplico la que lo resuelve con menos costo y menos riesgo.
   items:
     - icon: monitor
@@ -78,18 +75,15 @@ services:
       text: Tu equipo adopta la herramienta y sigue mejorando por su cuenta.
 
 testimonials:
-  title: Confían en
-  highlight: Mi Trabajo
+  title: Confían en Mi Trabajo
   lead: Ayudando a empresas a optimizar, innovar y crecer.
 
 projects:
-  title: Proyectos y
-  highlight: Soluciones
+  title: Proyectos y Soluciones
   lead: Ejemplos de cómo transformo la gestión empresarial.
 
 contact:
-  title: Contame qué proceso
-  highlight: te quita el sueño
+  title: Contame qué proceso te quita el sueño
   lead: No hace falta que sepas qué tecnología necesitás. Describí el problema y en la primera conversación vemos por dónde conviene empezar.
   services: [SaaS a medida, Automatizaciones, Integraciones, IA sobre mis documentos, Capacitación]
 
