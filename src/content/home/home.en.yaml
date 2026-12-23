@@ -4,19 +4,13 @@ title: Luis Morinigo — Finance and custom systems for SMEs
 
 hero:
   slides:
-    - eyebrow: Finance + Software Development
-      title: Boost your Profitability
-      highlight: with Custom Technology
-      description: With 15 years of experience, I turn your financial processes into competitive advantages.
-    - eyebrow: LEAN & SCRUM Methodologies
-      title: I Accelerate your Growth
-      highlight: by Eliminating Waste
-      description: I implement agile solutions that deliver value from day one, focused on maximum efficiency.
-    - eyebrow: Strategic Partner for SMEs
-      title: I Turn your Challenges into
-      highlight: Opportunities to Scale
-      description: My mission is to be the partner you need to grow in an orderly and sustainable way.
-  secondaryCta: Learn more
+    - title: Organize your business to grow without everything depending on you
+      description: I look at how you work today, fix what fails and remove what adds nothing. Then I build the system your business needs, with clear rules and someone responsible for each task.
+    - title: Win back the time and money lost to manual tasks
+      description: I go over what is done by hand, and why, with you and your team. What isn't needed goes. What is needed gets simplified and automated.
+    - title: A system designed for your business today and for when it grows
+      description: AI helps me code faster. Understanding your business, organizing your data and designing a foundation that supports growth is the work I do with you before writing any code.
+  secondaryCta: See how I work
 
 about:
   title: Finance, Processes and Technology to Improve your Management

@@ -1,9 +1,8 @@
 ---
-import Icon from '@/components/Icon.astro';
 import { localizedPath, t, toLocale } from '@/i18n';
 
 interface Props {
-  /** "hero": larger button with an arrow. */
+  /** "hero": larger button. */
   size?: 'default' | 'hero';
   class?: string;
 }
@@ -23,5 +22,4 @@ const href = localizedPath(locale, '/#contacto');
   ]}
 >
   {t(locale, 'header.cta')}
-  {size === 'hero' && <Icon name="arrow-right" class="size-4.5" />}
 </a>

@@ -4,19 +4,13 @@ title: Luis Morinigo — Finanzas y sistemas a medida para pymes
 
 hero:
   slides:
-    - eyebrow: Finanzas + Desarrollo de Software
-      title: Optimizá tu Rentabilidad
-      highlight: con Tecnología a Medida
-      description: Con 15 años de experiencia, transformo tus procesos financieros en ventajas competitivas.
-    - eyebrow: Metodologías LEAN & SCRUM
-      title: Acelero tu Crecimiento
-      highlight: Eliminando el Desperdicio
-      description: Implemento soluciones ágiles que entregan valor desde el primer día, enfocadas en la máxima eficiencia.
-    - eyebrow: Partner Estratégico para Pymes
-      title: Convierto tus Desafíos en
-      highlight: Oportunidades de Escala
-      description: Mi misión es ser el socio que necesitás para crecer de forma ordenada y sostenible.
-  secondaryCta: Descubrí más
+    - title: Ordená tu negocio para crecer sin que todo dependa de vos
+      description: Analizo cómo trabajás hoy, corrijo lo que falla y saco lo que no aporta. Después construyo el sistema que tu negocio necesita, con reglas claras y un responsable para cada tarea.
+    - title: Recuperá el tiempo y el dinero que se van en tareas manuales
+      description: Reviso con vos y tu equipo qué se hace a mano y por qué. Lo que no hace falta se elimina. Lo que sí, se simplifica y se automatiza.
+    - title: Un sistema pensado para tu negocio de hoy y para cuando crezca
+      description: La IA me ayuda a programar más rápido. Entender tu negocio, ordenar tus datos y diseñar una base que acompañe el crecimiento es el trabajo que hago con vos antes de escribir código.
+  secondaryCta: Ver cómo trabajo
 
 about:
   title: Finanzas, Procesos y Tecnología para Mejorar tu Gestión

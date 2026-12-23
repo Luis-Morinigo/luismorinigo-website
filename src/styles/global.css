@@ -58,17 +58,13 @@
   --text-lead: clamp(1.125rem, 1.6vw, 1.3125rem);
   --text-section: clamp(1.875rem, 3.4vw, 2.75rem);
   --text-section--line-height: 1.1;
-  --text-eyebrow: 0.9375rem;
   --text-nav: 0.9375rem;
-
-  --tracking-nav: 0.08em;
 
   --radius-control: 0.5rem;
   --radius-panel: 0.75rem;
   --radius-card: 1rem;
 
   --tracking-display: -0.02em;
-  --tracking-eyebrow: 0.12em;
 }
 
 @layer base {

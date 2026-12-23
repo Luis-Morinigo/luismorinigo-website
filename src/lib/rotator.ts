@@ -11,8 +11,8 @@ export interface RotatorOptions {
 }
 
 /**
- * Index of a rotating set (hero tabs, testimonial carousel) with auto-advance
- * that several sources can pause at once (hover, focus, the pause button).
+ * Index of a rotating set (hero messages, steps, carousels) with auto-advance
+ * that several sources can pause at once (hover, focus, being off screen).
  * Pausing keeps the remaining time, so resuming continues where it stopped.
  */
 export class Rotator {

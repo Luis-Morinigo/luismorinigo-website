@@ -53,13 +53,12 @@ const home = defineCollection({
           slides: z
             .array(
               z.object({
-                eyebrow: z.string().min(1),
                 title: z.string().min(1),
-                highlight: z.string().min(1),
                 description: z.string().min(1),
               }),
             )
-            .min(1),
+            // Left, right, left: the layout is drawn for three.
+            .length(3),
           secondaryCta: z.string().min(1),
         }),
         about: heading.extend({
