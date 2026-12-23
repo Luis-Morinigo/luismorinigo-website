@@ -88,8 +88,8 @@
   --color-chip-wait-foreground: #744600;
   --color-highlighter: #fbe97a;
   --color-progress: #d9b800;
-  --text-screen: 0.9375rem;
-  --text-screen-small: 0.8125rem;
+  --text-example: 0.9375rem;
+  --text-example-small: 0.8125rem;
 }
 
 @layer base {
