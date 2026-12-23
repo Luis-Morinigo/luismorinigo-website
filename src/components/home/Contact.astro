@@ -15,7 +15,7 @@ const locale = toLocale(Astro.currentLocale);
 const whatsapp = whatsappLink(locale);
 
 const fields = {
-  label: 'flex flex-col gap-1.5 text-sm font-semibold text-foreground/85',
+  label: 'flex flex-col gap-2 text-nav font-medium',
   error: 'hidden text-sm font-medium text-primary',
 };
 ---
@@ -26,7 +26,7 @@ const fields = {
     data-reveal
   >
     <div class="min-w-0 flex-[1_1_21rem]">
-      <h2 id="contacto-title" class="mb-3.5 text-section font-bold text-balance">
+      <h2 id="contacto-title" class="mb-4 text-section font-bold text-balance">
         {contact.title}
       </h2>
       <p class="mb-8 text-muted-foreground">{contact.lead}</p>
@@ -131,25 +131,59 @@ const fields = {
           <span id="contact-phone-error" class={fields.error} data-error-for="telefono" />
         </label>
 
-        <fieldset class="m-0 border-0 p-0">
-          <legend class="mb-2.5 text-sm font-semibold text-foreground/85">
+        <div
+          data-service-picker
+          data-empty={t(locale, 'contact.servicesEmpty')}
+          data-all={t(locale, 'contact.servicesAll')}
+        >
+          <p id="contact-services-label" class="mb-2 text-nav font-medium">
             {t(locale, 'contact.services')}{' '}
             <span class="font-normal text-muted-foreground">{t(locale, 'contact.optional')}</span>
-          </legend>
-          <div class="flex flex-wrap gap-2.5">
+          </p>
+          <button
+            type="button"
+            class="field flex cursor-pointer items-center justify-between gap-3 text-left"
+            aria-expanded="false"
+            aria-controls="contact-services"
+            aria-labelledby="contact-services-label contact-services-summary"
+            data-picker-toggle
+          >
+            <span id="contact-services-summary" data-picker-summary>
+              {t(locale, 'contact.servicesEmpty')}
+            </span>
+            <Icon name="chevron-down" class="size-5 shrink-0" />
+          </button>
+          <div
+            id="contact-services"
+            role="group"
+            aria-labelledby="contact-services-label"
+            class="mt-2 rounded-control border border-control bg-background p-2"
+            hidden
+            data-picker-options
+          >
+            <label class="picker-option font-semibold">
+              <input type="checkbox" class="size-4.5 shrink-0 accent-primary" data-picker-all />
+              {t(locale, 'contact.selectAll')}
+            </label>
+            <div class="mx-3 my-1 h-px bg-border"></div>
             {contact.services.map((service) => (
-              <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border px-3.5 text-base text-foreground/85 transition-colors hover:border-primary has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary">
+              <label class="picker-option">
                 <input
                   type="checkbox"
                   name="servicios"
                   value={service}
-                  class="size-4 accent-primary focus-visible:outline-none"
+                  class="size-4.5 shrink-0 accent-primary"
                 />
                 {service}
               </label>
             ))}
+            <div class="px-3 pt-2 pb-1">
+              <button type="button" class="btn-ghost min-h-11 px-4 text-nav" data-picker-done>
+                {t(locale, 'contact.servicesDone')}
+              </button>
+            </div>
           </div>
-        </fieldset>
+        </div>
 
         <label class={fields.label}>
           {t(locale, 'contact.message')}
@@ -166,12 +200,12 @@ const fields = {
         </label>
 
         <div>
-          <label class="flex items-start gap-2.5 text-sm text-foreground/85">
+          <label class="flex items-start gap-3 text-nav">
             <input
               type="checkbox"
               name="acepta"
               required
-              class="mt-0.5 size-4 shrink-0 accent-primary"
+              class="mt-0.5 size-4.5 shrink-0 accent-primary"
               aria-describedby="contact-consent-error"
             />
             <span>
@@ -193,7 +227,7 @@ const fields = {
         {/* Turnstile renders here on demand (src/scripts/turnstile.ts); invisible unless it asks for a click. */}
         <div data-turnstile data-sitekey={turnstileSiteKey} data-lang={locale} />
 
-        <button type="submit" class="btn-primary min-h-13.5 w-full text-base" data-submit>
+        <button type="submit" class="btn-primary min-h-13 w-full text-base" data-submit>
           {t(locale, 'contact.submit')}
         </button>
 
@@ -209,4 +243,5 @@ const fields = {
 
 <script>
   import '@/scripts/contact-form';
+  import '@/scripts/service-picker';
 </script>

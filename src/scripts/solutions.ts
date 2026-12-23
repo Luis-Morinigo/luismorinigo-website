@@ -44,7 +44,7 @@ if (root && items.length > 1 && 'IntersectionObserver' in window) {
       else pick.removeAttribute('aria-current');
     });
 
-  items.forEach((item, i) => {
+  items.forEach((_, i) => {
     const choose = () => {
       if (asList() && rotator.index !== i) rotator.go(i);
     };

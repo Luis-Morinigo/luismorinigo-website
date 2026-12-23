@@ -150,6 +150,10 @@
   @apply w-full rounded-control border border-control bg-background px-3.5 py-3 text-base text-foreground placeholder:text-muted-foreground aria-invalid:border-primary;
 }
 
+@utility picker-option {
+  @apply flex min-h-11 cursor-pointer items-center gap-3 rounded-control px-3 text-base hover:bg-secondary;
+}
+
 @utility nav-link {
   @apply py-1.5 text-nav text-foreground underline-offset-8 transition-colors hover:text-primary aria-[current=page]:underline aria-[current=page]:decoration-primary aria-[current=page]:decoration-2;
 }
