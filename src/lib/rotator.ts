@@ -2,8 +2,8 @@ export type ChangeReason = 'auto' | 'user';
 
 export interface RotatorOptions {
   count: number;
-  /** Milliseconds each item stays before advancing on its own. */
-  interval: number;
+  /** Milliseconds each item stays before advancing on its own; a function if it depends on the item. */
+  interval: number | ((index: number) => number);
   /** False disables auto-advance (e.g. prefers-reduced-motion). */
   autoplay: boolean;
   onChange: (index: number, reason: ChangeReason) => void;
@@ -24,7 +24,7 @@ export class Rotator {
   private autoplay: boolean;
 
   constructor(private readonly options: RotatorOptions) {
-    this.remaining = options.interval;
+    this.remaining = this.interval();
     this.autoplay = options.autoplay;
     this.schedule();
   }
@@ -40,7 +40,7 @@ export class Rotator {
   go(index: number, reason: ChangeReason = 'user'): void {
     const { count } = this.options;
     this.index = ((index % count) + count) % count;
-    this.remaining = this.options.interval;
+    this.remaining = this.interval();
     this.options.onChange(this.index, reason);
     this.schedule();
   }
@@ -76,8 +76,13 @@ export class Rotator {
 
   setAutoplay(autoplay: boolean): void {
     this.autoplay = autoplay;
-    this.remaining = this.options.interval;
+    this.remaining = this.interval();
     this.schedule();
+  }
+
+  private interval(): number {
+    const { interval } = this.options;
+    return typeof interval === 'number' ? interval : interval(this.index);
   }
 
   private schedule(): void {

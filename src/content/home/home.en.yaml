@@ -14,16 +14,10 @@ hero:
 
 about:
   title: Finance, Processes and Technology to Improve your Management
-  lead: Corporate experience applied to your SME.
+  lead: Corporate experience applied to SMEs and entrepreneurs.
   paragraphs:
+    - "Hi, I'm Luis Morinigo. For 15 years I worked in finance at multinational companies, building tools to improve processes. Today I use that experience to help SMEs and entrepreneurs organize and professionalize their management: finding where they lose time and money, what information they are missing to decide, and then building the tool that solves it."
     - 'Most systems fail for the same reason: they are designed far from the people who do the work.'
-    - 'For 15 years I worked in finance at multinational companies, building tools to improve processes. Today I use that experience to organize and professionalize the management of SMEs and entrepreneurs: finding where they lose time and money, what information they are missing to decide, and then building the tool that solves it.'
-    - "**I don't implement solutions from the outside: I join your team.**"
-  steps:
-    - We listen to the people who run the process.
-    - We agree on the rules and priorities together.
-    - We build the tool they need.
-    - We stay until the team uses it on its own.
   # logo: ./<file>.svg on a company replaces its placeholder (path relative to this file).
   companies:
     - name: Laboratorio Phoenix
@@ -34,19 +28,13 @@ about:
   photoAlt: Luis Morinigo
 
 methodology:
-  title: 'My Methodology: Results, not just Code'
-  lead: This is how I turn your challenges into competitive advantages, with a proven approach to success.
-  items:
-    - icon: recycle
-      title: LEAN Philosophy
-      text: I identify and remove everything in your processes that adds no value. Less waste, more efficiency and higher profitability.
-    - icon: zap
-      title: SCRUM Methodology
-      text: I build solutions in short, fast cycles (sprints), so we can adapt and deliver tangible value from day one.
-    - icon: combine
-      title: Unique Synergy
-      text: I combine finance and technology. I understand your numbers and build the exact tool to improve them. No middlemen, nothing lost in translation.
-      featured: true
+  title: "I don't implement solutions from the outside, I join your team"
+  # Each step lights one piece of the logo; **…** is its key word.
+  steps:
+    - '**We listen** to the people who run the process.'
+    - '**We agree** on the rules and priorities together, and remove what adds nothing.'
+    - '**We build** the tool they need, in short stages.'
+    - '**We stay** until the team uses it on its own.'
 
 services:
   title: Solutions I apply

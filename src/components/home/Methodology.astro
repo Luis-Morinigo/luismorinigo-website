@@ -1,41 +1,103 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Card from '@/components/Card.astro';
-import Icon from '@/components/Icon.astro';
 import Section from '@/components/Section.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import { parseEmphasis } from '@/lib/emphasis';
+import { logoPieces } from '@/lib/logo';
 
 interface Props {
   home: CollectionEntry<'home'>['data'];
 }
 
 const { methodology } = Astro.props.home;
+// Step that puts each piece of logo.svg in place: left, body, right and top.
+const stepOfPiece = [1, 0, 3, 2];
 ---
 
 <Section id="metodologia" labelledby="metodologia-title">
-  <SectionHeading
-    id="metodologia-title"
-    title={methodology.title}
-    lead={methodology.lead}
-    class="mb-12"
-  />
+  <SectionHeading id="metodologia-title" title={methodology.title} class="mb-14" />
 
-  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17.5rem),1fr))] gap-6">
-    {methodology.items.map((item) => (
-      <Card hover featured={item.featured} class="p-7 md:p-8">
-        <div
-          class:list={[
-            'mb-5 flex size-13 items-center justify-center rounded-control',
-            item.featured ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-primary',
-          ]}
-        >
-          <Icon name={item.icon} class="size-6.5" />
-        </div>
-        <h3 class="mb-2.5 text-2xl font-bold">{item.title}</h3>
-        <p class:list={['m-0', item.featured ? 'text-foreground/85' : 'text-muted-foreground']}>
-          {item.text}
-        </p>
-      </Card>
-    ))}
+  <div class="flex flex-wrap items-center gap-x-20 gap-y-12" data-steps>
+    <svg
+      viewBox="-40 -40 592 592"
+      class="mx-auto block max-w-52.5 min-w-0 flex-[1_1_13rem] wide:max-w-110 wide:flex-[1_1_18.75rem]"
+      aria-hidden="true"
+    >
+      {logoPieces.map((d, i) => (
+        <path d={d} class:list={['piece', `piece-${i + 1}`]} data-step-piece={stepOfPiece[i]} />
+      ))}
+    </svg>
+
+    <ol
+      class="flex min-w-0 flex-[999_1_20rem] flex-col gap-2 wide:flex-[999_1_30rem]"
+      data-step-list
+    >
+      {methodology.steps.map((step, i) => (
+        <li>
+          {/* Enabled by the script: without it the steps are only text. */}
+          <button
+            type="button"
+            disabled
+            class="step flex w-full items-baseline gap-4 rounded-panel px-4 py-3.5 text-left text-soft transition-colors duration-500 enabled:cursor-pointer aria-[current=step]:bg-card wide:gap-6 wide:px-6 wide:py-5.5 wide:text-step"
+            data-step
+          >
+            <span
+              class="step-number w-5 shrink-0 font-display text-2xl font-bold transition-colors duration-500"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <span>
+              {parseEmphasis(step).map((segment) =>
+                segment.strong ? (
+                  <strong class="font-semibold text-foreground">{segment.text}</strong>
+                ) : (
+                  segment.text
+                ),
+              )}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ol>
   </div>
 </Section>
+
+<script>
+  import '@/scripts/steps';
+</script>
+
+<style>
+  /* Complete logo and yellow numbers unless the script marks what is still pending. */
+  .piece {
+    fill: var(--color-primary);
+    stroke: var(--color-primary);
+    stroke-width: 2;
+    transition:
+      fill 0.9s ease,
+      stroke 0.9s ease,
+      translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .step-number {
+    color: var(--color-primary);
+  }
+  .piece[data-pending] {
+    fill: var(--color-secondary);
+    stroke: var(--color-control);
+  }
+  .step[data-pending] .step-number {
+    color: var(--color-muted-foreground);
+  }
+  .piece-1[data-pending] {
+    translate: 0 18px;
+  }
+  .piece-2[data-pending] {
+    translate: -22px 0;
+  }
+  .piece-3[data-pending] {
+    translate: 22px 0;
+  }
+  .piece-4[data-pending] {
+    translate: 8px -24px;
+  }
+</style>

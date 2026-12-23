@@ -4,12 +4,13 @@ interface Props {
   id: string;
   title: string;
   lead?: string;
+  largeLead?: boolean;
   /** Centered text, for sections whose content is centered too. */
   centered?: boolean;
   class?: string;
 }
 
-const { id, title, lead, centered = false, class: className } = Astro.props;
+const { id, title, lead, largeLead = false, centered = false, class: className } = Astro.props;
 ---
 
 <div class:list={[centered && 'text-center', className]}>
@@ -17,6 +18,14 @@ const { id, title, lead, centered = false, class: className } = Astro.props;
     {title}
   </h2>
   {lead && (
-    <p class:list={['mt-4 max-w-2xl text-muted-foreground', centered && 'mx-auto']}>{lead}</p>
+    <p
+      class:list={[
+        'mt-4 max-w-2xl text-muted-foreground',
+        largeLead && 'text-xl',
+        centered && 'mx-auto',
+      ]}
+    >
+      {lead}
+    </p>
   )}
 </div>

@@ -14,16 +14,10 @@ hero:
 
 about:
   title: Finanzas, Procesos y Tecnología para Mejorar tu Gestión
-  lead: Experiencia corporativa aplicada a tu Pyme.
+  lead: Experiencia corporativa aplicada a Pymes y Emprendedores.
   paragraphs:
+    - 'Hola, soy Luis Morinigo y durante 15 años trabajé en finanzas de multinacionales, desarrollando herramientas para mejorar procesos. Hoy uso esa experiencia ayudando a pymes y emprendedores a ordenar y profesionalizar su gestión: detectar dónde pierden tiempo y dinero, qué información les falta para decidir, y luego desarrollar la herramienta que lo resuelve.'
     - 'La mayoría de los sistemas fracasan por lo mismo: se diseñan lejos de las personas que hacen el trabajo.'
-    - 'Durante 15 años trabajé en finanzas de multinacionales, desarrollando herramientas para mejorar procesos. Hoy uso esa experiencia para ordenar y profesionalizar la gestión de pymes y emprendedores: detectar dónde pierden tiempo y dinero, qué información les falta para decidir, y luego desarrollar la herramienta que lo resuelve.'
-    - '**No implemento soluciones desde afuera: me sumo a tu equipo.**'
-  steps:
-    - Escuchamos a quienes llevan adelante el proceso.
-    - Acordamos juntos las reglas y prioridades.
-    - Construimos la herramienta que necesitan.
-    - Acompañamos hasta que el equipo la use con autonomía.
   # logo: ./<file>.svg on a company replaces its placeholder (path relative to this file).
   companies:
     - name: Laboratorio Phoenix
@@ -34,19 +28,13 @@ about:
   photoAlt: Luis Morinigo
 
 methodology:
-  title: 'Mi Metodología: Resultados, no solo Código'
-  lead: Así es como convierto tus desafíos en ventajas competitivas, aplicando un enfoque probado para el éxito.
-  items:
-    - icon: recycle
-      title: Filosofía LEAN
-      text: Identifico y elimino todo lo que no aporta valor en tus procesos. Menos desperdicio, más eficiencia y mayor rentabilidad.
-    - icon: zap
-      title: Metodología SCRUM
-      text: Desarrollo soluciones en ciclos cortos y rápidos (sprints), permitiendo adaptarnos y entregar valor tangible desde el primer día.
-    - icon: combine
-      title: Sinergia Única
-      text: Combino finanzas y tecnología. Entiendo tus números y construyo la herramienta exacta para mejorarlos. Sin intermediarios, sin traducciones.
-      featured: true
+  title: 'No implemento soluciones desde afuera, me sumo a tu equipo'
+  # Each step lights one piece of the logo; **…** is its key word.
+  steps:
+    - '**Escuchamos** a quienes llevan adelante el proceso.'
+    - '**Acordamos** juntos las reglas y prioridades, y sacamos lo que no aporta.'
+    - '**Construimos** la herramienta que necesitan, en etapas cortas.'
+    - '**Acompañamos** hasta que el equipo la use con autonomía.'
 
 services:
   title: Soluciones que aplico

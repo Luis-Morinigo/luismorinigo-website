@@ -79,6 +79,16 @@ describe('Rotator', () => {
     ]);
   });
 
+  it('takes the interval of each item when it depends on the item', () => {
+    const { changes } = make({ interval: (index) => (index === 2 ? 3600 : 2000) });
+    vi.advanceTimersByTime(4000);
+    expect(changes.map(([i]) => i)).toEqual([1, 2]);
+    vi.advanceTimersByTime(3599);
+    expect(changes).toHaveLength(2);
+    vi.advanceTimersByTime(1);
+    expect(changes.at(-1)).toEqual([0, 'auto']);
+  });
+
   it('wraps backwards with prev', () => {
     const { rotator } = make({ autoplay: false });
     rotator.prev();

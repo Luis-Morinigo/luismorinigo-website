@@ -59,6 +59,7 @@
   --text-section: clamp(1.875rem, 3.4vw, 2.75rem);
   --text-section--line-height: 1.1;
   --text-nav: 0.9375rem;
+  --text-step: 1.1875rem;
 
   --radius-control: 0.5rem;
   --radius-panel: 0.75rem;
@@ -253,7 +254,7 @@ html:not(.js) .js-only {
 
   .js .marquee-track {
     @apply w-max flex-nowrap gap-0;
-    animation: marquee 28s linear infinite;
+    animation: marquee 30s linear infinite;
   }
 
   .js .marquee-group {
@@ -264,10 +265,11 @@ html:not(.js) .js-only {
     display: flex;
   }
 
-  .js [data-marquee]:hover .marquee-track,
-  .js [data-marquee]:focus-within .marquee-track,
-  .js [data-marquee][data-paused='true'] .marquee-track {
-    animation-play-state: paused;
+  /* Only with a real mouse: a tap would leave it stopped. */
+  @media (hover: hover) {
+    .js .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
   }
 }
 

@@ -1,12 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import Card from '@/components/Card.astro';
-import PauseButton from '@/components/PauseButton.astro';
 import Section from '@/components/Section.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { t, toLocale } from '@/i18n';
-import { parseEmphasis } from '@/lib/emphasis';
 
 interface Props {
   home: CollectionEntry<'home'>['data'];
@@ -17,60 +14,45 @@ const locale = toLocale(Astro.currentLocale);
 ---
 
 <Section id="sobre-mi" labelledby="sobre-mi-title" alt>
-  <SectionHeading id="sobre-mi-title" title={about.title} lead={about.lead} class="mb-12" />
+  <SectionHeading
+    id="sobre-mi-title"
+    title={about.title}
+    lead={about.lead}
+    largeLead
+    class="mb-12"
+  />
 
-  <div class="flex flex-wrap items-center gap-12">
-    <div class="flex min-w-0 flex-[1_1_18rem] justify-center">
-      <div class="relative aspect-4/5 w-full max-w-80">
+  <div class="flex flex-wrap gap-x-16 gap-y-10">
+    <div class="aspect-4/5 w-full max-w-90 flex-[1_1_17.5rem]">
+      {about.photo ? (
+        <Image
+          src={about.photo}
+          alt={about.photoAlt}
+          widths={[360, 720]}
+          sizes="22.5rem"
+          class="size-full rounded-card object-cover"
+        />
+      ) : (
+        // Placeholder only while the entry is a draft: the schema requires the photo to publish.
         <div
-          class="absolute top-3.5 -right-3.5 -bottom-3.5 left-3.5 rounded-card border-2 border-primary"
+          class="flex size-full items-center justify-center rounded-card bg-secondary p-5 text-center text-nav text-muted-foreground"
           aria-hidden="true"
-        ></div>
-        {about.photo ? (
-          <Image
-            src={about.photo}
-            alt={about.photoAlt}
-            widths={[320, 640]}
-            sizes="20rem"
-            class="relative size-full rounded-card border border-border object-cover"
-          />
-        ) : (
-          // Placeholder only while the entry is a draft: the schema requires the photo to publish.
-          <div
-            class="relative flex size-full items-center justify-center rounded-card border border-border bg-secondary p-5 text-center text-sm text-muted-foreground"
-            aria-hidden="true"
-          >
-            [{t(locale, 'placeholder.photo')}]
-          </div>
-        )}
-      </div>
+        >
+          [{t(locale, 'placeholder.photo')}]
+        </div>
+      )}
     </div>
 
-    <Card class="min-w-0 flex-[2_1_30rem] p-6 md:p-10">
-      {about.paragraphs.map((paragraph) => (
-        <p class="mb-4.5 text-lg leading-relaxed text-foreground/85">
-          {parseEmphasis(paragraph).map((segment) =>
-            segment.strong ? (
-              <strong class="font-semibold text-foreground">{segment.text}</strong>
-            ) : (
-              segment.text
-            ),
-          )}
-        </p>
-      ))}
-      <ol class="mb-1 list-decimal space-y-2 pl-6 text-lg leading-relaxed text-foreground/85 marker:font-bold marker:text-primary">
-        {about.steps.map((step) => (
-          <li>{step}</li>
+    <div class="min-w-0 flex-[999_1_30rem] self-center text-foreground/85">
+      <div class="max-w-165 space-y-6">
+        {about.paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
         ))}
-      </ol>
+      </div>
       {about.companies.length > 0 && (
-        // Moves on its own only with JS and motion allowed; pauses on hover, focus or the button.
-        <div class="mt-7 flex items-center gap-4 border-t border-border pt-5.5" data-marquee>
-          <div
-            class="marquee min-w-0 flex-1"
-            role="group"
-            aria-label={t(locale, 'about.companiesLabel')}
-          >
+        // Moves on its own only with JS and motion allowed; pauses under the mouse.
+        <div class="mt-10 border-t border-border pt-7">
+          <div class="marquee" role="group" aria-label={t(locale, 'about.companiesLabel')}>
             <div class="marquee-track">
               {[false, true].map((copy) => (
                 <ul
@@ -89,13 +71,13 @@ const locale = toLocale(Astro.currentLocale);
                       ) : (
                         // Placeholder only while the entry is a draft: the schema requires the logo to publish.
                         <span
-                          class="flex h-10 w-16 items-center justify-center rounded-control border border-dashed border-border text-xs text-muted-foreground"
+                          class="flex h-10 w-16 items-center justify-center rounded-control bg-secondary text-xs text-muted-foreground"
                           aria-hidden="true"
                         >
                           [{t(locale, 'placeholder.companyLogo')}]
                         </span>
                       )}
-                      <span class="font-display text-xl font-bold tracking-display whitespace-nowrap text-muted-foreground">
+                      <span class="font-display text-xl font-bold whitespace-nowrap text-foreground/85">
                         {company.name}
                       </span>
                     </li>
@@ -104,17 +86,8 @@ const locale = toLocale(Astro.currentLocale);
               ))}
             </div>
           </div>
-          <PauseButton
-            class="js-only"
-            pauseLabel={t(locale, 'about.companiesPause')}
-            playLabel={t(locale, 'about.companiesPlay')}
-          />
         </div>
       )}
-    </Card>
+    </div>
   </div>
 </Section>
-
-<script>
-  import '@/scripts/marquee';
-</script>

@@ -3,7 +3,6 @@
  * currentColor through the wrapper; `fill` icons are solid shapes.
  */
 export const icons = {
-  // Methodology
   recycle: {
     kind: 'stroke',
     body: '<path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>',
@@ -11,10 +10,6 @@ export const icons = {
   zap: {
     kind: 'stroke',
     body: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
-  },
-  combine: {
-    kind: 'stroke',
-    body: '<path d="M10 18H5a3 3 0 0 1-3-3v-1"/><path d="M14 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2"/><path d="M20 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2"/><path d="m7 21 3-3-3-3"/><rect x="14" y="14" width="8" height="8" rx="2"/><rect x="2" y="2" width="8" height="8" rx="2"/>',
   },
   // Services (solutions)
   monitor: {
@@ -43,7 +38,6 @@ export const icons = {
     body: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
   },
   // Interface
-  'arrow-right': { kind: 'stroke', body: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>' },
   'chevron-left': { kind: 'stroke', body: '<path d="m15 18-6-6 6-6"/>' },
   'chevron-right': { kind: 'stroke', body: '<path d="m9 18 6-6-6-6"/>' },
   pause: {

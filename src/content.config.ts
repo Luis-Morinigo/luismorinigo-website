@@ -23,7 +23,6 @@ export const localizedCollections = [
 /** Legal pages: one Markdown file per page and language (`privacidad.es.md`). */
 export const legalPages = ['privacidad', 'terminos'] as const;
 
-const methodologyIcons = ['recycle', 'zap', 'combine'] as const;
 const serviceIcons = ['monitor', 'zap', 'workflow', 'file-text', 'users'] as const;
 /** Home sections the chatbot can link to. */
 export const homeSections = [
@@ -62,26 +61,16 @@ const home = defineCollection({
           secondaryCta: z.string().min(1),
         }),
         about: heading.extend({
-          /** `**text**` marks the emphasised phrase. */
           paragraphs: z.array(z.string().min(1)).min(1),
-          /** How the work is done, rendered as a numbered list. */
-          steps: z.array(z.string().min(1)).min(1),
           /** Companies of the career, shown in a small carousel: logo next to the name. */
           companies: z.array(z.object({ name: z.string().min(1), logo: image().optional() })),
           photo: image().optional(),
           photoAlt: z.string().min(1),
         }),
-        methodology: heading.extend({
-          items: z
-            .array(
-              z.object({
-                icon: z.enum(methodologyIcons),
-                title: z.string().min(1),
-                text: z.string().min(1),
-                featured: z.boolean().default(false),
-              }),
-            )
-            .min(1),
+        methodology: z.object({
+          title: z.string().min(1),
+          /** One per piece of the logo; `**text**` marks the key word. */
+          steps: z.array(z.string().min(1)).length(4),
         }),
         services: heading.extend({
           items: z
