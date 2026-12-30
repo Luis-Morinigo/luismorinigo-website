@@ -4,24 +4,16 @@ interface Props {
   label: string;
   /** "logos": small items, centered. "cards": taller items that share their height. */
   kind: 'logos' | 'cards';
-  /** Items of one round: the speed is the same whatever their number. */
-  count: number;
   class?: string;
 }
 
 // One set of <li>. It is repeated so the row never shows a gap; the copies are
 // hidden from screen readers, and not displayed at all when nothing moves.
-const { label, kind, count, class: className } = Astro.props;
+const { label, kind, class: className } = Astro.props;
 const items = await Astro.slots.render('default');
-const seconds = count * (kind === 'cards' ? 13 : 7.5);
 ---
 
-<div
-  class:list={['marquee', `marquee-${kind}`, className]}
-  role="group"
-  aria-label={label}
-  style={`--marquee-seconds: ${seconds}s`}
->
+<div class:list={['marquee', `marquee-${kind}`, className]} role="group" aria-label={label}>
   <div class="marquee-track">
     {[0, 1, 2, 3].map((copy) => (
       <ul
@@ -32,3 +24,12 @@ const seconds = count * (kind === 'cards' ? 13 : 7.5);
     ))}
   </div>
 </div>
+
+<script>
+  // Same speed for every row, whatever its length. Until it is measured, the CSS default applies.
+  const pxPerSecond = 30;
+  for (const row of document.querySelectorAll<HTMLElement>('.marquee')) {
+    const width = row.querySelector<HTMLElement>('.marquee-group')?.offsetWidth ?? 0;
+    if (width > 0) row.style.setProperty('--marquee-seconds', `${width / pxPerSecond}s`);
+  }
+</script>

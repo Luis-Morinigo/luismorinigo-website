@@ -36,12 +36,7 @@ const placeholders = clients.length === 0 ? 6 : 0;
     class="mb-10"
   />
 
-  <Marquee
-    label={t(locale, 'testimonials.clients')}
-    kind="logos"
-    count={clients.length + placeholders}
-    class="mb-12"
-  >
+  <Marquee label={t(locale, 'testimonials.clients')} kind="logos" class="mb-12">
     {clients.map(({ data: client }) => (
       <li class="flex h-10 shrink-0 items-center">
         <Image
@@ -62,7 +57,7 @@ const placeholders = clients.length === 0 ? 6 : 0;
     ))}
   </Marquee>
 
-  <Marquee label={t(locale, 'testimonials.label')} kind="cards" count={testimonials.length}>
+  <Marquee label={t(locale, 'testimonials.label')} kind="cards">
     {testimonials.map(({ data: item }) => (
       <li class="marquee-card">
         <figure class="glass-card m-0 flex w-full flex-col p-6 wide:p-7">

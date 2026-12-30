@@ -88,7 +88,7 @@ const networkNames: Record<SocialNetwork, string> = {
     <p class="self-center">
       &copy; {year} {siteName}. {t(locale, 'footer.rights')}
     </p>
-    <nav aria-label={t(locale, 'footer.legal')}>
+    <nav aria-label={t(locale, 'footer.legal')} class="ml-auto">
       <ul class="flex flex-wrap gap-x-5">
         {(['privacidad', 'terminos'] as const).map((page) => (
           <li>

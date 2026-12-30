@@ -81,8 +81,6 @@ const { services } = Astro.props.home;
       grid-template-rows: repeat(5, 1fr);
       grid-template-columns: 5fr 6fr;
       gap: 0;
-      overflow: hidden;
-      border-radius: var(--radius-card);
     }
     :global(.js) .solution {
       display: contents;
@@ -129,6 +127,7 @@ const { services } = Astro.props.home;
       grid-column: 2;
       min-width: 0;
       padding: 2.5rem;
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
       background: var(--color-scene);
       opacity: 0;
       visibility: hidden;

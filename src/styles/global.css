@@ -276,6 +276,7 @@ html:not(.js) .js-only {
  */
 .marquee {
   --marquee-gap: 2.5rem;
+  --marquee-seconds: 40s;
 }
 
 .marquee-cards {

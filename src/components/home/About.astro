@@ -34,11 +34,7 @@ const locale = toLocale(Astro.currentLocale);
     {about.companies.length > 0 && (
       <div class="border-t border-border">
         <div class="mx-auto max-w-310 px-4 py-10 sm:px-6 lg:px-10">
-          <Marquee
-            label={t(locale, 'about.companiesLabel')}
-            kind="logos"
-            count={about.companies.length}
-          >
+          <Marquee label={t(locale, 'about.companiesLabel')} kind="logos">
             {about.companies.map((company) => (
               <li class="flex shrink-0 items-center gap-3">
                 {company.logo ? (

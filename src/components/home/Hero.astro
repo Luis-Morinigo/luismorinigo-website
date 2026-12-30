@@ -19,7 +19,9 @@ const { slides, secondaryCta, photo, photoAlt } = home.hero;
         {slides.map((slide, i) => (
           <div class="hero-panel" data-hero-panel data-active={i === 0 ? '' : undefined}>
             <h2 class="text-hero font-bold text-balance">{slide.title}</h2>
-            <p class="mt-5 max-w-145 text-lead leading-normal text-soft">{slide.description}</p>
+            <p class="mt-5 max-w-145 text-lead leading-normal text-pretty text-soft">
+              {slide.description}
+            </p>
           </div>
         ))}
       </div>
