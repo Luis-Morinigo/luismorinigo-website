@@ -154,9 +154,18 @@
   @apply flex min-h-11 cursor-pointer items-center gap-3 rounded-control px-3 text-base hover:bg-secondary;
 }
 
-/* Card of a carousel: the next one always shows, also on a phone. */
+/* Card of a carousel: as many whole cards as --per-view between the side margins. */
 @utility marquee-card {
-  @apply flex w-[min(24rem,calc(100vw-4rem))] shrink-0;
+  @apply flex shrink-0;
+  width: min(
+    24rem,
+    (100cqw - 2 * var(--rest) - (var(--per-view) - 1) * var(--marquee-gap)) / var(--per-view)
+  );
+}
+
+/* Side button of a carousel: centered on the edge of the row, over its fade. */
+@utility carousel-btn {
+  @apply absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-control bg-background text-foreground transition-colors hover:border-primary hover:text-primary;
 }
 
 @utility nav-link {
@@ -274,13 +283,32 @@ html:not(.js) .js-only {
  * Continuous carousel (Marquee.astro): companies, clients, testimonials and
  * projects. A wrapped static row without JavaScript or with reduced motion.
  */
-.marquee {
+.carousel {
   --marquee-gap: 2.5rem;
   --marquee-seconds: 40s;
+  --per-view: 1;
+  --rest: 0rem;
+  position: relative;
 }
 
-.marquee-cards {
+.carousel-cards {
   --marquee-gap: 1.5rem;
+}
+
+@media (width >= 40rem) {
+  .carousel {
+    --per-view: 2;
+  }
+}
+
+@media (width >= 64rem) {
+  .carousel {
+    --per-view: 3;
+  }
+}
+
+.marquee {
+  container-type: inline-size;
 }
 
 .marquee-group {
@@ -290,7 +318,7 @@ html:not(.js) .js-only {
   gap: 1rem var(--marquee-gap);
 }
 
-.marquee-cards .marquee-group {
+.carousel-cards .marquee-group {
   align-items: stretch;
   row-gap: var(--marquee-gap);
 }
@@ -300,8 +328,43 @@ html:not(.js) .js-only {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* The row reaches past the content into the page margin: the fade falls there and
+     the cards at rest stay sharp. --rest is that margin on each side. */
+  .js .carousel {
+    --rest: 2rem;
+    margin-inline: -1rem;
+  }
+
   .js .marquee {
     overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade, var(--rest)),
+      #000 calc(100% - var(--fade, var(--rest))),
+      transparent
+    );
+  }
+
+  /* Logos have no margin of their own: they fade before reaching the buttons. */
+  .js .carousel-logos {
+    --fade: 4rem;
+  }
+
+  .js .carousel-btn {
+    display: inline-flex;
+  }
+
+  @media (width >= 40rem) {
+    .js .carousel {
+      margin-inline: -1.5rem;
+    }
+  }
+
+  @media (width >= 56.25rem) {
+    .js .carousel {
+      --rest: 1.5rem;
+    }
   }
 
   .js .marquee-track {
@@ -317,9 +380,15 @@ html:not(.js) .js-only {
     padding-right: var(--marquee-gap);
   }
 
+  /* After a button moved it, or while the keyboard is on one. */
+  .js .carousel[data-held] .marquee-track,
+  .js .carousel:has(:focus-visible) .marquee-track {
+    animation-play-state: paused;
+  }
+
   /* Only with a real mouse: a tap would leave it stopped. */
   @media (hover: hover) {
-    .js .marquee:hover .marquee-track {
+    .js .carousel:hover .marquee-track {
       animation-play-state: paused;
     }
   }

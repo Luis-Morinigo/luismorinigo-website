@@ -25,6 +25,8 @@
   "placeholder.clientLogo": "Client logo",
   "placeholder.companyLogo": "Logo",
   "about.companiesLabel": "Companies I worked at",
+  "carousel.previous": "Previous",
+  "carousel.next": "Next",
   "testimonials.label": "Testimonials",
   "testimonials.clients": "Companies that trust my work",
   "projects.label": "Projects",

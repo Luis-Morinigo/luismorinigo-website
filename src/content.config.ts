@@ -142,6 +142,11 @@ const home = defineCollection({
                 /** Replaces the animated example once it is ready (4:3). */
                 image: image().optional(),
                 imageAlt: text.optional(),
+                /** File name inside public/ejemplos/ (16:9, no sound): replaces the example too. */
+                video: z
+                  .string()
+                  .regex(/^[\w-]+\.mp4$/)
+                  .optional(),
               }),
             )
             .min(1),

@@ -1,35 +1,63 @@
 ---
+import Icon from '@/components/Icon.astro';
+import { t, toLocale } from '@/i18n';
+
 interface Props {
   /** Accessible name of the row. */
   label: string;
   /** "logos": small items, centered. "cards": taller items that share their height. */
   kind: 'logos' | 'cards';
+  /** Buttons on the sides to move to the previous or next item. */
+  controls?: boolean;
   class?: string;
 }
 
 // One set of <li>. It is repeated so the row never shows a gap; the copies are
 // hidden from screen readers, and not displayed at all when nothing moves.
-const { label, kind, class: className } = Astro.props;
+const { label, kind, controls = false, class: className } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
 const items = await Astro.slots.render('default');
 ---
 
-<div class:list={['marquee', `marquee-${kind}`, className]} role="group" aria-label={label}>
-  <div class="marquee-track">
-    {[0, 1, 2, 3].map((copy) => (
-      <ul
-        class:list={['marquee-group', copy > 0 && 'marquee-copy']}
-        aria-hidden={copy > 0 ? 'true' : undefined}
-        set:html={items}
-      />
-    ))}
+<div
+  class:list={['carousel', `carousel-${kind}`, className]}
+  role="group"
+  aria-label={label}
+  data-marquee
+>
+  <div class="marquee">
+    <div class="marquee-track">
+      {[0, 1, 2, 3].map((copy) => (
+        <ul
+          class:list={['marquee-group', copy > 0 && 'marquee-copy']}
+          aria-hidden={copy > 0 ? 'true' : undefined}
+          set:html={items}
+        />
+      ))}
+    </div>
   </div>
+  {controls && (
+    <>
+      <button
+        type="button"
+        class="carousel-btn left-1"
+        aria-label={`${t(locale, 'carousel.previous')}: ${label}`}
+        data-marquee-prev
+      >
+        <Icon name="chevron-left" class="size-5.5" />
+      </button>
+      <button
+        type="button"
+        class="carousel-btn right-1"
+        aria-label={`${t(locale, 'carousel.next')}: ${label}`}
+        data-marquee-next
+      >
+        <Icon name="chevron-right" class="size-5.5" />
+      </button>
+    </>
+  )}
 </div>
 
 <script>
-  // Same speed for every row, whatever its length. Until it is measured, the CSS default applies.
-  const pxPerSecond = 30;
-  for (const row of document.querySelectorAll<HTMLElement>('.marquee')) {
-    const width = row.querySelector<HTMLElement>('.marquee-group')?.offsetWidth ?? 0;
-    if (width > 0) row.style.setProperty('--marquee-seconds', `${width / pxPerSecond}s`);
-  }
+  import '@/scripts/marquee';
 </script>

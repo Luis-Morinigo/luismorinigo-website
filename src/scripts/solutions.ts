@@ -16,17 +16,28 @@ if (root && items.length > 1 && 'IntersectionObserver' in window) {
   const asList = () => wide.matches && !motion.matches;
   const picks = items.map((item) => item.querySelector<HTMLButtonElement>('[data-solution-pick]'));
   const scenes = items.map((item) => item.querySelector<HTMLElement>('[data-solution-scene]'));
+  const videos = items.map((item) => item.querySelector('video'));
   const onScreen = new Set<Element>();
 
   const play = () =>
     scenes.forEach((scene, i) => {
       const shown = !asList() || i === rotator.index;
-      scene?.toggleAttribute('data-playing', shown && !motion.matches && onScreen.has(scene));
+      const playing = shown && !motion.matches && scene !== null && onScreen.has(scene);
+      const video = videos[i];
+      if (video && playing !== scene?.hasAttribute('data-playing')) {
+        if (playing) {
+          video.currentTime = 0;
+          // Rejected when the browser blocks it (e.g. power saving): the first frame stays.
+          video.play().catch(() => {});
+        } else video.pause();
+      }
+      scene?.toggleAttribute('data-playing', playing);
     });
 
   const rotator: Rotator = new Rotator({
     count: items.length,
-    interval: 9000,
+    // A video stays until it ends.
+    interval: (index) => (videos[index]?.duration || 9) * 1000,
     autoplay: asList(),
     onChange: (index) => {
       items.forEach((item, i) => item.toggleAttribute('data-active', i === index));
@@ -54,6 +65,13 @@ if (root && items.length > 1 && 'IntersectionObserver' in window) {
       if (event.pointerType === 'mouse') choose();
     });
   });
+
+  // The length of a video is known once its metadata arrives: the wait starts over with it.
+  videos.forEach((video, i) =>
+    video?.addEventListener('loadedmetadata', () => {
+      if (i === rotator.index) rotator.setAutoplay(asList());
+    }),
+  );
 
   rotator.pause('offscreen');
   const observer = new IntersectionObserver(

@@ -20,7 +20,7 @@ const projects = await getProjects(locale);
 <Section id="proyectos" labelledby="proyectos-title" alt>
   <SectionHeading id="proyectos-title" title={heading.title} lead={heading.lead} class="mb-10" />
 
-  <Marquee label={t(locale, 'projects.label')} kind="cards">
+  <Marquee label={t(locale, 'projects.label')} kind="cards" controls>
     {projects.map(({ data: project }) => (
       <li class="marquee-card">
         <Card class="w-full overflow-hidden">

@@ -19,16 +19,12 @@ const networkNames: Record<SocialNetwork, string> = {
 <footer class="relative overflow-hidden bg-footer text-muted-foreground">
   <Logo class="pointer-events-none absolute -top-22 -left-22 size-140 max-w-none text-watermark" />
   <div class="relative mx-auto flex max-w-310 flex-col justify-between gap-10 px-4 pt-16 pb-12 sm:px-6 wide:flex-row lg:px-10">
-    <div class="max-w-60">
-      <a
-        href={localizedPath(locale, '/')}
-        aria-label={t(locale, 'footer.homeLabel')}
-        class="inline-flex flex-col gap-3 font-display text-xl font-bold tracking-display text-foreground"
-      >
-        <Logo class="size-22 text-primary" />
+    <div>
+      <a href={localizedPath(locale, '/')} aria-label={t(locale, 'footer.homeLabel')} class="brand">
+        <Logo class="size-10 text-primary" />
         {siteName}
       </a>
-      <p class="mt-2 text-nav">{t(locale, 'footer.mission')}</p>
+      <p class="mt-3 max-w-60 text-nav">{t(locale, 'footer.mission')}</p>
     </div>
 
     <div>
@@ -84,7 +80,8 @@ const networkNames: Record<SocialNetwork, string> = {
     </div>
   </div>
 
-  <div class="relative mx-auto flex max-w-310 flex-wrap justify-between gap-x-6 gap-y-2 border-t border-secondary px-4 pt-5 pb-24 text-nav sm:px-6 wide:pb-7 lg:px-10">
+  {/* The extra space keeps the legal links clear of the floating buttons at the end of the page. */}
+  <div class="relative mx-auto flex max-w-310 flex-wrap justify-between gap-x-6 gap-y-2 border-t border-secondary px-4 pt-5 pb-40 text-nav sm:px-6 wide:pr-24 wide:pb-7 lg:pl-10 min-[90rem]:pr-10">
     <p class="self-center">
       &copy; {year} {siteName}. {t(locale, 'footer.rights')}
     </p>

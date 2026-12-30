@@ -27,7 +27,21 @@ const { services } = Astro.props.home;
         <div class="solution-scene" data-solution-scene>
           <p class="font-display text-2xl font-bold">{item.title}</p>
           <p class="mt-2 mb-6 text-soft">{item.text}</p>
-          {item.image ? (
+          {item.video ? (
+            // Decorative, like the animated examples: the caption tells what it shows.
+            <video
+              src={`/ejemplos/${item.video}`}
+              width="1280"
+              height="720"
+              class="aspect-video h-auto w-full rounded-panel object-cover"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-hidden="true"
+              tabindex="-1"
+            />
+          ) : item.image ? (
             <Image
               src={item.image}
               alt={item.imageAlt ?? ''}
