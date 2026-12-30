@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import Marquee from '@/components/Marquee.astro';
 import CutoutPhoto from '@/components/home/CutoutPhoto.astro';
 import { t, toLocale } from '@/i18n';
 
@@ -33,40 +34,35 @@ const locale = toLocale(Astro.currentLocale);
     {about.companies.length > 0 && (
       <div class="border-t border-border">
         <div class="mx-auto max-w-310 px-4 py-10 sm:px-6 lg:px-10">
-          <div class="marquee" role="group" aria-label={t(locale, 'about.companiesLabel')}>
-            <div class="marquee-track">
-              {[false, true].map((copy) => (
-                <ul
-                  class:list={['marquee-group', copy && 'marquee-copy']}
-                  aria-hidden={copy ? 'true' : undefined}
-                >
-                  {about.companies.map((company) => (
-                    <li class="flex shrink-0 items-center gap-3">
-                      {company.logo ? (
-                        <Image
-                          src={company.logo}
-                          alt=""
-                          height={40}
-                          class="h-10 w-auto max-w-24 object-contain"
-                        />
-                      ) : (
-                        // Placeholder only while the entry is a draft: the schema requires the logo to publish.
-                        <span
-                          class="flex h-10 w-16 items-center justify-center rounded-control bg-secondary text-xs text-muted-foreground"
-                          aria-hidden="true"
-                        >
-                          [{t(locale, 'placeholder.companyLogo')}]
-                        </span>
-                      )}
-                      <span class="font-display text-xl font-bold whitespace-nowrap text-foreground/85">
-                        {company.name}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
+          <Marquee
+            label={t(locale, 'about.companiesLabel')}
+            kind="logos"
+            count={about.companies.length}
+          >
+            {about.companies.map((company) => (
+              <li class="flex shrink-0 items-center gap-3">
+                {company.logo ? (
+                  <Image
+                    src={company.logo}
+                    alt=""
+                    height={40}
+                    class="h-10 w-auto max-w-24 object-contain"
+                  />
+                ) : (
+                  // Placeholder only while the entry is a draft: the schema requires the logo to publish.
+                  <span
+                    class="flex h-10 w-16 items-center justify-center rounded-control bg-secondary text-xs text-muted-foreground"
+                    aria-hidden="true"
+                  >
+                    [{t(locale, 'placeholder.companyLogo')}]
+                  </span>
+                )}
+                <span class="font-display text-xl font-bold whitespace-nowrap text-foreground/85">
+                  {company.name}
+                </span>
+              </li>
+            ))}
+          </Marquee>
         </div>
       </div>
     )}

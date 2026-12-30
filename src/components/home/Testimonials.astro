@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Icon from '@/components/Icon.astro';
+import Marquee from '@/components/Marquee.astro';
 import Section from '@/components/Section.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { t, toLocale } from '@/i18n';
@@ -35,142 +36,64 @@ const placeholders = clients.length === 0 ? 6 : 0;
     class="mb-10"
   />
 
-  <ul class="mb-12 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-3">
+  <Marquee
+    label={t(locale, 'testimonials.clients')}
+    kind="logos"
+    count={clients.length + placeholders}
+    class="mb-12"
+  >
     {clients.map(({ data: client }) => (
-      <li class="flex h-18 items-center justify-center rounded-panel bg-card px-4">
+      <li class="flex h-10 shrink-0 items-center">
         <Image
           src={client.logo}
           alt={client.name}
           height={40}
-          class="max-h-10 w-auto object-contain"
+          class="h-10 w-auto max-w-40 object-contain"
         />
       </li>
     ))}
     {Array.from({ length: placeholders }, () => (
       <li
-        class="flex h-18 items-center justify-center rounded-panel bg-card text-nav text-muted-foreground"
+        class="flex h-10 w-40 shrink-0 items-center justify-center rounded-control bg-secondary text-sm text-muted-foreground"
         aria-hidden="true"
       >
         [{t(locale, 'placeholder.clientLogo')}]
       </li>
     ))}
-  </ul>
+  </Marquee>
 
-  <div
-    class="mx-auto max-w-235"
-    role="region"
-    aria-roledescription={t(locale, 'testimonials.carousel')}
-    aria-label={t(locale, 'testimonials.label')}
-    data-carousel
-  >
-    <div class="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-x-4 gap-y-3">
-      <div
-        class="testimonial-slides col-span-3 flex flex-col gap-6 wide:col-span-1 wide:col-start-2 wide:row-start-1"
-        data-carousel-slides
-      >
-        {testimonials.map(({ data: item }, i) => (
-          <figure
-            id={`testimonio-${i + 1}`}
-            class="testimonial-slide glass-card m-0 p-6 text-center wide:p-11"
-            role="group"
-            aria-roledescription={t(locale, 'testimonials.slide')}
-            aria-label={`${i + 1} ${t(locale, 'testimonials.of')} ${testimonials.length}`}
-            data-carousel-slide
-            data-active={i === 0 ? '' : undefined}
-          >
-            <Icon name="quote" class="mx-auto mb-3 size-9 text-primary" />
-            <blockquote class="mb-6 text-lead leading-normal">
-              <p>{item.quote}</p>
-            </blockquote>
-            <figcaption class="flex items-center justify-center gap-3.5">
-              {item.photo ? (
-                <Image
-                  src={item.photo}
-                  alt=""
-                  width={96}
-                  height={96}
-                  class="size-12 shrink-0 rounded-full object-cover"
-                />
-              ) : (
-                <span
-                  class="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary text-sm text-muted-foreground"
-                  aria-hidden="true"
-                >
-                  {item.draft ? t(locale, 'placeholder.personPhoto') : initials(item.name)}
-                </span>
-              )}
-              <span class="text-left">
-                <strong class="block font-semibold">{item.name}</strong>
-                <span class="text-nav text-muted-foreground">{item.role}</span>
+  <Marquee label={t(locale, 'testimonials.label')} kind="cards" count={testimonials.length}>
+    {testimonials.map(({ data: item }) => (
+      <li class="marquee-card">
+        <figure class="glass-card m-0 flex w-full flex-col p-6 wide:p-7">
+          <Icon name="quote" class="mb-3 size-8 text-primary" />
+          <blockquote class="mb-6 text-lg leading-normal">
+            <p>{item.quote}</p>
+          </blockquote>
+          <figcaption class="mt-auto flex items-center gap-3.5">
+            {item.photo ? (
+              <Image
+                src={item.photo}
+                alt=""
+                width={96}
+                height={96}
+                class="size-12 shrink-0 rounded-full object-cover"
+              />
+            ) : (
+              <span
+                class="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary text-sm text-muted-foreground"
+                aria-hidden="true"
+              >
+                {item.draft ? t(locale, 'placeholder.personPhoto') : initials(item.name)}
               </span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-
-      <!-- Controls only work with JavaScript; without it they are not rendered. -->
-      <button
-        type="button"
-        class="js-only icon-btn col-start-1 row-start-2 wide:row-start-1"
-        aria-label={t(locale, 'testimonials.prev')}
-        data-carousel-prev
-      >
-        <Icon name="chevron-left" class="size-5.5" />
-      </button>
-      <div class="js-only col-start-2 row-start-2 flex justify-center">
-        {testimonials.map((_, i) => (
-          <button
-            type="button"
-            class="group grid size-9 cursor-pointer place-items-center"
-            aria-label={`${t(locale, 'testimonials.goTo')} ${i + 1}`}
-            aria-controls={`testimonio-${i + 1}`}
-            aria-current={i === 0 ? 'true' : undefined}
-            data-carousel-dot
-          >
-            <span class="block h-1 w-6 rounded-full bg-control transition-colors group-hover:bg-muted-foreground group-aria-[current=true]:bg-primary" />
-          </button>
-        ))}
-      </div>
-      <button
-        type="button"
-        class="js-only icon-btn col-start-3 row-start-2 wide:row-start-1"
-        aria-label={t(locale, 'testimonials.next')}
-        data-carousel-next
-      >
-        <Icon name="chevron-right" class="size-5.5" />
-      </button>
-    </div>
-  </div>
+            )}
+            <span>
+              <strong class="block font-semibold">{item.name}</strong>
+              <span class="text-nav text-muted-foreground">{item.role}</span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </Marquee>
 </Section>
-
-<style>
-  /* With JavaScript the testimonials share one slot (the tallest sets the
-     height) and only the active one is shown; without it, all of them are
-     read one after the other. */
-  :global(.js) .testimonial-slides {
-    display: grid;
-  }
-  :global(.js) .testimonial-slide {
-    grid-area: 1 / 1;
-  }
-  :global(.js) .testimonial-slide:not([data-active]) {
-    visibility: hidden;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .testimonial-slide[data-active] {
-      animation: testimonial-in 0.5s ease-out both;
-    }
-  }
-
-  @keyframes testimonial-in {
-    from {
-      opacity: 0;
-      translate: 0 0.75rem;
-    }
-  }
-</style>
-
-<script>
-  import '@/scripts/carousel';
-</script>

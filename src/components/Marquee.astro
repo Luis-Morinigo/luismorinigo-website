@@ -1,0 +1,34 @@
+---
+interface Props {
+  /** Accessible name of the row. */
+  label: string;
+  /** "logos": small items, centered. "cards": taller items that share their height. */
+  kind: 'logos' | 'cards';
+  /** Items of one round: the speed is the same whatever their number. */
+  count: number;
+  class?: string;
+}
+
+// One set of <li>. It is repeated so the row never shows a gap; the copies are
+// hidden from screen readers, and not displayed at all when nothing moves.
+const { label, kind, count, class: className } = Astro.props;
+const items = await Astro.slots.render('default');
+const seconds = count * (kind === 'cards' ? 13 : 7.5);
+---
+
+<div
+  class:list={['marquee', `marquee-${kind}`, className]}
+  role="group"
+  aria-label={label}
+  style={`--marquee-seconds: ${seconds}s`}
+>
+  <div class="marquee-track">
+    {[0, 1, 2, 3].map((copy) => (
+      <ul
+        class:list={['marquee-group', copy > 0 && 'marquee-copy']}
+        aria-hidden={copy > 0 ? 'true' : undefined}
+        set:html={items}
+      />
+    ))}
+  </div>
+</div>

@@ -154,6 +154,11 @@
   @apply flex min-h-11 cursor-pointer items-center gap-3 rounded-control px-3 text-base hover:bg-secondary;
 }
 
+/* Card of a carousel: the next one always shows, also on a phone. */
+@utility marquee-card {
+  @apply flex w-[min(24rem,calc(100vw-4rem))] shrink-0;
+}
+
 @utility nav-link {
   @apply py-1.5 text-nav text-foreground underline-offset-8 transition-colors hover:text-primary aria-[current=page]:underline aria-[current=page]:decoration-primary aria-[current=page]:decoration-2;
 }
@@ -265,10 +270,28 @@ html:not(.js) .js-only {
   @apply icon-btn;
 }
 
-/* Companies carousel (About). A wrapped static row without JS or with reduced motion. */
-.marquee-track,
+/*
+ * Continuous carousel (Marquee.astro): companies, clients, testimonials and
+ * projects. A wrapped static row without JavaScript or with reduced motion.
+ */
+.marquee {
+  --marquee-gap: 2.5rem;
+}
+
+.marquee-cards {
+  --marquee-gap: 1.5rem;
+}
+
 .marquee-group {
-  @apply flex flex-wrap items-center gap-x-10 gap-y-4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem var(--marquee-gap);
+}
+
+.marquee-cards .marquee-group {
+  align-items: stretch;
+  row-gap: var(--marquee-gap);
 }
 
 .marquee-copy {
@@ -281,16 +304,16 @@ html:not(.js) .js-only {
   }
 
   .js .marquee-track {
-    @apply w-max flex-nowrap gap-0;
-    animation: marquee 30s linear infinite;
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-seconds) linear infinite;
   }
 
   .js .marquee-group {
-    @apply shrink-0 flex-nowrap pr-10;
-  }
-
-  .js .marquee-copy {
     display: flex;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    padding-right: var(--marquee-gap);
   }
 
   /* Only with a real mouse: a tap would leave it stopped. */
@@ -301,8 +324,9 @@ html:not(.js) .js-only {
   }
 }
 
+/* One of the four copies: the next one lands exactly where this one started. */
 @keyframes marquee {
   to {
-    translate: -50% 0;
+    translate: -25% 0;
   }
 }
