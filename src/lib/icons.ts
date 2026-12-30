@@ -27,8 +27,9 @@ export const icons = {
     body: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6M8 13h8M8 17h5"/>',
   },
   'chevron-down': { kind: 'stroke', body: '<path d="m6 9 6 6 6-6"/>' },
-  'chevron-left': { kind: 'stroke', body: '<path d="m15 18-6-6 6-6"/>' },
-  'chevron-right': { kind: 'stroke', body: '<path d="m9 18 6-6-6-6"/>' },
+  // Taller than lucide's chevrons: sides of the carousels
+  'angle-left': { kind: 'stroke', body: '<path d="m16.5 3-9 9 9 9"/>' },
+  'angle-right': { kind: 'stroke', body: '<path d="m7.5 3 9 9-9 9"/>' },
   quote: {
     kind: 'fill',
     body: '<path d="M9.5 6C6 7 4 9.8 4 13.5V18h6v-6H7c0-2.2 1.2-3.7 3-4.3zM19.5 6C16 7 14 9.8 14 13.5V18h6v-6h-3c0-2.2 1.2-3.7 3-4.3z"/>',

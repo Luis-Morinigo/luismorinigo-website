@@ -21,13 +21,12 @@ export function checkContent(): Promise<void> {
       getCollection('home'),
       getCollection('testimonials'),
       getCollection('projects'),
-      getCollection('clients'),
       getCollection('articles'),
       getCollection('legal'),
     ]);
     assertContent(all.flat(), { env: PUBLIC_ENV, localizedCollections, locales });
 
-    const missing = findMissingDownloads(all[4], (file) =>
+    const missing = findMissingDownloads(all[3], (file) =>
       existsSync(join(process.cwd(), 'public', 'descargas', file)),
     );
     if (missing.length > 0) {
@@ -56,10 +55,6 @@ export async function getTestimonials(locale: Locale) {
 export async function getProjects(locale: Locale) {
   const entries = await getCollection('projects', (e) => e.id.endsWith(`.${locale}`));
   return entries.sort(byOrder);
-}
-
-export async function getClients() {
-  return (await getCollection('clients')).sort(byOrder);
 }
 
 export async function getArticles(locale: Locale) {

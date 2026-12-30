@@ -194,15 +194,24 @@ const home = defineCollection({
 const testimonials = defineCollection({
   loader: yamlFiles('./src/content/testimonials'),
   schema: ({ image }) =>
-    z.object({
-      draft: z.boolean(),
-      order: z.number().int(),
-      quote: z.string().min(1),
-      name: z.string().min(1),
-      role: z.string().min(1),
-      /** Optional: without it the initials are shown. */
-      photo: image().optional(),
-    }),
+    z
+      .object({
+        draft: z.boolean(),
+        order: z.number().int(),
+        quote: z.string().min(1),
+        name: z.string().min(1),
+        /** Role and company: the logo has no text of its own. */
+        role: z.string().min(1),
+        /** Optional: without it the initials are shown. */
+        photo: image().optional(),
+        /** Company logo, in a light version: it goes on a dark strip. */
+        logo: image().optional(),
+      })
+      // The logo placeholder only exists while the entry is a draft (principle 2).
+      .refine((data) => data.draft || data.logo !== undefined, {
+        message: 'logo is required once the entry is published (draft: false)',
+        path: ['logo'],
+      }),
 });
 
 const projects = defineCollection({
@@ -226,18 +235,6 @@ const projects = defineCollection({
         message: 'image is required once the entry is published (draft: false)',
         path: ['image'],
       }),
-});
-
-/** Company name and logo are not translated: one file per client. */
-const clients = defineCollection({
-  loader: yamlFiles('./src/content/clients'),
-  schema: ({ image }) =>
-    z.object({
-      draft: z.boolean(),
-      order: z.number().int(),
-      name: z.string().min(1),
-      logo: image(),
-    }),
 });
 
 /** Articles of Recursos: Markdown, one file per language (`<slug>.es.md`, `<slug>.en.md`). */
@@ -288,4 +285,4 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { home, testimonials, projects, clients, articles, legal };
+export const collections = { home, testimonials, projects, articles, legal };

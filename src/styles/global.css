@@ -163,9 +163,9 @@
   );
 }
 
-/* Side button of a carousel: centered on the edge of the row, over its fade. */
+/* Side button of a carousel: as tall as the row, in its own column, so it never covers a card. */
 @utility carousel-btn {
-  @apply absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-control bg-background text-foreground transition-colors hover:border-primary hover:text-primary;
+  @apply row-start-1 hidden cursor-pointer items-center justify-center text-foreground -outline-offset-2! transition-colors hover:text-primary;
 }
 
 @utility nav-link {
@@ -280,8 +280,8 @@ html:not(.js) .js-only {
 }
 
 /*
- * Continuous carousel (Marquee.astro): companies, clients, testimonials and
- * projects. A wrapped static row without JavaScript or with reduced motion.
+ * Continuous carousel (Marquee.astro): companies, testimonials and projects.
+ * A wrapped static row without JavaScript or with reduced motion.
  */
 .carousel {
   --marquee-gap: 2.5rem;
@@ -295,13 +295,13 @@ html:not(.js) .js-only {
   --marquee-gap: 1.5rem;
 }
 
-@media (width >= 40rem) {
+@media (width >= 45rem) {
   .carousel {
     --per-view: 2;
   }
 }
 
-@media (width >= 64rem) {
+@media (width >= 75rem) {
   .carousel {
     --per-view: 3;
   }
@@ -346,7 +346,7 @@ html:not(.js) .js-only {
     );
   }
 
-  /* Logos have no margin of their own: they fade before reaching the buttons. */
+  /* Logos have no margin of their own: a longer fade. */
   .js .carousel-logos {
     --fade: 4rem;
   }
@@ -364,6 +364,26 @@ html:not(.js) .js-only {
   @media (width >= 56.25rem) {
     .js .carousel {
       --rest: 1.5rem;
+    }
+  }
+
+  /* With buttons: one column on each side. On the phone they use the page margin. */
+  .js .carousel-sides {
+    --side: 2.75rem;
+    --rest: 0.5rem;
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+  }
+
+  .js .carousel-sides .marquee {
+    grid-area: 1 / 2;
+  }
+
+  @media (width >= 56.25rem) {
+    .js .carousel-sides {
+      --side: 3.5rem;
+      --rest: 1.5rem;
+      margin-inline: 0;
     }
   }
 

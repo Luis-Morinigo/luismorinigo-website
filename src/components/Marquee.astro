@@ -20,7 +20,7 @@ const items = await Astro.slots.render('default');
 ---
 
 <div
-  class:list={['carousel', `carousel-${kind}`, className]}
+  class:list={['carousel', `carousel-${kind}`, controls && 'carousel-sides', className]}
   role="group"
   aria-label={label}
   data-marquee
@@ -40,19 +40,19 @@ const items = await Astro.slots.render('default');
     <>
       <button
         type="button"
-        class="carousel-btn left-1"
+        class="carousel-btn col-start-1"
         aria-label={`${t(locale, 'carousel.previous')}: ${label}`}
         data-marquee-prev
       >
-        <Icon name="chevron-left" class="size-5.5" />
+        <Icon name="angle-left" class="size-6" />
       </button>
       <button
         type="button"
-        class="carousel-btn right-1"
+        class="carousel-btn col-start-3"
         aria-label={`${t(locale, 'carousel.next')}: ${label}`}
         data-marquee-next
       >
-        <Icon name="chevron-right" class="size-5.5" />
+        <Icon name="angle-right" class="size-6" />
       </button>
     </>
   )}

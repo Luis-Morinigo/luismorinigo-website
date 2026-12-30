@@ -6,25 +6,16 @@ import Marquee from '@/components/Marquee.astro';
 import Section from '@/components/Section.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { t, toLocale } from '@/i18n';
-import { getClients, getTestimonials } from '@/lib/content';
+import { getTestimonials } from '@/lib/content';
 import { initials } from '@/lib/initials';
 
 interface Props {
   home: CollectionEntry<'home'>['data'];
 }
 
-const { home } = Astro.props;
-const heading = home.testimonials;
+const { testimonials: heading } = Astro.props.home;
 const locale = toLocale(Astro.currentLocale);
-const clients = await getClients();
 const testimonials = await getTestimonials(locale);
-
-// Client placeholders only while the home is a draft (principle 2): once it is
-// published, the strip needs the real logos in src/content/clients/.
-if (clients.length === 0 && !home.draft) {
-  throw new Error('No client logos in src/content/clients/: add the real ones before publishing.');
-}
-const placeholders = clients.length === 0 ? 6 : 0;
 ---
 
 <Section id="testimonios" labelledby="testimonios-title">
@@ -36,57 +27,57 @@ const placeholders = clients.length === 0 ? 6 : 0;
     class="mb-10"
   />
 
-  <Marquee label={t(locale, 'testimonials.clients')} kind="logos" controls class="mb-12">
-    {clients.map(({ data: client }) => (
-      <li class="flex h-10 shrink-0 items-center">
-        <Image
-          src={client.logo}
-          alt={client.name}
-          height={40}
-          class="h-10 w-auto max-w-40 object-contain"
-        />
-      </li>
-    ))}
-    {Array.from({ length: placeholders }, () => (
-      <li
-        class="flex h-10 w-40 shrink-0 items-center justify-center rounded-control bg-secondary text-sm text-muted-foreground"
-        aria-hidden="true"
-      >
-        [{t(locale, 'placeholder.clientLogo')}]
-      </li>
-    ))}
-  </Marquee>
-
   <Marquee label={t(locale, 'testimonials.label')} kind="cards" controls>
     {testimonials.map(({ data: item }) => (
       <li class="marquee-card">
-        <figure class="glass-card m-0 flex w-full flex-col p-6 wide:p-7">
-          <Icon name="quote" class="mb-3 size-8 text-primary" />
-          <blockquote class="mb-6 text-lg leading-normal">
-            <p>{item.quote}</p>
-          </blockquote>
-          <figcaption class="mt-auto flex items-center gap-3.5">
-            {item.photo ? (
+        <figure class="m-0 flex w-full flex-col overflow-hidden rounded-card bg-card">
+          <div class="flex flex-1 flex-col p-5 wide:p-7">
+            <Icon name="quote" class="mb-3 size-8 text-primary" />
+            <blockquote class="mb-6 text-lg leading-normal">
+              <p>{item.quote}</p>
+            </blockquote>
+            <figcaption class="mt-auto flex items-center gap-3.5">
+              {item.photo ? (
+                <Image
+                  src={item.photo}
+                  alt=""
+                  width={96}
+                  height={96}
+                  class="size-12 shrink-0 rounded-full object-cover"
+                />
+              ) : (
+                <span
+                  class="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary text-sm text-muted-foreground"
+                  aria-hidden="true"
+                >
+                  {item.draft ? t(locale, 'placeholder.personPhoto') : initials(item.name)}
+                </span>
+              )}
+              <span>
+                <strong class="block font-semibold">{item.name}</strong>
+                <span class="text-nav text-muted-foreground">{item.role}</span>
+              </span>
+            </figcaption>
+          </div>
+          <div class="bg-secondary px-5 py-4 wide:px-7">
+            {item.logo ? (
+              // The company is already named next to the person.
               <Image
-                src={item.photo}
+                src={item.logo}
                 alt=""
-                width={96}
-                height={96}
-                class="size-12 shrink-0 rounded-full object-cover"
+                height={40}
+                class="h-10 w-auto max-w-40 object-contain object-left"
               />
             ) : (
+              // Placeholder only while the entry is a draft: the schema requires the logo to publish.
               <span
-                class="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary text-sm text-muted-foreground"
+                class="flex h-10 w-32 items-center justify-center rounded-control bg-border text-sm text-soft"
                 aria-hidden="true"
               >
-                {item.draft ? t(locale, 'placeholder.personPhoto') : initials(item.name)}
+                [{t(locale, 'placeholder.companyLogo')}]
               </span>
             )}
-            <span>
-              <strong class="block font-semibold">{item.name}</strong>
-              <span class="text-nav text-muted-foreground">{item.role}</span>
-            </span>
-          </figcaption>
+          </div>
         </figure>
       </li>
     ))}
