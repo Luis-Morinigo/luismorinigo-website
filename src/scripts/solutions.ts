@@ -1,6 +1,6 @@
 /**
- * Solutions. On desktop they are a list: one example at a time, changing every
- * 9 s or when the visitor points at, clicks or focuses another. On a phone, or
+ * Solutions. On desktop the problems are a list and one solution shows at a time,
+ * changing every 9 s or when the visitor points at, clicks or focuses another. On a phone, or
  * with prefers-reduced-motion, they are all shown one below the other.
  * `data-playing` runs the animation of an example, only while it is on screen.
  */

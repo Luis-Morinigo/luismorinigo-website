@@ -30,19 +30,21 @@ about:
 
 methodology:
   title: "I don't implement solutions from the outside, I join your team"
-  # Each step lights one piece of the logo; **…** is its key word.
+  # **…** is the key word of each step.
   steps:
-    - '**We listen** to the people who run the process.'
-    - '**We agree** on the rules and priorities together, and remove what adds nothing.'
-    - '**We build** the tool they need, in short stages.'
-    - '**We stay** until the team uses it on its own.'
+    - '**I listen** to the people who run the process.'
+    - '**I agree** the rules and priorities with you, and remove what adds nothing.'
+    - '**I build** the tool they need, in short stages.'
+    - '**I stay** until the team uses it on its own.'
 
 services:
   title: Solutions I apply
   lead: First I analyze the process. Then I apply what solves it with the least cost and risk.
   # The data of the examples is made up: every caption has to say it is an example.
+  # image: ./<file>.jpg (4:3) and imageAlt on an item replace its animated example.
   items:
-    - title: Custom SaaS
+    - problem: No system fits the way I work
+      title: Custom SaaS
       text: A system of your own when nothing on the market fits the way you work.
       caption: 'Example: a workshop that used to track orders on paper and in chats.'
       example:
@@ -58,7 +60,8 @@ services:
         ready: Ready
         waiting: Waiting for wood
         notice: Marta has already been told it's ready for pickup
-    - title: Automations
+    - problem: We repeat the same tasks by hand
+      title: Automations
       text: 'Repetitive tasks start running on their own: RPA, macros and scripts.'
       caption: 'Example: an office that used to check the bank by hand.'
       example:
@@ -73,7 +76,8 @@ services:
         match: Match
         review: Review
         notice: '**Done.** Only 1 transaction left for you to check.'
-    - title: Integrations
+    - problem: We enter the same data in three places
+      title: Integrations
       text: Your systems pass data to each other, with no copying and pasting.
       caption: 'Example: a sale that used to be entered three times.'
       example:
@@ -102,7 +106,8 @@ services:
             amount: '$89,900',
             status: Issued,
           }
-    - title: AI on your documents
+    - problem: The whole team comes to me with questions
+      title: AI on your documents
       text: An assistant that answers from your own manuals, policies and data.
       caption: 'Example: a team that used to ask the same person everything.'
       example:
@@ -118,7 +123,8 @@ services:
           - 2.1 Exchanges are made at the store where the product was bought.
           - 2.2 Without the original box, the limit is 15 days and the invoice is required.
           - 2.3 Sale items are exchanged for another of the same value.
-    - title: Training
+    - problem: We have the system, but people don't use it yet
+      title: Training
       text: Your team adopts the tool and keeps improving on its own.
       caption: 'Example: a team starting to use its new system.'
       example:

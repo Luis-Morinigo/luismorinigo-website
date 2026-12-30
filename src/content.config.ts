@@ -125,18 +125,23 @@ const home = defineCollection({
         }),
         methodology: z.object({
           title: z.string().min(1),
-          /** One per piece of the logo; `**text**` marks the key word. */
+          /** `**text**` marks the key word. */
           steps: z.array(z.string().min(1)).length(4),
         }),
         services: heading.extend({
           items: z
             .array(
               z.object({
+                /** The problem, as the client says it. */
+                problem: text,
                 title: text,
                 text,
                 /** The data is made up, so the caption says it is an example (principle 2). */
                 caption: text.regex(/^(Ejemplo|Example): /, 'caption must start with "Ejemplo: "'),
                 example: solutionExample,
+                /** Replaces the animated example once it is ready (4:3). */
+                image: image().optional(),
+                imageAlt: text.optional(),
               }),
             )
             .min(1),
@@ -169,6 +174,10 @@ const home = defineCollection({
       .refine((data) => data.draft || data.about.photo !== undefined, {
         message: 'about.photo is required once the entry is published (draft: false)',
         path: ['about', 'photo'],
+      })
+      .refine((data) => data.services.items.every((s) => !s.image || s.imageAlt), {
+        message: 'imageAlt is required when a solution has an image',
+        path: ['services', 'items'],
       })
       // Same rule for the logo placeholders of the companies.
       .refine((data) => data.draft || data.about.companies.every((c) => c.logo !== undefined), {

@@ -60,7 +60,7 @@
   --text-section: clamp(1.875rem, 3.4vw, 2.75rem);
   --text-section--line-height: 1.1;
   --text-nav: 0.9375rem;
-  --text-step: 1.1875rem;
+  --text-step: clamp(1.125rem, 1.7vw, 1.375rem);
 
   --radius-control: 0.5rem;
   --radius-panel: 0.75rem;

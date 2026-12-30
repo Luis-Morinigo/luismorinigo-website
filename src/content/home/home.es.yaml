@@ -30,19 +30,21 @@ about:
 
 methodology:
   title: 'No implemento soluciones desde afuera, me sumo a tu equipo'
-  # Each step lights one piece of the logo; **…** is its key word.
+  # **…** is the key word of each step.
   steps:
-    - '**Escuchamos** a quienes llevan adelante el proceso.'
-    - '**Acordamos** juntos las reglas y prioridades, y sacamos lo que no aporta.'
-    - '**Construimos** la herramienta que necesitan, en etapas cortas.'
-    - '**Acompañamos** hasta que el equipo la use con autonomía.'
+    - '**Escucho** a quienes llevan adelante el proceso.'
+    - '**Acuerdo** con vos las reglas y prioridades, y saco lo que no aporta.'
+    - '**Construyo** la herramienta que necesitan, en etapas cortas.'
+    - '**Acompaño** hasta que el equipo la use con autonomía.'
 
 services:
   title: Soluciones que aplico
   lead: Primero analizo el proceso. Después aplico lo que lo resuelve con menos costo y menos riesgo.
   # The data of the examples is made up: every caption has to say it is an example.
+  # image: ./<file>.jpg (4:3) and imageAlt on an item replace its animated example.
   items:
-    - title: SaaS a medida
+    - problem: Ningún sistema se ajusta a cómo trabajo
+      title: SaaS a medida
       text: Un sistema propio cuando ninguno del mercado se ajusta a cómo trabajás.
       caption: 'Ejemplo: un taller que anotaba los pedidos en papel y en chats.'
       example:
@@ -58,7 +60,8 @@ services:
         ready: Listo
         waiting: Falta madera
         notice: Marta ya recibió el aviso de retiro
-    - title: Automatizaciones
+    - problem: Repetimos las mismas tareas a mano
+      title: Automatizaciones
       text: 'Las tareas repetitivas pasan a ejecutarse solas: RPA, macros y scripts.'
       caption: 'Ejemplo: una administración que cruzaba el banco a mano.'
       example:
@@ -73,7 +76,8 @@ services:
         match: Coincide
         review: Revisar
         notice: '**Listo.** Solo queda 1 movimiento para que lo mires vos.'
-    - title: Integraciones
+    - problem: Cargamos lo mismo en tres lugares
+      title: Integraciones
       text: Tus sistemas se pasan los datos entre sí, sin copiar y pegar.
       caption: 'Ejemplo: una venta que antes se cargaba tres veces.'
       example:
@@ -102,7 +106,8 @@ services:
             amount: $ 89.900,
             status: Emitida,
           }
-    - title: IA sobre tus documentos
+    - problem: Todo el equipo me consulta a mí
+      title: IA sobre tus documentos
       text: Un asistente que responde con tus propios manuales, políticas y datos.
       caption: 'Ejemplo: un equipo que consultaba todo a la misma persona.'
       example:
@@ -118,7 +123,8 @@ services:
           - 2.1 Los cambios se hacen en el local donde se compró.
           - 2.2 Sin la caja original, el plazo es de 15 días y se pide la factura.
           - 2.3 Los productos en oferta se cambian por otro del mismo valor.
-    - title: Capacitación
+    - problem: Tenemos el sistema, pero falta que lo usen
+      title: Capacitación
       text: Tu equipo adopta la herramienta y sigue mejorando por su cuenta.
       caption: 'Ejemplo: un equipo que empieza a usar su sistema nuevo.'
       example:
