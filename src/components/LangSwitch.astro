@@ -1,34 +1,55 @@
 ---
+import Icon from '@/components/Icon.astro';
 import { locales, localizedPath, t, toLocale, type Locale } from '@/i18n';
 
-interface Props {
-  class?: string;
-}
-
-const { class: className } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 // Each language is named in itself, so it is recognised from any page.
 const names: Record<Locale, string> = { es: 'Español', en: 'English' };
 ---
 
-<div
-  role="group"
-  aria-label={t(locale, 'lang.label')}
-  class:list={[
-    'flex overflow-hidden rounded-control border border-control text-sm font-semibold',
-    className,
-  ]}
->
-  {locales.map((l) => (
-    <a
-      href={localizedPath(l, Astro.url.pathname)}
-      hreflang={l}
-      lang={l}
-      aria-label={names[l]}
-      aria-current={l === locale ? 'true' : undefined}
-      class="grid h-10.5 w-11 place-items-center text-muted-foreground uppercase transition-colors -outline-offset-2! hover:text-primary aria-[current=true]:bg-foreground aria-[current=true]:text-background"
-    >
-      {l}
-    </a>
-  ))}
-</div>
+{/* A native disclosure: it opens without JavaScript; the script only adds ways to close it. */}
+<details class="group relative h-full" data-lang-menu>
+  <summary
+    aria-label={`${t(locale, 'lang.label')}: ${names[locale]}`}
+    class="relative grid h-full w-12 cursor-pointer list-none place-items-center transition-colors -outline-offset-4! group-open:text-primary after:absolute after:inset-x-0 after:-bottom-px after:h-1 after:bg-primary after:opacity-0 group-open:after:opacity-100 hover:text-primary wide:w-14 [&::-webkit-details-marker]:hidden"
+  >
+    <Icon name="globe" class="size-5.5" />
+  </summary>
+  <ul class="absolute top-full right-0 flex w-54 flex-col gap-1 bg-scene p-4 shadow-lg shadow-background/50">
+    {locales.map((l) => (
+      <li>
+        <a
+          href={localizedPath(l, Astro.url.pathname)}
+          hreflang={l}
+          lang={l}
+          aria-current={l === locale ? 'true' : undefined}
+          class="flex min-h-12 items-center gap-3 rounded-control border border-transparent px-4 text-base font-semibold transition-colors hover:text-primary aria-[current=true]:border-control aria-[current=true]:bg-background"
+        >
+          <span class="size-5 text-primary">
+            {l === locale && <Icon name="check" class="size-5" />}
+          </span>
+          {names[l]}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-lang-menu]');
+  if (menu) {
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) {
+        menu.open = false;
+      }
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  }
+</script>

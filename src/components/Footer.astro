@@ -19,14 +19,16 @@ const networkNames: Record<SocialNetwork, string> = {
 <footer class="relative overflow-hidden bg-footer text-muted-foreground">
   <Logo class="pointer-events-none absolute -top-22 -left-22 size-140 max-w-none text-watermark" />
   <div class="relative mx-auto flex max-w-310 flex-col justify-between gap-10 px-4 pt-16 pb-12 sm:px-6 wide:flex-row lg:px-10">
-    <div>
+    <div class="max-w-60">
       <a
         href={localizedPath(locale, '/')}
         aria-label={t(locale, 'footer.homeLabel')}
-        class="inline-flex"
+        class="inline-flex flex-col gap-3 font-display text-xl font-bold tracking-display text-foreground"
       >
         <Logo class="size-22 text-primary" />
+        {siteName}
       </a>
+      <p class="mt-2 text-nav">{t(locale, 'footer.mission')}</p>
     </div>
 
     <div>
@@ -100,6 +102,5 @@ const networkNames: Record<SocialNetwork, string> = {
         ))}
       </ul>
     </nav>
-    <p class="self-center">{t(locale, 'footer.mission')}</p>
   </div>
 </footer>

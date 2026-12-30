@@ -158,6 +158,11 @@
   @apply py-1.5 text-nav text-foreground underline-offset-8 transition-colors hover:text-primary aria-[current=page]:underline aria-[current=page]:decoration-primary aria-[current=page]:decoration-2;
 }
 
+/* Logo with the name next to it (header and phone menu). */
+@utility brand {
+  @apply inline-flex min-h-11 items-center gap-3 font-display text-xl font-bold tracking-display whitespace-nowrap text-foreground;
+}
+
 @utility icon-btn {
   @apply inline-flex size-11 items-center justify-center rounded-control border border-control bg-background text-foreground transition-colors hover:border-primary hover:text-primary;
 }
