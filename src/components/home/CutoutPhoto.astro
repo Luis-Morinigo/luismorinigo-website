@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import { t, toLocale } from '@/i18n';
+
+interface Props {
+  /** Photo with a transparent background (PNG or WebP), cropped at the waist. */
+  photo?: ImageMetadata;
+  alt: string;
+  /** Yellow shape behind the person. */
+  shape: 'block' | 'circle';
+  /** Visible on load: it is fetched first. */
+  priority?: boolean;
+}
+
+const { photo, alt, shape, priority = false } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+---
+
+<div class="cutout relative mx-auto w-full max-w-115">
+  <div
+    class:list={[
+      'absolute inset-x-0 bottom-0 bg-primary',
+      shape === 'block' ? 'h-3/4' : 'cutout-circle',
+    ]}
+    aria-hidden="true"
+  ></div>
+  {photo ? (
+    <Image
+      src={photo}
+      alt={alt}
+      widths={[460, 920]}
+      sizes="(min-width: 30rem) 28.75rem, 100vw"
+      class="absolute inset-0 size-full object-contain object-bottom"
+      priority={priority}
+    />
+  ) : (
+    // Silhouette only while the entry is a draft: the schema requires the photo to publish.
+    <div class="absolute inset-0" aria-hidden="true">
+      <svg
+        viewBox="0 0 460 640"
+        preserveAspectRatio="xMidYMax meet"
+        class="absolute inset-0 size-full fill-silhouette"
+      >
+        <path
+          transform="translate(41 58) scale(0.82 0.91)"
+          d="M230 28c43 0 68 32 68 80 0 34-13 66-34 82v34c0 12 8 20 22 25l62 21c46 16 66 50 72 102l28 268H12l28-268c6-52 26-86 72-102l62-21c14-5 22-13 22-25v-34c-21-16-34-48-34-82 0-48 25-80 68-80z"
+        ></path>
+      </svg>
+      <span class="absolute inset-x-0 bottom-18 text-center text-nav">
+        [{t(locale, 'placeholder.photo')}]
+      </span>
+    </div>
+  )}
+</div>
+
+<style>
+  .cutout {
+    height: clamp(26rem, 46vw, 37rem);
+  }
+  /* A circle as wide as the photo, cut by the bottom edge. */
+  .cutout-circle {
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+</style>

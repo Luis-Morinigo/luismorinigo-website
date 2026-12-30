@@ -108,14 +108,18 @@ const home = defineCollection({
                 description: z.string().min(1),
               }),
             )
-            // Left, right, left: the layout is drawn for three.
             .length(3),
           secondaryCta: z.string().min(1),
+          /** Cut-out photo: transparent background, from the waist up. */
+          photo: image().optional(),
+          photoAlt: z.string().min(1),
         }),
-        about: heading.extend({
+        about: z.object({
+          title: z.string().min(1),
           paragraphs: z.array(z.string().min(1)).min(1),
           /** Companies of the career, shown in a small carousel: logo next to the name. */
           companies: z.array(z.object({ name: z.string().min(1), logo: image().optional() })),
+          /** Cut-out photo, different from the one in the hero. */
           photo: image().optional(),
           photoAlt: z.string().min(1),
         }),
@@ -157,7 +161,11 @@ const home = defineCollection({
             .min(1),
         }),
       })
-      // The photo placeholder only exists while the entry is a draft (principle 2).
+      // The photo placeholders only exist while the entry is a draft (principle 2).
+      .refine((data) => data.draft || data.hero.photo !== undefined, {
+        message: 'hero.photo is required once the entry is published (draft: false)',
+        path: ['hero', 'photo'],
+      })
       .refine((data) => data.draft || data.about.photo !== undefined, {
         message: 'about.photo is required once the entry is published (draft: false)',
         path: ['about', 'photo'],

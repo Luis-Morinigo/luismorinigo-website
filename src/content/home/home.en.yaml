@@ -11,20 +11,21 @@ hero:
     - title: A system designed for your business today and for when it grows
       description: AI helps me code faster. Understanding your business, organizing your data and designing a foundation that supports growth is the work I do with you before writing any code.
   secondaryCta: See how I work
+  # photo: ./luis-hero.png  (transparent background, path relative to this file; replaces the silhouette)
+  photoAlt: Luis Morinigo
 
 about:
-  title: Finance, Processes and Technology to Improve your Management
-  lead: Corporate experience applied to SMEs and entrepreneurs.
+  title: For 15 years I built tools for multinational companies. Now I build them for small businesses
   paragraphs:
-    - "Hi, I'm Luis Morinigo. For 15 years I worked in finance at multinational companies, building tools to improve processes. Today I use that experience to help SMEs and entrepreneurs organize and professionalize their management: finding where they lose time and money, what information they are missing to decide, and then building the tool that solves it."
-    - 'Most systems fail for the same reason: they are designed far from the people who do the work.'
+    - I'm Luis Morinigo. I worked in finance and built tools to improve how the department worked.
+    - 'With your business I start in the same place: where time and money are lost, and what information is missing to decide. Then I build the tool that solves it.'
   # logo: ./<file>.svg on a company replaces its placeholder (path relative to this file).
   companies:
     - name: Laboratorio Phoenix
     - name: Wal-Mart
     - name: Bimbo
     - name: SC Johnson
-  # photo: ./luis.jpg  (path relative to this file; replaces the placeholder)
+  # photo: ./luis-sobre-mi.png  (transparent background; replaces the silhouette)
   photoAlt: Luis Morinigo
 
 methodology:

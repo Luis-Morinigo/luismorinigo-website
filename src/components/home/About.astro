@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import Section from '@/components/Section.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import CutoutPhoto from '@/components/home/CutoutPhoto.astro';
 import { t, toLocale } from '@/i18n';
 
 interface Props {
@@ -13,45 +12,27 @@ const { about } = Astro.props.home;
 const locale = toLocale(Astro.currentLocale);
 ---
 
-<Section id="sobre-mi" labelledby="sobre-mi-title" alt>
-  <SectionHeading
-    id="sobre-mi-title"
-    title={about.title}
-    lead={about.lead}
-    largeLead
-    class="mb-12"
-  />
-
-  <div class="flex flex-wrap gap-x-16 gap-y-10">
-    <div class="aspect-4/5 w-full max-w-90 flex-[1_1_17.5rem]">
-      {about.photo ? (
-        <Image
-          src={about.photo}
-          alt={about.photoAlt}
-          widths={[360, 720]}
-          sizes="22.5rem"
-          class="size-full rounded-card object-cover"
-        />
-      ) : (
-        // Placeholder only while the entry is a draft: the schema requires the photo to publish.
-        <div
-          class="flex size-full items-center justify-center rounded-card bg-secondary p-5 text-center text-nav text-muted-foreground"
-          aria-hidden="true"
-        >
-          [{t(locale, 'placeholder.photo')}]
+<section id="sobre-mi" aria-labelledby="sobre-mi-title" class="bg-section-alt">
+  <div data-reveal>
+    <div class="mx-auto grid max-w-310 gap-x-20 gap-y-10 px-4 pt-16 sm:px-6 wide:grid-cols-[1fr_1.3fr] wide:pt-22 lg:px-10">
+      <div class="self-center wide:order-2 wide:pb-16">
+        <h2 id="sobre-mi-title" class="max-w-155 text-section font-bold text-balance">
+          {about.title}
+        </h2>
+        <div class="mt-6 max-w-155 space-y-5 text-soft">
+          {about.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
         </div>
-      )}
+      </div>
+      <div class="self-end">
+        <CutoutPhoto photo={about.photo} alt={about.photoAlt} shape="circle" />
+      </div>
     </div>
 
-    <div class="min-w-0 flex-[999_1_30rem] self-center text-foreground/85">
-      <div class="max-w-165 space-y-6">
-        {about.paragraphs.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
-      </div>
-      {about.companies.length > 0 && (
-        // Moves on its own only with JS and motion allowed; pauses under the mouse.
-        <div class="mt-10 border-t border-border pt-7">
+    {about.companies.length > 0 && (
+      <div class="border-t border-border">
+        <div class="mx-auto max-w-310 px-4 py-10 sm:px-6 lg:px-10">
           <div class="marquee" role="group" aria-label={t(locale, 'about.companiesLabel')}>
             <div class="marquee-track">
               {[false, true].map((copy) => (
@@ -87,7 +68,7 @@ const locale = toLocale(Astro.currentLocale);
             </div>
           </div>
         </div>
-      )}
-    </div>
+      </div>
+    )}
   </div>
-</Section>
+</section>

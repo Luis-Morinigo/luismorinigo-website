@@ -1,41 +1,38 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import CtaLink from '@/components/CtaLink.astro';
-import { logoPieces } from '@/lib/logo';
+import CutoutPhoto from '@/components/home/CutoutPhoto.astro';
 
 interface Props {
   home: CollectionEntry<'home'>['data'];
 }
 
 const { home } = Astro.props;
-const { slides, secondaryCta } = home.hero;
+const { slides, secondaryCta, photo, photoAlt } = home.hero;
 ---
 
-<section id="hero" class="relative overflow-hidden" data-hero>
+<section id="hero" class="overflow-hidden" data-hero>
   <h1 class="sr-only">{home.title}</h1>
-  <canvas
-    class="js-only absolute inset-0 size-full"
-    aria-hidden="true"
-    data-hero-cells
-    data-pieces={JSON.stringify(logoPieces)}
-  ></canvas>
-
-  <div class="hero-frame relative mx-auto flex max-w-310 items-center px-4 py-14 sm:px-6 lg:px-10">
-    <div class="hero-panels flex w-full flex-col gap-16">
-      {slides.map((slide, i) => (
-        <div class="hero-panel" data-hero-panel data-active={i === 0 ? '' : undefined}>
-          <div class="hero-text max-w-160" data-hero-text>
+  <div class="mx-auto grid max-w-310 gap-x-16 gap-y-14 px-4 pt-10 sm:px-6 wide:grid-cols-[1.2fr_1fr] wide:pt-16 lg:px-10">
+    <div class="self-center wide:pb-16" data-hero-text>
+      <div class="hero-panels flex flex-col gap-12">
+        {slides.map((slide, i) => (
+          <div class="hero-panel" data-hero-panel data-active={i === 0 ? '' : undefined}>
             <h2 class="text-hero font-bold text-balance">{slide.title}</h2>
-            <p class="mt-6 max-w-140 text-xl leading-normal text-soft">{slide.description}</p>
-            <div class="mt-9 flex flex-wrap gap-3">
-              <CtaLink size="hero" />
-              <a href="#metodologia" class="btn-ghost min-h-13 bg-background px-5 text-base">
-                {secondaryCta}
-              </a>
-            </div>
+            <p class="mt-5 max-w-145 text-lead leading-normal text-soft">{slide.description}</p>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <CtaLink size="hero" />
+        <a href="#metodologia" class="btn-ghost min-h-13 px-5 text-base">
+          {secondaryCta}
+        </a>
+      </div>
+    </div>
+
+    <div class="self-end">
+      <CutoutPhoto photo={photo} alt={photoAlt} shape="block" priority />
     </div>
   </div>
 </section>
@@ -45,60 +42,31 @@ const { slides, secondaryCta } = home.hero;
 </script>
 
 <style>
-  .hero-frame {
-    min-height: 41.25rem;
-  }
-
   /* With JavaScript and motion the messages share one slot (the tallest sets the
-     height, so nothing jumps) and only the active one is shown, alternating sides.
-     Otherwise the three are read one after the other. */
+     height, so nothing jumps) and fade into each other. Otherwise the three are
+     read one after the other. */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .hero-panels {
       display: grid;
     }
     :global(.js) .hero-panel {
-      display: flex;
       grid-area: 1 / 1;
-      align-items: center;
       opacity: 0;
       visibility: hidden;
-      translate: -4rem 0;
       transition:
-        opacity 0.7s ease,
-        translate 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0.7s;
-    }
-    :global(.js) .hero-panel:nth-child(even) {
-      translate: 4rem 0;
+        opacity 0.4s ease,
+        visibility 0s linear 0.4s;
     }
     :global(.js) .hero-panel[data-active] {
       opacity: 1;
       visibility: visible;
-      translate: none;
-      transition-delay: 0.75s;
+      transition:
+        opacity 0.8s ease 0.4s,
+        visibility 0s linear 0.4s;
     }
     /* The first message is there from the start, without waiting. */
     :global(.js) [data-hero]:not([data-moved]) .hero-panel {
       transition: none;
-    }
-  }
-
-  @media (width >= 56.25rem) and (prefers-reduced-motion: no-preference) {
-    :global(.js) .hero-panel:nth-child(even) {
-      justify-content: flex-end;
-    }
-  }
-
-  /* Phone: the messages start at the top of the slot, below the logo. */
-  @media (width < 56.25rem) {
-    .hero-frame {
-      min-height: 0;
-    }
-    :global(.js) .hero-frame {
-      padding-top: 17.75rem;
-    }
-    :global(.js) .hero-panel {
-      align-items: flex-start;
     }
   }
 </style>

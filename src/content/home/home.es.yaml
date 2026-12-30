@@ -11,20 +11,21 @@ hero:
     - title: Un sistema pensado para tu negocio de hoy y para cuando crezca
       description: La IA me ayuda a programar más rápido. Entender tu negocio, ordenar tus datos y diseñar una base que acompañe el crecimiento es el trabajo que hago con vos antes de escribir código.
   secondaryCta: Ver cómo trabajo
+  # photo: ./luis-hero.png  (transparent background, path relative to this file; replaces the silhouette)
+  photoAlt: Luis Morinigo
 
 about:
-  title: Finanzas, Procesos y Tecnología para Mejorar tu Gestión
-  lead: Experiencia corporativa aplicada a Pymes y Emprendedores.
+  title: Durante 15 años hice herramientas para multinacionales. Hoy las hago para pymes
   paragraphs:
-    - 'Hola, soy Luis Morinigo y durante 15 años trabajé en finanzas de multinacionales, desarrollando herramientas para mejorar procesos. Hoy uso esa experiencia ayudando a pymes y emprendedores a ordenar y profesionalizar su gestión: detectar dónde pierden tiempo y dinero, qué información les falta para decidir, y luego desarrollar la herramienta que lo resuelve.'
-    - 'La mayoría de los sistemas fracasan por lo mismo: se diseñan lejos de las personas que hacen el trabajo.'
+    - Soy Luis Morinigo. Trabajaba en finanzas y desarrollaba herramientas para mejorar los procesos del área.
+    - 'Con tu negocio empiezo por lo mismo: dónde se pierde tiempo y dinero, y qué información falta para decidir. Después desarrollo la herramienta que lo resuelve.'
   # logo: ./<file>.svg on a company replaces its placeholder (path relative to this file).
   companies:
     - name: Laboratorio Phoenix
     - name: Wal-Mart
     - name: Bimbo
     - name: SC Johnson
-  # photo: ./luis.jpg  (path relative to this file; replaces the placeholder)
+  # photo: ./luis-sobre-mi.png  (transparent background; replaces the silhouette)
   photoAlt: Luis Morinigo
 
 methodology:

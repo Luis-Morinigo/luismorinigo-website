@@ -41,6 +41,7 @@
   --color-border: #313136;
   --color-muted-foreground: #b4b4bc;
   --color-soft: #c8c8ce;
+  --color-silhouette: #3a3a40;
   --color-control: #6b6b72;
   --color-primary: #f5d216;
   --color-primary-hover: #ffe04a;
@@ -70,7 +71,6 @@
 
 /* Always emitted: read from scripts or from component styles. */
 @theme static {
-  --color-dot: #2a2a2e;
   --color-scene: #242427;
 
   /* Light screens of the solution examples. */
