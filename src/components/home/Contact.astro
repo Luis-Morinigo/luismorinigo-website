@@ -200,12 +200,12 @@ const fields = {
         </label>
 
         <div>
-          <label class="flex items-start gap-3 text-nav">
+          <label class="flex items-center justify-center gap-3 text-nav">
             <input
               type="checkbox"
               name="acepta"
               required
-              class="mt-0.5 size-4.5 shrink-0 accent-primary"
+              class="size-4.5 shrink-0 accent-primary"
               aria-describedby="contact-consent-error"
             />
             <span>
@@ -221,7 +221,7 @@ const fields = {
               </a>
             </span>
           </label>
-          <span id="contact-consent-error" class={fields.error} data-error-for="acepta" />
+          <span id="contact-consent-error" class={`${fields.error} mt-2 text-center`} data-error-for="acepta" />
         </div>
 
         {/* Turnstile renders here on demand (src/scripts/turnstile.ts); invisible unless it asks for a click. */}
